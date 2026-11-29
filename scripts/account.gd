@@ -975,7 +975,11 @@ func _input_box(v: Container, key: String, ph: String, secret: bool = false, val
 	e.add_theme_color_override("caret_color", Color("#1a1d22"))
 	e.add_theme_font_size_override("font_size", _fs(15))
 	# 휴대폰 키보드의 추천 단어(자동완성)가 글자를 지웠다 다시 넣으면서 꼬이지 않게, 추천 없는 입력 방식으로
-	e.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_PASSWORD if secret else LineEdit.KEYBOARD_TYPE_EMAIL_ADDRESS
+	# PC에서는 이메일 칸만 이메일 방식으로 · 나머지는 일반 칸 (이메일 방식이면 윈도우 한글 입력기가 글자를 하나씩 덮어써요)
+	if OS.has_feature("mobile"):
+		e.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_PASSWORD if secret else LineEdit.KEYBOARD_TYPE_EMAIL_ADDRESS
+	else:
+		e.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_PASSWORD if secret else (LineEdit.KEYBOARD_TYPE_EMAIL_ADDRESS if key == "em" else LineEdit.KEYBOARD_TYPE_DEFAULT)
 	e.context_menu_enabled = not g.touch_mode
 	if _nat_ok():
 		# 안드로이드: 칸을 누르면 안드로이드 기본 입력 창을 띄워요 (게임 칸에 직접 치면 키보드와 어긋나 글자가 꼬여서)
