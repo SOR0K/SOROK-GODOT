@@ -200,7 +200,7 @@ func _mode_card(p: Control, title: String, sub: String, open_: bool) -> VBoxCont
 func _mode_tab() -> void:
 	var r := _row(body)
 	r.add_theme_constant_override("separation", _fs(12))
-	var n := _mode_card(r, "일반전", "혼자 · 외계 기지 50개 정복", true)
+	var n := _mode_card(r, "일반전", "혼자 · 외계 기지 30개 정복", true)
 	var br := _row(n)
 	br.add_theme_constant_override("separation", _fs(8))
 	if g.has_save():

@@ -6,9 +6,12 @@ extends Node2D
 # ═══════════════════════════════════════════════════════════
 
 # ───────── 고정값 (웹 SOROK과 같은 숫자) ─────────
-const MAPW := 5000
+# 지도 크기: 새 게임은 3920 (적 기지 30곳) · 예전 저장 판은 5000 그대로 이어져요
+const MAP_NEW := 3920
+const NOUT := 30
 const CELL := 40
-const GN := 125
+var MAPW := MAP_NEW
+var GN := MAP_NEW / CELL
 const ZMIN := 0.6
 const ZMAX := 1.8
 const BASE_VIEW := 280.0
@@ -210,7 +213,10 @@ func _sb(bg: Color, border: Color) -> StyleBoxFlat:
 	return s
 
 # ═════════ 새 게임 (웹 reset과 같은 규칙) ═════════
-func new_game() -> void:
+func new_game(mw: int = MAP_NEW) -> void:
+	MAPW = mw
+	GN = mw / CELL
+	B = Vector2(200, MAPW - 200)
 	flags = []
 	ex.resize(GN * GN)
 	ex.fill(0)
@@ -250,7 +256,7 @@ func new_game() -> void:
 	for p in [Vector2(430, w - 300), Vector2(300, w - 520), Vector2(580, w - 170), Vector2(760, w - 420), Vector2(520, w - 760), Vector2(900, w - 260)]:
 		mines.append({"p": p, "amt": 700, "ev": false, "safe": false})
 	var g := 0
-	while mines.size() < 102 and g < 30000:
+	while mines.size() < 6 + roundi(96.0 * pow(w / 5000.0, 2.0)) and g < 30000:
 		g += 1
 		var p := Vector2(rng.randf_range(100, w - 100), rng.randf_range(100, w - 100))
 		if p.distance_to(B) > 500 and _far(mines, p, 170):
@@ -266,15 +272,15 @@ func new_game() -> void:
 			n += 1
 	n = 0
 	g = 0
-	while n < 8 and g < 5000:
+	while n < (8 if w >= 5000.0 else 5) and g < 5000:
 		g += 1
 		var p := Vector2(rng.randf_range(100, w - 100), rng.randf_range(100, w - 100))
 		if p.distance_to(B) > 1100 and _far(mines, p, 200):
 			mines.append({"p": p, "amt": 150, "ev": true, "safe": false})
 			n += 1
-	# 적 기지 50곳
+	# 적 기지 30곳
 	g = 0
-	while outs.size() < 50 and g < 30000:
+	while outs.size() < NOUT and g < 30000:
 		g += 1
 		var p := Vector2(rng.randf_range(150, w - 150), rng.randf_range(150, w - 150))
 		var d := p.distance_to(B)
@@ -302,7 +308,7 @@ func new_game() -> void:
 			ens.append(mk_en(o, "c" if rng.randf() < 0.5 else "r", i < ne))
 		ens.append(mk_en(o, "k", o.ev > 0 and rng.randf() < 0.25))
 		o.dt = cnt + 1
-	next_raid = 900.0 + rng.randf_range(0, 300)
+	next_raid = 600.0 + rng.randf_range(0, 180)
 	raid_warned = false
 	raid_alive = false
 	cam.position = B + Vector2(380, -180)
@@ -402,13 +408,13 @@ func captured() -> int:
 	return n
 
 func eco() -> float:
-	return 1.0 + 0.03 * captured()
+	return 1.0 + 0.05 * captured()
 
 func income() -> float:
 	var s := 0.0
 	for o in outs:
 		if o.cap:
-			s += 0.3 + 0.25 * o.s
+			s += (0.3 + 0.25 * o.s) * 1.5
 	return s * eco()
 
 func is_cmb(k: String) -> bool:
@@ -1236,7 +1242,7 @@ func revive(d: Dictionary) -> void:
 	fx.append({"k": "txt", "p": u.p + Vector2(0, -30), "t": 1.2, "s": "부활!"})
 
 func rev_time(d: Dictionary) -> float:
-	return (10.0 + 5.0 * d.lv + 15.0 * d.ev) * (1.5 if d.rd else 1.0)
+	return (8.0 + 3.0 * d.lv + 10.0 * d.ev) * (1.5 if d.rd else 1.0)
 
 # ═════════ 카메라 ═════════
 func vsize() -> Vector2:
@@ -1604,7 +1610,7 @@ func shop_cards() -> Array:
 			out.append({"act": "prod", "k": k, "n": UT[k].n + " 로봇 (" + str(cap_n(k)) + "/" + str(CAP[k]) + ")", "cost": str(c), "on": ore >= c and cap_n(k) < CAP[k], "desc": _unit_desc(k)})
 		var best = _best_dead()
 		if best == null:
-			out.append({"act": "rev", "n": "즉시 부활 (대기 없음)", "cost": "", "on": false, "desc": "전투 로봇(근접·원거리·지원)은 죽어도 레벨·진화 그대로 기지에서 부활해요. 대기 시간 10초 + 레벨당 5초 + 진화 단계당 15초, 레이드 중에 죽으면 1.5배. 이 버튼은 가장 강한 대기 로봇을 광석으로 바로 부활시켜요 (레벨×15 + 진화×30)."})
+			out.append({"act": "rev", "n": "즉시 부활 (대기 없음)", "cost": "", "on": false, "desc": "전투 로봇(근접·원거리·지원)은 죽어도 레벨·진화 그대로 기지에서 부활해요. 대기 시간 8초 + 레벨당 3초 + 진화 단계당 10초, 레이드 중에 죽으면 1.5배. 이 버튼은 가장 강한 대기 로봇을 광석으로 바로 부활시켜요 (레벨×15 + 진화×30)."})
 		else:
 			var rc := 15 * int(best.lv) + 30 * int(best.ev)
 			out.append({"act": "rev", "n": "즉시 부활 · " + UT[best.t].n + " Lv" + str(best.lv), "cost": str(rc), "on": ore >= rc, "desc": "부활 대기 중인 가장 강한 로봇을 광석으로 바로 부활시켜요 (레벨×15 + 진화×30)."})
@@ -2052,7 +2058,7 @@ func _hud(f: Font) -> void:
 	var tip := ""
 	# 오른쪽 위 정보 띠
 	var rl := maxf(0.0, next_raid - t)
-	var items: Array = [["flag", str(captured()) + "/50", Color("#e6edf3")], ["stone", str(stone), Color("#c08cff")], ["base", str(int(maxf(0.0, base.hp))), Color("#e6edf3")], ["raid", "레이드!" if raid_alive else "%d:%02d" % [int(rl / 60.0), int(rl) % 60], Color("#ff8a6b") if (raid_alive or rl < 30.0) else Color("#e6edf3")], ["time", "%d:%02d" % [int(t / 60.0), int(t) % 60], Color("#e6edf3")]]
+	var items: Array = [["flag", str(captured()) + "/" + str(outs.size()), Color("#e6edf3")], ["stone", str(stone), Color("#c08cff")], ["base", str(int(maxf(0.0, base.hp))), Color("#e6edf3")], ["raid", "레이드!" if raid_alive else "%d:%02d" % [int(rl / 60.0), int(rl) % 60], Color("#ff8a6b") if (raid_alive or rl < 30.0) else Color("#e6edf3")], ["time", "%d:%02d" % [int(t / 60.0), int(t) % 60], Color("#e6edf3")]]
 	var tw := 0.0
 	for it in items:
 		tw += f.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 34.0
@@ -2350,7 +2356,7 @@ func _strip(d: Dictionary, keys: Array) -> Dictionary:
 func save_game() -> void:
 	if scene != "game" or won or lost:
 		return
-	var S := {"v": 1, "t": t, "ore": ore, "stone": stone, "next_raid": next_raid, "raid_warned": raid_warned, "kills": kills, "lost_n": lost_n,
+	var S := {"v": 1, "mw": MAPW, "t": t, "ore": ore, "stone": stone, "next_raid": next_raid, "raid_warned": raid_warned, "kills": kills, "lost_n": lost_n,
 		"oil": oil, "vb_cd": vb_cd, "dr_cd": dr_cd, "SS": SS, "base_hp": base.hp, "flags": flags, "cam": cam.position, "zm": zm,
 		"ex": ex, "mines": mines, "dead": dead, "raid_wins": raid_wins, "uid": uid, "tut": tut, "tut_c": tut_c,
 		"outs": outs.map(func(o): return _strip(o, ["tt", "ft"]))}
@@ -2376,7 +2382,7 @@ func load_game() -> bool:
 	var S = f.get_var()
 	if not (S is Dictionary) or not S.has("ex"):
 		return false
-	new_game()
+	new_game(int(S.get("mw", 5000)))
 	t = S.t
 	ore = S.ore
 	stone = S.stone
@@ -2475,7 +2481,7 @@ func cs_gain() -> int:
 	var g := int(float(SS.earn) * 0.04)
 	for o in outs:
 		if o.cap:
-			g += 10 * (int(o.tr) + 1)
+			g += 17 * (int(o.tr) + 1)
 	return g
 
 func end_game(retry: bool = false) -> void:
@@ -2484,7 +2490,7 @@ func end_game(retry: bool = false) -> void:
 	var ok := t0 >= 600.0 or won
 	var g := cs_gain() if ok else 0
 	SV.cs = int(SV.cs) + g
-	var bx := int(t0 / 60.0) * 10 + int(SS.kills) * 2 + captured() * 30 + raid_wins * 50
+	var bx := int(t0 / 60.0) * 10 + int(SS.kills) * 2 + captured() * 50 + raid_wins * 50
 	SV.bp.xp = mini(15000, int(SV.bp.xp) + bx)
 	sv_save()
 	del_save()
@@ -2509,7 +2515,7 @@ func to_lobby_saved() -> void:
 func tut_steps() -> Array:
 	var T := touch_ui()
 	return [
-		["Sorok에 오신 걸 환영해요!", "목표는 지도 곳곳에 있는 외계 기지 50개를 정복하는 거예요. 광석을 캐서 로봇을 만들고, 키우고, 진격하세요.", false],
+		["Sorok에 오신 걸 환영해요!", "목표는 지도 곳곳에 있는 외계 기지 30개를 정복하는 거예요. 광석을 캐서 로봇을 만들고, 키우고, 진격하세요.", false],
 		["지도 둘러보기", "한 손가락으로 지도를 끌어 보세요. 아래 [기지] 버튼을 누르면 언제든 기지로 돌아와요." if T else "WASD나 방향키, 화면 가장자리에 마우스 대기, 좌클릭 드래그로 지도를 움직여 보세요. Q를 누르면 언제든 기지로 돌아와요.", true],
 		["상점 열기", "아래 [상점] 버튼을 눌러 보세요. 로봇 생산, 아이템, 업그레이드가 모두 여기 있어요." if T else "Y를 눌러 상점을 열어 보세요. 로봇 생산, 아이템, 업그레이드가 모두 여기 있어요.", true],
 		["채굴 로봇 만들기", "로봇 생산 탭에서 채굴 로봇(광석 35)을 눌러 구매하세요." if T else "로봇 생산 탭에서 채굴 로봇(광석 35)을 우클릭해서 구매하세요. 상점에서는 우클릭으로 사요.", true],
@@ -6901,7 +6907,7 @@ func _client0(f: Font) -> void:
 	var hx := art.position.x + 48.0
 	var pr: Rect2 = G.play
 	var fs: int = G.fs
-	draw_string(fb(), Vector2(hx, pr.position.y - 14.0 - 22.0), "외계 기지 50개를 정복하라 · 시즌 1 은하 원정", HORIZONTAL_ALIGNMENT_LEFT, art.end.x - hx - 20.0, 15, Color("#c9d4dc"))
+	draw_string(fb(), Vector2(hx, pr.position.y - 14.0 - 22.0), "외계 기지 30개를 정복하라 · 시즌 1 은하 원정", HORIZONTAL_ALIGNMENT_LEFT, art.end.x - hx - 20.0, 15, Color("#c9d4dc"))
 	_ln_logo(Vector2(hx, pr.position.y - 14.0 - 22.0 - 32.0), fs)
 	_spaced_l(Vector2(hx, pr.position.y - 14.0 - 22.0 - 32.0 - fs - 8.0), "GAME", 12, 0.2, Color("#8a9bad"), 0.0)
 	var busy := booting()
@@ -7897,7 +7903,7 @@ func _victory(f: Font) -> void:
 	_ui_reset()
 	if wt > 0.7:
 		var a := minf(1.0, (wt - 0.7) * 2.0)
-		var sub: String = "외계 기지 50개를 모두 정복했어요!" + ("  ·  " + ws.set + " 완성!" if ws.set != "" else "")
+		var sub: String = "외계 기지 " + str(outs.size()) + "개를 모두 정복했어요!" + ("  ·  " + ws.set + " 완성!" if ws.set != "" else "")
 		draw_string(f, Vector2(0, c.y + minf(80.0, VW * 0.065)), sub, HORIZONTAL_ALIGNMENT_CENTER, VW, int(minf(24.0, VW * 0.02)), Color(0.91, 0.93, 0.97, a))
 	if wt > 1.4:
 		var a := minf(1.0, (wt - 1.4) * 1.6)
@@ -7910,7 +7916,7 @@ func _victory(f: Font) -> void:
 		sb.set_border_width_all(2)
 		sb.set_corner_radius_all(14)
 		sb.draw(get_canvas_item(), r)
-		var items := [["플레이 시간", "%d분 %02d초" % [int(t / 60.0), int(t) % 60]], ["정복", "50 / 50"], ["잡은 적", str(int(SS.kills))], ["만든 로봇", str(int(SS.made))], ["번 광석", str(int(SS.earn))], ["받을 청석", "+" + str(cs_gain())]]
+		var items := [["플레이 시간", "%d분 %02d초" % [int(t / 60.0), int(t) % 60]], ["정복", str(outs.size()) + " / " + str(outs.size())], ["잡은 적", str(int(SS.kills))], ["만든 로봇", str(int(SS.made))], ["번 광석", str(int(SS.earn))], ["받을 청석", "+" + str(cs_gain())]]
 		for i in 6:
 			var ix := r.position.x + w / 6.0 + (i % 3) * w / 3.0 - 80.0
 			var iy := py + 42.0 + (i / 3) * 62.0
@@ -8207,7 +8213,7 @@ func _info(f: Font) -> void:
 			sb_btn.draw(get_canvas_item(), it.r)
 			draw_string(f, (it.r as Rect2).position + Vector2(0, 21), "X", HORIZONTAL_ALIGNMENT_CENTER, (it.r as Rect2).size.x, 15, Color.WHITE)
 	var tot: int = int(SS.spRobot) + int(SS.spUp) + int(SS.spItem)
-	var secs: Array = [["획득", [["총 획득 광석", str(int(SS.earn))], ["획득한 진화석", str(SS.stEarn)], ["정복한 기지", str(captured()) + " / 50"]]],
+	var secs: Array = [["획득", [["총 획득 광석", str(int(SS.earn))], ["획득한 진화석", str(SS.stEarn)], ["정복한 기지", str(captured()) + " / " + str(outs.size())]]],
 		["전투", [["처치한 적 로봇", str(SS.kills)], ["잃은 우리 로봇", str(SS.lost)], ["생산한 로봇", str(SS.made)], ["현재 로봇", str(bots.size())]]],
 		["사용한 광석", [["로봇 생산", str(SS.spRobot)], ["업그레이드", str(SS.spUp)], ["아이템", str(SS.spItem)], ["합계", str(tot)], ["사용한 진화석", str(SS.stUsed)]]]]
 	var cw := (ir.size.x - 48.0) / 3.0
@@ -8902,8 +8908,8 @@ func update_game(dt: float) -> void:
 	for o in outs:
 		if not o.cap and o.hp <= 0:
 			o.cap = true
-			var g: float = 20.0 + 20.0 * o.s * o.s
-			var sg: int = 4 * (int(o.tr) + 1)
+			var g: float = (20.0 + 20.0 * o.s * o.s) * 1.5
+			var sg: int = roundi(6.5 * (int(o.tr) + 1))
 			ore += g
 			stone += sg
 			SS.earn += g
@@ -8913,6 +8919,9 @@ func update_game(dt: float) -> void:
 			fx.append({"k": "ring", "p": o.p, "t": 0.8, "r": 90.0})
 			sfx("capture")
 			msg("기지 정복! 광석 +" + str(int(g)) + " · 진화석 +" + str(sg) + " · 채굴·기지 수입 ×" + String.num(eco(), 2))
+			var left_n := outs.size() - captured()
+			if left_n > 0 and left_n <= 3:
+				msg("남은 적 기지 " + str(left_n) + "곳! 미니맵에 위치가 표시돼요")
 			if captured() >= outs.size():
 				won = true
 				won_at = t_real
@@ -9337,9 +9346,15 @@ func _minimap() -> void:
 	for m in mines:
 		if m.amt > 0 and seen(m.p):
 			draw_rect(Rect2(o + (m.p as Vector2) * k - Vector2(1.2, 1.2), Vector2(2.5, 2.5)), Color("#c08cff") if m.ev else Color("#5fe0c4"))
+	var few := outs.size() - captured() <= 3
 	for q in outs:
 		if seen(q.p):
 			draw_rect(Rect2(o + (q.p as Vector2) * k - Vector2(2.5, 2.5), Vector2(5, 5)), Color("#4aa86a") if q.cap else Color("#9b5fd0"))
+		if few and not q.cap:
+			var qp: Vector2 = o + (q.p as Vector2) * k
+			var pu := 0.5 + 0.5 * sin(t_real * 5.0)
+			draw_rect(Rect2(qp - Vector2(3, 3), Vector2(6, 6)), Color("#ff5a7a"))
+			draw_arc(qp, 6.0 + 3.0 * pu, 0.0, TAU, 20, Color(1.0, 0.42, 0.55, 0.9 - 0.5 * pu), 1.5)
 	for e in ens:
 		if seen(e.p) and not e.raid:
 			draw_rect(Rect2(o + (e.p as Vector2) * k - Vector2(1.5, 1.5), Vector2(3, 3)), Color("#e5604d"))
