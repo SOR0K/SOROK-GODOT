@@ -601,6 +601,7 @@ func _overlay(title: String, w: float = 520.0, brand: bool = true) -> VBoxContai
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(dim)
 	var cc := CenterContainer.new()
+	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(cc)
 	var p := PanelContainer.new()
