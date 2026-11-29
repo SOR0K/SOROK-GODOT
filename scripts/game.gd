@@ -183,7 +183,6 @@ func _ready() -> void:
 		print("NICKTEST ", [acct.bad_nick("시1발왕", "SR1"), acct.bad_nick("YASR", "1712"), acct.bad_nick("s.e.x", "SR1"), acct.bad_nick("Pigment", "SR1"), acct.bad_nick("운영자", "SR1"), acct.bad_nick("Fu ck", "SR1"), acct.bad_nick("무시알라", "NUFC")])
 		_selftest()
 	else:
-		_check_update()
 		intro_start()
 
 # 인트로·런처에 쓰는 큰 글자를 미리 만들어 둬요 (처음 그릴 때 끊기지 않게)
@@ -197,6 +196,7 @@ func _font_warm() -> void:
 func _after_intro() -> void:
 	if OS.get_cmdline_user_args().has("--selftest"):
 		return
+	_check_update()
 	var had: bool = await acct.boot()
 	if not had:
 		acct.show_login("")
@@ -7104,6 +7104,9 @@ func intro_start() -> void:
 	scene = "intro"
 	intro_t0 = t_real
 	intro_ding = false
+	intro_whoosh = false
+	intro_warm = false
+	intro_slow = []
 	intro_P.clear()
 	intro_sd = 11
 	var rn := _intro_rn
@@ -7154,6 +7157,18 @@ func _spaced(f: Font, s: String, cx: float, y: float, fs: int, em: float, col: C
 	for ch in s:
 		draw_string(f, Vector2(x, y), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 		x += f.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + gap
+
+var intro_warm := false
+var intro_slow: Array = []
+var intro_whoosh := false
+# 인트로에 쓰는 글자를 실제 크기로 미리 만들어요 (첫 장면은 검은 화면이라 티가 안 나요)
+func _intro_warm(f: Font, u: Vector2) -> void:
+	_os_tick()
+	var sizes := [int(clampf(u.x * 0.055, 34.0, 68.0)), int(clampf(u.x * 0.013, 11.0, 15.0)), int(clampf(u.x * 0.1, 64.0, 150.0)), int(clampf(u.x * 0.016, 14.0, 19.0))]
+	for fs in sizes:
+		f.get_string_size("SOROMAGESK외계기지정복전략", HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+	_snd("ding")
+	_snd("whoosh")
 
 func _intro(f: Font) -> void:
 	_ui_reset()
@@ -7207,21 +7222,50 @@ func _intro(f: Font) -> void:
 			var tc := Color(236 / 255.0, 196 / 255.0, 110 / 255.0, ta).lerp(Color(1, 0.97, 0.85, ta), pulse * 0.6)
 			_spaced(f, "SOROMA", u.x / 2.0, ty + fs * 0.4, fs, 0.2, tc)
 			_spaced(f, "GAMES", u.x / 2.0, ty + fs * 0.4 + 30.0, int(clampf(u.x * 0.013, 11.0, 15.0)), 0.7, Color(150 / 255.0, 170 / 255.0, 185 / 255.0, ta))
+	if not intro_warm:
+		intro_warm = true
+		_intro_warm(f, u)
+	if ti > 3.4 and not intro_whoosh:
+		intro_whoosh = true
+		sfx("whoosh")
 	if ti > 1.5 and not intro_ding:
 		intro_ding = true
 		sfx("ding")
 	# SOROK 로고
-	var s2 := clampf((ti - 3.4) / 0.6, 0.0, 1.0)
+	var s2 := clampf((ti - 3.4) / 0.25, 0.0, 1.0)
 	if s2 > 0.0:
-		var e := _ease3((ti - 3.4) / 1.2)
+		# 슈와앙: 크게 멀리서 날아와(0.45초) 쿵 하고 자리 잡아요
+		var qz := clampf((ti - 3.4) / 0.45, 0.0, 1.0)
+		var e := _ease3(qz)
 		var fs := int(clampf(u.x * 0.1, 64.0, 150.0))
-		var sp := lerpf(0.6, 0.14, e)
-		var sc := lerpf(1.08, 1.0, e)
+		var sp := lerpf(0.5, 0.14, e)
+		var sc := lerpf(2.6, 1.0, e)
 		var cy := u.y / 2.0
-		_ui_tf(Vector2(u.x / 2.0, cy), 0.0, sc)
+		var hit := ti - 3.85
+		# 착지 순간 뒤에서 퍼지는 빛
+		if hit > 0.0 and hit < 0.9:
+			var hk := hit / 0.9
+			_glow(Vector2(u.x / 2.0, cy), (300.0 + 260.0 * hk) * k, (110.0 + 60.0 * hk) * k, Color(1.0, 0.8, 0.35, 0.55 * (1.0 - hk)))
+			var rr := (120.0 + 520.0 * _ease3(hk)) * k
+			ell_line(self, Vector2(u.x / 2.0, cy), rr, rr * 0.34, Color(1.0, 0.86, 0.5, 0.7 * (1.0 - hk)), 2.5 * (1.0 - hk) + 0.5)
+		# 날아오는 동안 뒤에 남는 잔상
+		if qz < 1.0:
+			for gi in range(3, 0, -1):
+				var gs := sc * (1.0 + 0.16 * gi * (1.0 - e))
+				_ui_tf(Vector2(u.x / 2.0, cy), 0.0, gs)
+				_spaced(f, "SOROK", 0.0, fs * 0.36, fs, sp, Color(1.0, 0.84, 0.42, 0.16 * s2 * (1.0 - e) / gi))
+		var bump := 1.0 + 0.04 * maxf(0.0, 1.0 - absf(hit) / 0.12) if hit > -0.12 else 1.0
+		_ui_tf(Vector2(u.x / 2.0, cy), 0.0, sc * bump)
 		_spaced(f, "SOROK", 0.0, fs * 0.36 + 4.0, fs, sp, Color(0.6, 0.38, 0.1, 0.35 * s2 * e))
-		_spaced(f, "SOROK", 0.0, fs * 0.36, fs, sp, Color(1.0, 215 / 255.0, 106 / 255.0, s2 * (0.35 + 0.65 * e)))
+		var flash := maxf(0.0, 1.0 - absf(hit) / 0.18) if hit > -0.05 else 0.0
+		_spaced(f, "SOROK", 0.0, fs * 0.36, fs, sp, Color(1.0, 215 / 255.0, 106 / 255.0, s2).lerp(Color(1, 0.98, 0.9, s2), flash * 0.7))
 		_ui_reset()
+		# 착지 순간 가로로 번쩍 지나가는 빛줄기
+		if hit > 0.0 and hit < 0.5:
+			var hq := hit / 0.5
+			var hw := u.x * (0.2 + 0.8 * _ease3(hq))
+			draw_polyline_colors(PackedVector2Array([Vector2(u.x / 2.0 - hw / 2.0, cy), Vector2(u.x / 2.0, cy), Vector2(u.x / 2.0 + hw / 2.0, cy)]),
+				PackedColorArray([Color(1, 0.9, 0.6, 0), Color(1, 0.95, 0.8, 0.9 * (1.0 - hq)), Color(1, 0.9, 0.6, 0)]), 3.0 * (1.0 - hq) + 1.0)
 		var lw := minf(u.x * 0.6, 640.0) * _ease3((ti - 3.9) / 1.0)
 		if lw > 1.0:
 			draw_polyline_colors(PackedVector2Array([Vector2(u.x / 2.0 - lw / 2.0, cy + fs * 0.5 + 18.0), Vector2(u.x / 2.0, cy + fs * 0.5 + 18.0), Vector2(u.x / 2.0 + lw / 2.0, cy + fs * 0.5 + 18.0)]),
@@ -8684,6 +8728,8 @@ func _quit_saved() -> void:
 
 func _process(dt: float) -> void:
 	t_real += dt
+	if scene == "intro" and dt > 0.05 and intro_slow.size() < 20:
+		intro_slow.append("%.2fs:%dms" % [t_real - intro_t0, int(dt * 1000.0)])
 	if TEST:
 		if int(SV.cs) < 999999:
 			SV.cs = 999999
@@ -9338,8 +9384,13 @@ func _selftest() -> void:
 	await _shot("00x_intro_a")
 	await _wait(0.4)
 	await _shot("00x_intro_b")
-	await _wait(2.6)
+	await _wait(1.65)
+	await _shot("00x_intro_c1")
+	await _wait(0.33)
+	await _shot("00x_intro_c2")
+	await _wait(0.62)
 	await _shot("00x_intro_c")
+	print("INTRO_SLOW ", intro_slow)
 	await _wait(1.4)
 	scene = "client"
 	await _wait(0.6)
