@@ -807,8 +807,15 @@ func pub_push() -> void:
 	if ses == null or str(ses.get("nick", "")) == "":
 		return
 	var S: Dictionary = g.SV.get("st", {}) if g.SV.get("st") is Dictionary else {}
-	await fs(HTTPClient.METHOD_PATCH, "pub/" + str(ses.uid), mk({"nick": str(ses.nick), "tag": str(ses.get("tag", DTAG)), "srv": srv,
-		"pl": int(S.get("pl", 0)), "w": int(S.get("w", 0)), "l": int(S.get("l", 0)), "best": int(S.get("best", 0)), "cap": int(S.get("cap", 0)), "t": now_ms()}))
+	var D := {"nick": str(ses.nick), "tag": str(ses.get("tag", DTAG)), "srv": srv,
+		"pl": int(S.get("pl", 0)), "w": int(S.get("w", 0)), "l": int(S.get("l", 0)), "best": int(S.get("best", 0)), "cap": int(S.get("cap", 0)), "t": now_ms()}
+	# 랭킹 점수는 서버마다 따로 (sc_pc · sc_m …) · 운영자는 랭킹에서 빠져요
+	if not is_admin() and int(S.get("sc", 0)) > 0:
+		D["sc_" + srv] = int(S.get("sc", 0))
+	var qs := ""
+	for k in D.keys():
+		qs += ("&" if qs != "" else "") + "updateMask.fieldPaths=" + str(k)
+	await fs(HTTPClient.METHOD_PATCH, "pub/" + str(ses.uid), mk(D), qs)
 
 func is_admin() -> bool:
 	return ses != null and ADMIN_UIDS.has(str(ses.get("uid", "")))

@@ -59,6 +59,8 @@ var mdm := -99.0
 var bwm := -99.0
 var kills := 0
 var lost_n := 0
+# 잃은 로봇 점수 감점 누적 (로봇 1대마다 10 + 레벨 + 진화 단계×10)
+var pen := 0
 var oil := 0
 var quit_arm := 0.0
 var info_open := false
@@ -247,6 +249,7 @@ func new_game(mw: int = MAP_NEW) -> void:
 	lost = false
 	kills = 0
 	lost_n = 0
+	pen = 0
 	oil = 0
 	info_open = false
 	SS = {"earn": 0.0, "stEarn": 0, "kills": 0, "lost": 0, "made": 0, "spRobot": 0, "spUp": 0, "spItem": 0, "stUsed": 0}
@@ -2366,7 +2369,7 @@ func _strip(d: Dictionary, keys: Array) -> Dictionary:
 func save_game() -> void:
 	if scene != "game" or won or lost or tut_mode:
 		return
-	var S := {"v": 1, "mw": MAPW, "t": t, "ore": ore, "stone": stone, "next_raid": next_raid, "raid_warned": raid_warned, "kills": kills, "lost_n": lost_n,
+	var S := {"v": 1, "mw": MAPW, "t": t, "ore": ore, "stone": stone, "next_raid": next_raid, "raid_warned": raid_warned, "kills": kills, "lost_n": lost_n, "pen": pen,
 		"oil": oil, "vb_cd": vb_cd, "dr_cd": dr_cd, "SS": SS, "base_hp": base.hp, "flags": flags, "cam": cam.position, "zm": zm,
 		"ex": ex, "mines": mines, "dead": dead, "raid_wins": raid_wins, "uid": uid, "tut": tut, "tut_c": tut_c,
 		"outs": outs.map(func(o): return _strip(o, ["tt", "ft"]))}
@@ -2400,6 +2403,7 @@ func load_game() -> bool:
 	raid_warned = S.raid_warned
 	kills = S.kills
 	lost_n = S.lost_n
+	pen = int(S.get("pen", 0))
 	oil = S.oil
 	vb_cd = S.vb_cd
 	dr_cd = S.dr_cd
@@ -2506,6 +2510,10 @@ func _rec_stats(t0: float) -> void:
 		SV.st = {}
 	var S: Dictionary = SV.st
 	S.pl = int(S.get("pl", 0)) + 1
+	var sc := score()
+	S.last = sc
+	if sc > int(S.get("sc", 0)):
+		S.sc = sc
 	S.cap = int(S.get("cap", 0)) + captured()
 	if won:
 		S.w = int(S.get("w", 0)) + 1
@@ -2516,6 +2524,18 @@ func _rec_stats(t0: float) -> void:
 		S.l = int(S.get("l", 0)) + 1
 	if acct != null:
 		acct.pub_push()
+
+# ── 판 점수 (랭킹) ──
+# 승리 1000 · 정복한 기지 10~70 · 승리 때 60분보다 1분 빠를 때마다 +30 · 레이드 방어 50 · 잃은 로봇 감점
+func score() -> int:
+	var s := 0
+	for o in outs:
+		if o.cap:
+			s += 10 * (int(o.tr) + 1)
+	if won:
+		s += 1000 + maxi(0, int((3600.0 - t) / 60.0 * 30.0))
+	s += raid_wins * 50 - pen
+	return maxi(0, s)
 
 func cs_gain() -> int:
 	var g := int(float(SS.earn) * 0.04)
@@ -2529,6 +2549,7 @@ func end_game(retry: bool = false) -> void:
 		end_tut(false)
 		return
 	var t0 := t
+	var sc0 := score() if (won or lost) else -1
 	_rec_stats(t0)
 	var ok := t0 >= 600.0 or won
 	var g := cs_gain() if ok else 0
@@ -2545,7 +2566,7 @@ func end_game(retry: bool = false) -> void:
 		return
 	scene = "lobby"
 	lsec = "main"
-	lmsg = "[배틀패스 +" + str(bx) + " XP] " + ("게임 종료! 청석 " + str(g) + "개를 받았어요 (번 광석의 4% + 정복 보너스)" if ok else "10분 이상 해야 청석을 받아요 · 이번 판 " + str(int(t0 / 60.0)) + "분이라 청석이 없어요")
+	lmsg = ("[점수 " + _cm(sc0) + "] " if sc0 >= 0 else "") + "[배틀패스 +" + str(bx) + " XP] " + ("게임 종료! 청석 " + str(g) + "개를 받았어요 (번 광석의 4% + 정복 보너스)" if ok else "10분 이상 해야 청석을 받아요 · 이번 판 " + str(int(t0 / 60.0)) + "분이라 청석이 없어요")
 
 func to_lobby_saved() -> void:
 	if tut_mode:
@@ -7639,7 +7660,7 @@ func _defeat(f: Font) -> void:
 	var y := u.y / 2.0 - 30.0 + rise
 	draw_string(f, Vector2(0, y + 6), "패 배", HORIZONTAL_ALIGNMENT_CENTER, u.x, fs, Color(0.29, 0.04, 0.02, a))
 	draw_string(f, Vector2(0, y), "패 배", HORIZONTAL_ALIGNMENT_CENTER, u.x, fs, Color(1.0, 0.29, 0.23, a))
-	var sub := "10분 이상 플레이해야 청석을 받아요" if t < 600.0 else "시간 %d:%02d · 처치 %d · 정복 %d" % [int(t / 60.0), int(t) % 60, kills, captured()]
+	var sub := "시간 %d:%02d · 정복 %d · 점수 %s" % [int(t / 60.0), int(t) % 60, captured(), _cm(score())]
 	draw_string(f, Vector2(0, y + 40.0), sub, HORIZONTAL_ALIGNMENT_CENTER, u.x, 15, Color(1.0, 0.86, 0.84, a))
 
 # ═════════ 승리 연출 (웹 drawWin · 테마별 WJU) ═════════
@@ -7920,7 +7941,7 @@ func _victory(f: Font) -> void:
 	_ui_reset()
 	if wt > 0.7:
 		var a := minf(1.0, (wt - 0.7) * 2.0)
-		var sub: String = "외계 기지 " + str(outs.size()) + "개를 모두 정복했어요!" + ("  ·  " + ws.set + " 완성!" if ws.set != "" else "")
+		var sub: String = "외계 기지 " + str(outs.size()) + "개를 모두 정복했어요!  ·  점수 " + _cm(score()) + ("  ·  " + ws.set + " 완성!" if ws.set != "" else "")
 		draw_string(f, Vector2(0, c.y + minf(80.0, VW * 0.065)), sub, HORIZONTAL_ALIGNMENT_CENTER, VW, int(minf(24.0, VW * 0.02)), Color(0.91, 0.93, 0.97, a))
 	if wt > 1.4:
 		var a := minf(1.0, (wt - 1.4) * 1.6)
@@ -8953,6 +8974,8 @@ func update_game(dt: float) -> void:
 	# 죽은 로봇 정리
 	var ra: bool = ens.any(func(e): return e.raid)
 	for u in bots:
+		if u.hp <= 0:
+			pen += 10 + int(u.lv) + 10 * int(u.ev)
 		if u.hp <= 0 and is_cmb(u.t):
 			dead.append({"t": u.t, "lv": u.lv, "ev": u.ev, "rd": ra, "w": 0.0})
 	var r0 := bots.size()

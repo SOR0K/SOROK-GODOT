@@ -264,17 +264,91 @@ func _rec_tab() -> void:
 	var r2 := _row(body)
 	_tile(r2, "가장 빠른 승리", _tm(int(S.get("best", 0))), GOLD)
 	_tile(r2, "정복한 기지 (누적)", str(int(S.get("cap", 0))) + "개", INK)
+	_tile(r2, "최고 점수", g._cm(int(S.get("sc", 0))), GOLD)
 	if pl == 0:
 		_lab(body, "아직 끝낸 판이 없어요", 13, SUB)
 
 # ═════════ 랭킹 ═════════
+func _rank_q() -> Array:
+	var sq := {"from": [{"collectionId": "pub"}], "orderBy": [{"field": {"fieldPath": "sc_" + str(a.srv)}, "direction": "DESCENDING"}], "limit": 100}
+	var tk: String = await a.tok()
+	if tk == "":
+		return []
+	var r: Dictionary = await a.http(HTTPClient.METHOD_POST, a.FBDB + ":runQuery", PackedStringArray(["Authorization: Bearer " + tk, "Content-Type: application/json"]), JSON.stringify({"structuredQuery": sq}))
+	var out: Array = []
+	if not r.ok:
+		return out
+	for it in r.a:
+		if it is Dictionary and it.has("document"):
+			var D: Dictionary = a.dfields(it.document)
+			D._id = a.dpath(it.document).get_slice("/", a.dpath(it.document).get_slice_count("/") - 1)
+			out.append(D)
+	return out
+
+func _rank_row(p: Control, i: int, D: Dictionary, me: bool) -> void:
+	var h := _row(p)
+	var n := _lab(h, str(i), 15, GOLD if i <= 3 else SUB, true)
+	n.custom_minimum_size = Vector2(_fs(34), 0)
+	var nm := _lab(h, str(D.get("nick", "?")) + "#" + str(D.get("tag", "")), 15, GOLD if me else INK, me)
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nm.autowrap_mode = TextServer.AUTOWRAP_OFF
+	nm.clip_text = true
+	_lab(h, g._cm(int(D.get("sc_" + str(a.srv), 0))) + "점", 15, INK, true)
+
 func _rank_tab() -> void:
-	var c := _card(body, "🏆 랭킹", Color("#c9a255"))
-	_lab(c, "점수 기준을 정하는 중이에요", 18, GOLD, true)
-	_lab(c, "경쟁전이 열리면 순위가 나와요", 13, SUB)
 	var S := _stats()
-	var m := _card(body, "지금 내 기록")
-	_lab(m, "승리 " + str(int(S.get("w", 0))) + "   ·   가장 빠른 승리 " + _tm(int(S.get("best", 0))) + "   ·   정복한 기지 " + str(int(S.get("cap", 0))) + "개", 14, INK)
+	var m := _card(body, "", Color("#c9a255"))
+	var mr := _row(m)
+	var ml := _lab(mr, "내 최고 점수", 14, SUB)
+	ml.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lab(mr, g._cm(int(S.get("sc", 0))) + "점", 22, GOLD, true)
+	_lab(m, a.srv_name() + " · 일반전 한 판 최고 점수로 순위를 매겨요", 12.5, SUB)
+	_lab(m, "승리 1000 · 기지 10~70 · 60분보다 1분 빠를수록 +30 · 레이드 방어 +50 · 잃은 로봇 −(10 + 레벨 + 진화×10)", 12, SUB)
+	var fc := _card(body, "친구 순위")
+	var fl := _lab(fc, "불러오는 중…", 13, SUB)
+	var tc := _card(body, "전체 TOP 100")
+	var tl := _lab(tc, "불러오는 중…", 13, SUB)
+	_rank_fill(fc, fl, tc, tl)
+
+func _rank_fill(fc: Control, fl: Label, tc: Control, tl: Label) -> void:
+	var me := str(a.ses.uid) if a.ses != null else ""
+	var top: Array = await _rank_q()
+	if not is_instance_valid(tc):
+		return
+	var key := "sc_" + str(a.srv)
+	if top.is_empty():
+		tl.text = "아직 기록이 없어요"
+	else:
+		tl.queue_free()
+		var i := 0
+		for D in top:
+			i += 1
+			_rank_row(tc, i, D, D._id == me)
+	# 친구 순위: 나 + 친구들
+	var L: Array = []
+	var ids: Array = [me]
+	for D in fr_ok:
+		ids.append(D._id)
+	for id in ids:
+		if id == "":
+			continue
+		var r: Dictionary = await a.fs(HTTPClient.METHOD_GET, "pub/" + str(id))
+		if r.ok:
+			var P: Dictionary = a.dfields(r.j)
+			P._id = id
+			if int(P.get(key, 0)) > 0:
+				L.append(P)
+	if not is_instance_valid(fc):
+		return
+	if L.is_empty():
+		fl.text = "아직 기록이 없어요"
+		return
+	fl.queue_free()
+	L.sort_custom(func(x, y): return int(x.get(key, 0)) > int(y.get(key, 0)))
+	var j := 0
+	for D in L:
+		j += 1
+		_rank_row(fc, j, D, D._id == me)
 
 # ═════════ 친구 ═════════
 func _fpath(me: String, other: String) -> String:
