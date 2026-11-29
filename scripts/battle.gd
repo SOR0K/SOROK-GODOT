@@ -255,7 +255,7 @@ func _rec_tab() -> void:
 	var tl := _lab(hr, "#" + (str(a.ses.get("tag", "")) if a.ses != null else ""), 16, SUB)
 	tl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	tl.size_flags_vertical = Control.SIZE_SHRINK_END
-	_lab(hc, a.srv_name() + " 기록 · 일반전 기준 (판이 끝났을 때 쌓여요)", 12.5, SUB)
+	_lab(hc, a.srv_name() + " · 일반전", 12.5, SUB)
 	var r1 := _row(body)
 	_tile(r1, "플레이", str(pl) + "판", INK)
 	_tile(r1, "승리", str(w), GREEN)
@@ -265,13 +265,13 @@ func _rec_tab() -> void:
 	_tile(r2, "가장 빠른 승리", _tm(int(S.get("best", 0))), GOLD)
 	_tile(r2, "정복한 기지 (누적)", str(int(S.get("cap", 0))) + "개", INK)
 	if pl == 0:
-		_lab(body, "아직 끝낸 판이 없어요 · 일반전을 한 판 끝내면 여기에 기록이 쌓여요", 13, SUB)
+		_lab(body, "아직 끝낸 판이 없어요", 13, SUB)
 
 # ═════════ 랭킹 ═════════
 func _rank_tab() -> void:
 	var c := _card(body, "🏆 랭킹", Color("#c9a255"))
 	_lab(c, "점수 기준을 정하는 중이에요", 18, GOLD, true)
-	_lab(c, "경쟁전 점수 기준이 정해지면 전체 순위 TOP 100과 친구 순위가 여기에 나와요", 13, SUB)
+	_lab(c, "경쟁전이 열리면 순위가 나와요", 13, SUB)
 	var S := _stats()
 	var m := _card(body, "지금 내 기록")
 	_lab(m, "승리 " + str(int(S.get("w", 0))) + "   ·   가장 빠른 승리 " + _tm(int(S.get("best", 0))) + "   ·   정복한 기지 " + str(int(S.get("cap", 0))) + "개", 14, INK)
@@ -303,7 +303,7 @@ func load_friends() -> void:
 
 func _friend_tab() -> void:
 	var c := _card(body, "친구 추가")
-	_lab(c, "친구의 닉네임#태그를 넣어 신청해요 · 상대가 수락하면 친구가 돼요", 12.5, SUB)
+	_lab(c, "닉네임#태그로 친구 신청", 12.5, SUB)
 	var r := _row(c)
 	var n: LineEdit = a._input_box(r, "fn", "닉네임")
 	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -335,7 +335,7 @@ func _draw_friends(box: Control) -> void:
 			_b(h, "거절", func(): _remove(fid, "거절했어요"), "w")
 	var fc := _card(box, "👥 친구 (" + str(fr_ok.size()) + ")")
 	if fr_ok.is_empty():
-		_lab(fc, "아직 친구가 없어요 · 위에서 닉네임#태그로 신청해 보세요", 13, SUB)
+		_lab(fc, "아직 친구가 없어요", 13, SUB)
 	for D in fr_ok:
 		var fid: String = D._id
 		var h := _row(fc)
@@ -349,7 +349,7 @@ func _draw_friends(box: Control) -> void:
 				_remove(fid, "친구에서 삭제했어요"), "r")
 		_pub_line(fid, st_l)
 	if not fr_out.is_empty():
-		var oc := _card(box, "📤 보낸 신청 (" + str(fr_out.size()) + ") · 상대가 수락하면 친구가 돼요")
+		var oc := _card(box, "📤 보낸 신청 (" + str(fr_out.size()) + ")")
 		for D in fr_out:
 			var fid: String = D._id
 			var h := _row(oc)

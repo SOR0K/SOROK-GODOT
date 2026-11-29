@@ -315,7 +315,7 @@ func new_game(mw: int = MAP_NEW) -> void:
 	zm = 1.0
 	cam.zoom = Vector2.ONE
 	_clamp_cam()
-	msg("정찰 로봇을 만들어 주변을 밝혀 보세요 · 정찰 로봇은 연료가 떨어지면 고장나요")
+	msg("정찰 로봇으로 어둠을 밝혀 보세요")
 
 func _far(arr: Array, p: Vector2, r: float) -> bool:
 	for m in arr:
@@ -800,7 +800,7 @@ func squad(us: Array, tg: Dictionary) -> void:
 				q.spc = 0.0
 			row += 1
 			i += 8
-	msg("공격 대형으로 모이는 중… 다 모이면 한꺼번에 돌격해요")
+	msg("공격 대형으로 모이는 중…")
 
 func sq_tick(u: Dictionary) -> void:
 	var G: Dictionary = u.sq
@@ -926,7 +926,7 @@ func _miner(u: Dictionary, dt: float) -> void:
 			u.goal = B + Vector2(rng.randf_range(-80, 80), rng.randf_range(-80, 80))
 			if t - mdm > 6.0:
 				mdm = t
-				msg("⛏ 광산이 바닥나서 채굴 로봇이 기지로 돌아와요. 다른 광산을 지정해 주세요")
+				msg("⛏ 광산이 바닥났어요 · 다른 광산을 지정해 주세요")
 			return
 	if u.st == "go":
 		var r := move_to(u, m.p, dt)
@@ -964,7 +964,7 @@ func _miner(u: Dictionary, dt: float) -> void:
 				u.goal = B + Vector2(rng.randf_range(-80, 80), rng.randf_range(-80, 80))
 				if t - mdm > 6.0:
 					mdm = t
-					msg("⛏ 광산이 바닥나서 채굴 로봇이 기지에 대기해요. 다른 광산을 지정해 주세요")
+					msg("⛏ 광산이 바닥났어요 · 다른 광산을 지정해 주세요")
 
 func _support(u: Dictionary, dt: float) -> void:
 	var b = null
@@ -1136,7 +1136,7 @@ func produce(k: String) -> void:
 		return
 	var c: int = UT[k].c
 	if cap_n(k) >= CAP[k]:
-		msg(("전투 로봇(근접·원거리·지원)은 부활 대기 포함 최대 40대예요") if is_cmb(k) else (UT[k].n + " 로봇은 최대 " + str(CAP[k]) + "대예요"))
+		msg(("전투 로봇은 최대 40대예요") if is_cmb(k) else (UT[k].n + " 로봇은 최대 " + str(CAP[k]) + "대예요"))
 		return
 	if ore < c:
 		msg("광석이 부족해요 (" + str(c) + " 필요)")
@@ -1436,7 +1436,7 @@ func command_move(s: Array, w: Vector2) -> void:
 		sfx("cmd_mv")
 		fx.append({"k": "mv", "p": w, "t": 0.75, "pts": s.map(func(q): return q.p)})
 	if fail > 0:
-		msg("밝혀진 길이 없어서 갈 수 없어요 · 정찰 로봇으로 길을 먼저 밝혀 주세요")
+		msg("밝혀진 길이 없어요 · 정찰 로봇으로 먼저 밝혀 주세요")
 
 func box_rect() -> Rect2:
 	return Rect2(box_a, Vector2.ZERO).expand(box_b)
@@ -1610,28 +1610,28 @@ func shop_cards() -> Array:
 			out.append({"act": "prod", "k": k, "n": UT[k].n + " 로봇 (" + str(cap_n(k)) + "/" + str(CAP[k]) + ")", "cost": str(c), "on": ore >= c and cap_n(k) < CAP[k], "desc": _unit_desc(k)})
 		var best = _best_dead()
 		if best == null:
-			out.append({"act": "rev", "n": "즉시 부활 (대기 없음)", "cost": "", "on": false, "desc": "전투 로봇(근접·원거리·지원)은 죽어도 레벨·진화 그대로 기지에서 부활해요. 대기 시간 8초 + 레벨당 3초 + 진화 단계당 10초, 레이드 중에 죽으면 1.5배. 이 버튼은 가장 강한 대기 로봇을 광석으로 바로 부활시켜요 (레벨×15 + 진화×30)."})
+			out.append({"act": "rev", "n": "즉시 부활 (대기 없음)", "cost": "", "on": false, "desc": "죽은 전투 로봇은 레벨·진화 그대로 부활해요 (8초 + 레벨×3초 + 진화×10초)"})
 		else:
 			var rc := 15 * int(best.lv) + 30 * int(best.ev)
-			out.append({"act": "rev", "n": "즉시 부활 · " + UT[best.t].n + " Lv" + str(best.lv), "cost": str(rc), "on": ore >= rc, "desc": "부활 대기 중인 가장 강한 로봇을 광석으로 바로 부활시켜요 (레벨×15 + 진화×30)."})
+			out.append({"act": "rev", "n": "즉시 부활 · " + UT[best.t].n + " Lv" + str(best.lv), "cost": str(rc), "on": ore >= rc, "desc": "가장 강한 대기 로봇을 바로 부활 (레벨×15 + 진화×30)"})
 	elif shop_tab == "item":
-		out.append({"act": "dr", "n": "정찰 드론" + ("" if dr_cd <= 0.0 else " (" + str(snappedf(dr_cd, 0.1)) + "초)"), "cost": "25", "on": dr_cd <= 0.0 and ore >= 25.0, "desc": "던진 곳 반경 260을 4초 동안 보여줘요. 재사용 대기 " + str(d_cd()) + "초 (시간이 지날수록 짧아져요)."})
-		out.append({"act": "vb", "n": "시야 폭탄" + ("" if vb_cd <= 0.0 else " (%d:%02d)" % [int(vb_cd / 60.0), int(vb_cd) % 60]), "cost": "60", "on": vb_cd <= 0.0 and ore >= 60.0, "desc": "던진 곳 반경 180을 영구적으로 밝혀요. 재사용 대기 " + str(int(vb_cdv())) + "초 (시간이 지날수록 짧아져요)."})
-		out.append({"act": "oilb", "n": "기름 구매 (보유 " + str(oil) + ")", "cost": "40", "on": ore >= 40.0, "desc": "기름 1개를 사요. 들고 로봇 근처에 뿌리면 반경 70 안의 로봇이 20초간 이동·공격 속도 +30%, 공격력 +10%, 정찰 로봇은 연료 +50%."})
-		out.append({"act": "oilh", "n": "기름 들기 (보유 " + str(oil) + ")", "cost": "", "on": oil > 0, "desc": "기름을 들고 지도에서 로봇 근처를 누르면 뿌려요. 단축키 6 또는 Space."})
+		out.append({"act": "dr", "n": "정찰 드론" + ("" if dr_cd <= 0.0 else " (" + str(snappedf(dr_cd, 0.1)) + "초)"), "cost": "25", "on": dr_cd <= 0.0 and ore >= 25.0, "desc": "반경 260을 4초 동안 보여줘요 · 재사용 " + str(d_cd()) + "초"})
+		out.append({"act": "vb", "n": "시야 폭탄" + ("" if vb_cd <= 0.0 else " (%d:%02d)" % [int(vb_cd / 60.0), int(vb_cd) % 60]), "cost": "60", "on": vb_cd <= 0.0 and ore >= 60.0, "desc": "반경 180을 영구히 밝혀요 · 재사용 " + str(int(vb_cdv())) + "초"})
+		out.append({"act": "oilb", "n": "기름 구매 (보유 " + str(oil) + ")", "cost": "40", "on": ore >= 40.0, "desc": "반경 70 로봇 20초간 이속·공속 +30% · 공격력 +10% · 정찰 연료 +50%"})
+		out.append({"act": "oilh", "n": "기름 들기 (보유 " + str(oil) + ")", "cost": "", "on": oil > 0, "desc": "로봇 근처를 누르면 뿌려요" + ("" if touch_ui() else " · 단축키 6")})
 	else:
 		var s := selected()
 		var cost := 0
 		for q in s:
 			if q.lv < 11:
 				cost += lvup_cost(q)
-		out.append({"act": "upsel", "n": "선택 업그레이드 (" + str(s.size()) + "대)", "cost": str(cost) if cost > 0 else "", "on": cost > 0 and ore >= 15.0, "desc": "선택한 로봇을 레벨이 낮은 순서대로 1레벨씩 올려요 (15 + 레벨×10)."})
+		out.append({"act": "upsel", "n": "선택 업그레이드 (" + str(s.size()) + "대)", "cost": str(cost) if cost > 0 else "", "on": cost > 0 and ore >= 15.0, "desc": "낮은 레벨부터 1레벨씩 (15 + 레벨×10)"})
 		var evn := 0
 		for q in s:
 			if q.lv >= 11 and q.ev < 3:
 				evn += 1
-		out.append({"act": "evo", "n": "선택 진화 (" + str(evn) + "대)", "cost": "", "on": evn > 0, "desc": "11레벨 로봇을 진화석으로 진화시켜요 (1단계 11 · 2단계 22 · 3단계 33개)."})
-		out.append({"act": "sell", "n": "한 번 더 누르면 판매" if t < sell_arm else "선택 판매", "cost": "", "on": not s.is_empty(), "desc": "판매하면 광석을 일부 돌려받아요. 진화한 로봇은 진화석을 절반만 돌려받아요."})
+		out.append({"act": "evo", "n": "선택 진화 (" + str(evn) + "대)", "cost": "", "on": evn > 0, "desc": "11레벨 로봇 진화 (진화석 11 · 22 · 33)"})
+		out.append({"act": "sell", "n": "한 번 더 누르면 판매" if t < sell_arm else "선택 판매", "cost": "", "on": not s.is_empty(), "desc": "광석 일부 환급 · 진화석은 절반"})
 		for k in ["c", "r", "h", "m", "s"]:
 			var n := 0
 			var ucost := 0
@@ -1640,21 +1640,21 @@ func shop_cards() -> Array:
 					n += 1
 					if q.lv < 11 and ucost == 0:
 						ucost = lvup_cost(q)
-			out.append({"act": "uptype", "k": k, "n": UT[k].n + " 업그레이드 (" + str(n) + "대)", "cost": str(ucost) if ucost > 0 else "", "on": ucost > 0 and ore >= ucost, "desc": UT[k].n + " 로봇 중 레벨이 가장 낮은 로봇부터 1레벨씩 올려요."})
+			out.append({"act": "uptype", "k": k, "n": UT[k].n + " 업그레이드 (" + str(n) + "대)", "cost": str(ucost) if ucost > 0 else "", "on": ucost > 0 and ore >= ucost, "desc": UT[k].n + " 로봇을 낮은 레벨부터 1레벨씩"})
 	return out
 
 func _unit_desc(k: String) -> String:
 	match k:
 		"s":
-			return "빠르고 시야가 넓어요. 암흑을 밝히는 유일한 로봇. 연료가 다 떨어지면 고장나요. 최대 3대."
+			return "어둠을 밝혀요 · 연료가 떨어지면 고장 · 최대 3대"
 		"m":
-			return "광산을 눌러 지정하면 캐서 기지로 날라요. 6레벨부터 보라색 진화 광산에서 진화석을 캐요. 최대 15대."
+			return "광산을 지정하면 캐서 날라요 · 6레벨부터 진화 광산 · 최대 15대"
 		"c":
-			return "체력이 높은 탱커. 앞에서 적을 막아요. 전투 로봇은 부활 대기 포함 최대 40대."
+			return "앞에서 막는 탱커 · 전투 로봇 최대 40대"
 		"r":
-			return "사거리 150의 딜러. 근접 로봇 뒤에서 쏴요."
+			return "사거리 150 딜러"
 		_:
-			return "다친 아군을 따라다니며 치료해요."
+			return "다친 아군 치료"
 
 func _best_dead():
 	var best = null
@@ -1807,7 +1807,8 @@ func ui_press(it: Dictionary, rclick: bool = false) -> void:
 		"shopx":
 			shop_open = false
 		"save":
-			msg("저장·이어하기는 다음 단계(로비)에서 연결돼요")
+			save_game()
+			msg("저장했어요")
 		"quit":
 			if t < quit_arm:
 				quit_arm = 0.0
@@ -1937,11 +1938,11 @@ func lvup_one(u: Dictionary) -> bool:
 
 func hold_oil() -> void:
 	if oil <= 0:
-		msg("기름이 없어요. 상점 아이템 탭에서 먼저 구매해 주세요")
+		msg("기름이 없어요 · 상점에서 사 주세요")
 		return
 	aim = "" if aim == "oil" else "oil"
 	if aim == "oil":
-		msg("기름을 뿌릴 곳을 누르세요 (원 안의 로봇 모두에게 적용)")
+		msg("기름을 뿌릴 곳을 누르세요")
 
 func start_aim(k: String) -> void:
 	if k == "vb":
@@ -1966,7 +1967,7 @@ func throw_at(w: Vector2) -> void:
 	if aim == "oil":
 		var us_: Array = bots.filter(func(q): return (q.p as Vector2).distance_to(w) <= 70.0)
 		if us_.is_empty():
-			msg("범위 안에 로봇이 없어요. 로봇 근처를 눌러 주세요")
+			msg("범위 안에 로봇이 없어요")
 			return
 		var sc := 0
 		for q in us_:
@@ -2503,7 +2504,7 @@ func end_game(retry: bool = false) -> void:
 		return
 	scene = "lobby"
 	lsec = "main"
-	lmsg = "[배틀패스 +" + str(bx) + " XP] " + ("게임 종료! 청석 " + str(g) + "개를 받았어요 (번 광석의 4% + 정복 보너스)" if ok else "10분 이상 플레이해야 청석을 받아요. 이번 판은 " + str(int(t0 / 60.0)) + "분이라 청석이 없어요")
+	lmsg = "[배틀패스 +" + str(bx) + " XP] " + ("게임 종료! 청석 " + str(g) + "개를 받았어요 (번 광석의 4% + 정복 보너스)" if ok else "10분 이상 해야 청석을 받아요 · 이번 판 " + str(int(t0 / 60.0)) + "분이라 청석이 없어요")
 
 func to_lobby_saved() -> void:
 	save_game()
@@ -2516,17 +2517,17 @@ func to_lobby_saved() -> void:
 func tut_steps() -> Array:
 	var T := touch_ui()
 	return [
-		["Sorok에 오신 걸 환영해요!", "목표는 지도 곳곳에 있는 외계 기지 30개를 정복하는 거예요. 광석을 캐서 로봇을 만들고, 키우고, 진격하세요.", false],
-		["지도 둘러보기", "한 손가락으로 지도를 끌어 보세요. 아래 [기지] 버튼을 누르면 언제든 기지로 돌아와요." if T else "WASD나 방향키, 화면 가장자리에 마우스 대기, 좌클릭 드래그로 지도를 움직여 보세요. Q를 누르면 언제든 기지로 돌아와요.", true],
-		["상점 열기", "아래 [상점] 버튼을 눌러 보세요. 로봇 생산, 아이템, 업그레이드가 모두 여기 있어요." if T else "Y를 눌러 상점을 열어 보세요. 로봇 생산, 아이템, 업그레이드가 모두 여기 있어요.", true],
-		["채굴 로봇 만들기", "로봇 생산 탭에서 채굴 로봇(광석 35)을 눌러 구매하세요." if T else "로봇 생산 탭에서 채굴 로봇(광석 35)을 우클릭해서 구매하세요. 상점에서는 우클릭으로 사요.", true],
-		["광석 캐기", "상점을 닫고, 채굴 로봇을 누른 뒤 기지 근처의 청록색 광산을 누르세요. 알아서 캐서 기지로 날라요." if T else "Esc로 상점을 닫고, 채굴 로봇을 클릭한 뒤 기지 근처의 청록색 광산을 클릭하세요. 알아서 캐서 기지로 날라요.", true],
-		["어둠 밝히기", "정찰 로봇(광석 15)을 만들어 선택한 뒤 어두운 곳을 " + ("누르세요" if T else "클릭하세요") + ". 지나간 곳의 시야가 밝혀져요. 연료가 다 떨어지면 고장나요.", true],
-		["전투 로봇 만들기", "광석이 모이면 근접 로봇(40)이나 원거리 로봇(55)을 만드세요. 채굴 로봇이 광석을 모으는 동안 잠깐 기다려도 돼요.", true],
-		["부대 지휘", "화면을 꾹 누른 채 끌면 로봇을 묶을 수 있어요. [전체] 버튼은 전체 선택이에요. 묶은 상태로 땅을 누르면 그곳으로 이동해요." if T else "우클릭을 누른 채 드래그하면 로봇을 묶을 수 있어요. E는 전체 선택이에요. 묶은 상태로 좌클릭하면 그곳으로 이동해요.", true],
-		["외계 기지 정복", "보라색 외계 기지를 " + ("누르면" if T else "클릭하면") + " 공격해요. 기지에서 멀수록 강하니 가까운 곳부터 정복하세요. 기지를 정복하면 광석 보너스와 수입이 생겨요.", false],
-		["레이드에 대비하세요", "15분부터 5~10분마다 레이드가 기지로 몰려와요. 미니맵의 빨간 표시를 보고 기지를 지키세요. 기지가 파괴되면 패배예요.", false],
-		["준비 완료!", ("[정보]는 게임 기록, 왼쪽 위 버튼은 일시정지, 아래 1~5 칸은 로봇 종류별 전체 선택, 6 칸은 기름 들기예요." if T else "I는 게임 정보, Esc는 일시정지, T는 깃발 꽂기, 1~5는 로봇 종류별 전체 선택, Ctrl+1~5나 숫자 두 번은 그 로봇들 위치로 화면 이동, 6이나 스페이스는 기름 들기예요.") + " 10분 이상 하고 끝내면 청석을 받아 로비에서 스킨을 살 수 있어요. 행운을 빌어요!", false]]
+		["Sorok에 오신 걸 환영해요!", "외계 기지 30개를 모두 정복하면 승리예요.", false],
+		["지도 둘러보기", "한 손가락으로 지도를 끌어 보세요. [기지]를 누르면 돌아와요." if T else "WASD나 좌클릭 드래그로 지도를 움직여 보세요. Q를 누르면 돌아와요.", true],
+		["상점 열기", "[상점]을 눌러 보세요." if T else "Y를 눌러 상점을 열어 보세요.", true],
+		["채굴 로봇 만들기", "채굴 로봇(광석 35)을 눌러 사세요." if T else "채굴 로봇(광석 35)을 우클릭해서 사세요.", true],
+		["광석 캐기", "상점을 닫고 채굴 로봇 → 청록색 광산을 누르세요." if T else "Esc로 상점을 닫고 채굴 로봇 → 청록색 광산을 클릭하세요.", true],
+		["어둠 밝히기", "정찰 로봇(광석 15)을 만들고 어두운 곳을 " + ("누르세요." if T else "클릭하세요."), true],
+		["전투 로봇 만들기", "근접 로봇(40)이나 원거리 로봇(55)을 만드세요.", true],
+		["부대 지휘", "꾹 누르고 끌면 묶여요. 땅을 누르면 이동해요." if T else "우클릭 드래그로 묶고, 좌클릭으로 이동해요. E는 전체 선택.", true],
+		["외계 기지 정복", "보라색 외계 기지를 " + ("누르면" if T else "클릭하면") + " 공격해요. 가까운 곳일수록 약해요.", false],
+		["레이드에 대비하세요", "10분쯤부터 레이드가 기지로 몰려와요. 기지가 부서지면 패배예요.", false],
+		["준비 완료!", ("아래 1~5 칸은 종류별 선택, 6 칸은 기름이에요." if T else "1~5 종류별 선택 · 6 기름 · T 깃발 · Tab 조작법") + " 행운을 빌어요!", false]]
 
 func _tut_ok(i: int) -> bool:
 	match i:
@@ -2908,12 +2909,12 @@ func promos() -> Array:
 	var lv := bp_lv()
 	if SV.fbox > 0:
 		var tl: Array = TS.filter(func(q): return not q.has("ex"))
-		P.append({"c": "g", "tag": "선물 도착", "t": "무료 소로 상자 " + str(SV.fbox) + "개", "d": "배틀패스에서 받은 상자가 기다리고 있어요 · 지금 바로 열어 보세요", "b": "상자 열러 가기", "go": "box", "pv": ["t", tl[day % tl.size()].id]})
+		P.append({"c": "g", "tag": "선물 도착", "t": "무료 소로 상자 " + str(SV.fbox) + "개", "d": "배틀패스 보상 상자가 기다려요", "b": "상자 열러 가기", "go": "box", "pv": ["t", tl[day % tl.size()].id]})
 	if SV.sfrag >= 30:
-		P.append({"c": "s", "tag": "★ 별 파편 30개 달성", "t": "걸작을 제작할 수 있어요", "d": "원하는 걸작 로봇·기지·테마를 골라 바로 만들어 보세요", "b": "걸작 제작하기", "go": "star", "pv": ["mset", day % 3]})
-	var pass_ := {"c": "s", "tag": "배틀패스 · " + SEASON.n, "t": "패스 전용 은하 세트", "d": ("프리미엄 진행 중 · " + str(lv) + " / 30단계 · 30단계에 은하 사령관") if bp().prem else "청석 2,000으로 프리미엄 해금 · 10 · 20 · 30단계에서 은하 세트 획득", "b": "배틀패스 보기", "go": "pass", "pv": ["set", {"r": "k11", "b": "b12", "t": "tk11"}]}
+		P.append({"c": "s", "tag": "★ 별 파편 30개 달성", "t": "걸작을 제작할 수 있어요", "d": "원하는 걸작을 골라 만들 수 있어요", "b": "걸작 제작하기", "go": "star", "pv": ["mset", day % 3]})
+	var pass_ := {"c": "s", "tag": "배틀패스 · " + SEASON.n, "t": "패스 전용 은하 세트", "d": ("프리미엄 · " + str(lv) + " / 30단계") if bp().prem else "청석 2,000으로 프리미엄 해금", "b": "배틀패스 보기", "go": "pass", "pv": ["set", {"r": "k11", "b": "b12", "t": "tk11"}]}
 	var S: Dictionary = MSET[(day + 1) % 3]
-	var star := {"c": "s", "tag": "★ 걸작 · 별 뽑기 한정", "t": S.n, "d": item(S.r).n + " · " + item(S.b).n + " · " + item(S.t).n + " · 로봇 모양부터 기지까지 완전히 새로운 모습", "b": "별 뽑기 보러 가기", "go": "star", "pv": ["mset", (day + 1) % 3]}
+	var star := {"c": "s", "tag": "★ 걸작 · 별 뽑기 한정", "t": S.n, "d": item(S.r).n + " · " + item(S.b).n + " · " + item(S.t).n, "b": "별 뽑기 보러 가기", "go": "star", "pv": ["mset", (day + 1) % 3]}
 	var K: Array = SK.filter(func(q): return q.g == "kro" and not q.has("ex"))
 	var k: Dictionary = K[day % K.size()]
 	var dly := {"c": "g", "tag": "오늘의 추천 스킨", "t": k.n, "d": k.d + " · 크로 등급 · 청석 " + str(k.p) + (" · 보유 중" if owns(k.id) else ""), "b": "로봇 스킨 보기", "go": "r", "pv": ["s", k.id]}
@@ -2975,7 +2976,7 @@ func _lobby_main(f: Font, hov) -> void:
 	draw_string(f, cr.position + Vector2(20, 142), "출격 준비 완료", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("#ffe6a6"))
 	if app_ver != "":
 		draw_string(f, Vector2(0, ui_size().y - 10.0), "버전 " + app_ver, HORIZONTAL_ALIGNMENT_RIGHT, ui_size().x - 12.0, 11, Color("#5a6672"))
-	draw_string(f, cr.position + Vector2(20, 166), "난이도 어려움 · 로봇 " + skn.get("n", "기본") + " · 기지 " + bsk.get("n", "기본") + " · 테마 " + thm.get("n", "기본"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#c9d4dc"))
+	draw_string(f, cr.position + Vector2(20, 166), "로봇 " + skn.get("n", "기본") + " · 기지 " + bsk.get("n", "기본") + " · 테마 " + thm.get("n", "기본"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#c9d4dc"))
 	var tot := SK.size() + BS.size() + TS.size()
 	var own: int = SV.own.size() + SV.bown.size() + SV.town.size()
 	var tiles := {"lshop": ["상점", "소로 상자 · ★ 걸작 · 세트", Color("#c9a255")], "lstore": ["창고", "보유 스킨 " + str(own) + " / " + str(tot) + (" · 무료 상자 " + str(SV.fbox) if SV.fbox > 0 else ""), Color("#2f8a78")],
@@ -5173,7 +5174,7 @@ func _L_bph(x0: float, y: float, W: float) -> float:
 	var bx := x0 + lvw + 14.0
 	_E({"k": "bar", "r": Rect2(bx, cy - 20.0, xw, 22.0), "v": 1.0 if lv >= 30 else cur / 500.0, "s": "MAX" if lv >= 30 else str(cur) + " / 500 XP"})
 	var dy := cy + 18.0
-	for l in _wrap(ThemeDB.fallback_font, "플레이 1분 +10 · 적 처치 +2 · 기지 정복 +30 · 레이드 방어 +50 · 게임이 끝날 때 들어와요", 12, xw):
+	for l in _wrap(ThemeDB.fallback_font, "1분 +10 · 처치 +2 · 정복 +30 · 레이드 방어 +50", 12, xw):
 		_E({"k": "t", "p": Vector2(bx, dy), "s": l, "fs": 12, "c": Color("#8a9bad")})
 		dy += 16.0
 	var x := bx + xw + 14.0
@@ -5471,7 +5472,7 @@ func _rows_store() -> Array:
 	return R
 
 func _rows_pass() -> Array:
-	return [{"season": true}, {"bph": true}, {"track": true}, {"p": "30단계 프리미엄 보상 · 패스 전용 은하 세트 (10단계 기지 · 20단계 테마 · 30단계 로봇) · 패스 전용 스킨은 상점과 상자에서 나오지 않아요", "mb": 4.0}]
+	return [{"season": true}, {"bph": true}, {"track": true}, {"p": "패스 전용 은하 세트 · 10단계 기지 · 20단계 테마 · 30단계 로봇", "mb": 4.0}]
 
 func _bgm_name(id: String) -> String:
 	if id == "auto":
@@ -5498,19 +5499,18 @@ func _rows_set() -> Array:
 	R.append({"row2": [{"l": "튜토리얼 다시하기 (새 게임으로 시작)", "a": "ltut"}]})
 	R.append({"h": "화면"})
 	R.append({"vol": [["UI 크기", "uis"]]})
-	R.append({"p": "버튼 · 상점 · 로비 · 지도 글씨 크기를 한꺼번에 줄이거나 키워요. 폰은 100%여도 PC보다 작게 맞춰져 있어요."})
 	R.append({"h": "소리"})
 	R.append({"vol": [["효과음", "vol_s"], ["배경음", "vol_b"]], "btn": {"l": "음소거 해제" if SV.mute else "음소거", "a": "lmute", "fs": 13}})
-	R.append({"p": "게임 중에도 M 키로 음소거를 켜고 끌 수 있어요"})
+	if not touch_ui():
+		R.append({"p": "게임 중 M 키로 음소거"})
 	R.append({"h": "배경음"})
 	var sw := 0.0
 	for id in _bgm_opts():
 		sw = maxf(sw, _tw(_bgm_name(id), 14) + 46.0)
 	R.append({"sel": _bgm_name(str(SV.get("bgm", "auto"))), "sel_w": sw})
-	R.append({"p": "테마마다 배경음이 달라요. 가진 테마의 곡은 따로 골라 들을 수 있어요. ★ 걸작 테마는 웅장한 전용곡이 있고, 걸작 세트를 완성하면 레이드 때 전용 편곡이 나와요."})
 	R.append({"h": "조작"})
 	R.append({"row2": [{"l": "조작법 전체 보기" + ("" if touch_ui() else " (Tab)"), "a": "lkeys"}, {"l": "계정 관리", "a": "lacct"}]})
-	R.append({"p": "한 손가락으로 지도 이동 · 두 손가락으로 확대 · 탭 선택·명령 · 같은 종류 두 번 탭 = 모두 선택 · 꾹 누르고 끌어서 묶기" if touch_ui() else "좌클릭 명령 · 좌클릭 드래그나 WASD로 지도 이동 · 우클릭 누른 채 드래그로 로봇 묶기 · 1~5 로봇 종류별 선택 · Ctrl(또는 Shift)+1~5 또는 숫자 두 번 = 그 로봇들이 모인 곳으로 화면 이동 · 6/스페이스 기름 · T 깃발 · Ctrl+휠 확대/축소"})
+	R.append({"p": "한 손가락 이동 · 두 손가락 확대 · 탭 명령 · 꾹 눌러 끌면 묶기" if touch_ui() else "좌클릭 명령 · 우클릭 끌기로 묶기 · WASD 이동 · 1~5 종류 선택"})
 	R.append({"h": "데이터"})
 	R.append({"row2": [{"l": "정말? 한 번 더" if wipe_arm == "lwipe" else "청석·스킨 초기화", "a": "lwipe"}, {"l": "정말? 한 번 더" if wipe_arm == "lwipeall" else "게임 전체 초기화", "a": "lwipeall", "sty": "red"}]})
 	return R
@@ -5538,7 +5538,7 @@ func _build_cos() -> void:
 	var tabs: Array = []
 	var cur := ""
 	if lsec == "shop":
-		for l in _wrap(ThemeDB.fallback_font, "게임이 끝나면 그 판에 번 광석 총량의 4% + 정복한 기지마다 보너스(1구역 10 ~ 7구역 70)가 청석으로 들어와요. 스킨은 모든 로봇에 적용돼요.", 12, iw):
+		for l in _wrap(ThemeDB.fallback_font, "판이 끝나면 번 광석의 4% + 정복 보너스가 청석으로 들어와요", 12, iw):
 			cos_hdr.append({"k": "t", "p": Vector2(x0, y + 13.0), "s": l, "fs": 12, "c": Color("#8a9bad")})
 			y += 18.0
 		y += 19.0
@@ -6414,7 +6414,6 @@ func _pset_draw(f: Font, hov) -> void:
 	_bglow(r, Color(0, 0, 0, 0.6), 24.0, 14.0)
 	_gbox(r, Color("#121a22"), 180.0, 14.0, Color("#c9a255"))
 	draw_string(fb(), r.position + Vector2(24.0, 42.0), "설정", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#ffd76a"))
-	draw_string(f, r.position + Vector2(80.0, 42.0), "게임 중에 바꿀 수 있는 것들이에요", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#8a9bad"))
 	var names := {"vol_s": "효과음", "vol_b": "배경음", "uis": "UI 크기"}
 	for it in ui:
 		var R: Rect2 = it.r
@@ -6563,7 +6562,7 @@ func _rows_prob() -> Array:
 	var gold := Color("#e8c36a")
 	var R: Array = []
 	R.append({"jump": [["소로 상자", "box", "gift"], ["파편 개수", "frag", ""], ["★ 별 뽑기", "star", ""], ["배틀패스", "bp", "scroll"]]})
-	R.append({"p": "모든 확률은 게임 안에서 실제로 쓰이는 값과 같아요 · 뽑을 때마다 따로따로 적용돼요", "mb": 12.0})
+	R.append({"p": "게임 안 실제 확률 그대로예요", "mb": 12.0})
 	R.append({"anchor": "box"})
 	R.append({"pcard": {"t": "소로 상자", "ic": "gift", "sub": "청석 600", "col": gold, "rows": [
 		["주 등급 로봇 스킨 파편", 0.4 * 0.82 * JN, "1종당 " + _pc(0.4 * 0.82 * JN / rj) + " · " + str(rj) + "종"],
@@ -6575,51 +6574,40 @@ func _rows_prob() -> Array:
 	R.append({"anchor": "frag"})
 	R.append({"pcard": {"t": "한 번에 나오는 파편 개수", "sub": "로봇 6 · 기지 5 · 테마 4개면 완성", "col": Color("#7fd2ff"), "rows": [
 		["파편 1개", 0.65, ""], ["파편 2개", 0.25, ""], ["파편 3개", 0.10, ""]]}})
-	R.append({"p": "이미 가진 스킨의 파편은 청석으로 돌려받아요 · 주 15 · 기지 20 · 크로 60 (파편 1개당)", "mb": 12.0})
+	R.append({"p": "가진 스킨의 파편은 청석으로 돌려받아요 (1개당 주 15 · 기지 20 · 크로 60)", "mb": 12.0})
 	var Q := 1.0 - 1e-5
 	R.append({"anchor": "star"})
 	R.append({"pcard": {"t": "★ 별 뽑기", "sub": "별석 15", "col": Color("#c08cff"), "rows": [
 		["별 파편 1개", 0.54 * Q, ""], ["별 파편 2개", 0.32 * Q, ""], ["별 파편 3개", 0.11 * Q, ""], ["별 파편 4개", 0.03 * Q, ""],
 		["★ 걸작 완품", 1e-5, "아직 없는 걸작 " + str(ms) + "종 중 1개 · 500번째는 확정", Color("#ffd25a")]]}})
-	R.append({"p": "천장: 500번째 뽑기는 걸작 완품 확정 · 완품이 나오면 천장 초기화 · 별 파편 30개로 원하는 걸작 제작 · 걸작을 모두 가졌다면 완품 대신 별 파편 30개", "mb": 12.0})
+	R.append({"p": "500번째 뽑기는 완품 확정 · 별 파편 30개로 원하는 걸작 제작", "mb": 12.0})
 	R.append({"anchor": "bp"})
 	R.append({"h": "배틀패스", "ic": "scroll"})
-	R.append({"p": "배틀패스 보상은 확률이 아닌 확정 보상이에요. 크로 파편 보상은 아직 없는 크로 로봇·테마 중 1종에 균등하게 들어가요."})
+	R.append({"p": "배틀패스 보상은 확정 보상이에요"})
 	return R
 
 # ── 패치 노트 ──
 const PNOTES := [
-	["11월 26일 밤", "로비 다듬기", [
-		["new", "user", "왼쪽 위 프로필 카드 · 계정 관리 창을 새로 꾸몄어요"],
-		["new", "scroll", "패치 노트를 보기 쉽게 새로 꾸몄어요"],
-		["up", "chart", "확률표를 한눈에 보기 쉽게 (바로 가기 버튼 · 막대 그래프)"],
-		["up", "note", "테마곡 미리듣기 중이면 버튼이 빛나고 남은 시간이 보여요 · 한 번 더 누르면 멈춰요"],
-		["up", "crown", "청석이 모이면 배틀패스 해금 · 단계 구매 버튼이 금색으로 빛나요"],
-		["up", "", "스크롤 막대를 손가락 · 마우스로 잡고 끌 수 있어요 · PC는 좌클릭 끌기로도 스크롤"],
-		["fix", "gift", "상자 결과 카드가 창 밖으로 삐져나오던 문제"],
-		["fix", "", "환영 문구가 청석 칸에 붙어 보이던 문제"]]],
-	["11월 26일", "상점 · 조작 웹과 똑같이", [
-		["new", "gift", "상점 · 상자 열기 · 창고 · 배틀패스 · 설정을 웹과 똑같은 모양으로"],
-		["new", "scroll", "뽑기 내역 · 충전 탭"],
-		["up", "", "PC 마우스: 좌클릭 = 로봇 선택 · 명령 / 우클릭 = 묶기 · 빈 곳 선택 해제"],
-		["up", "", "앱을 내렸다 다시 켜면 지난 시간만큼 게임이 이어져요 (최대 5분)"],
-		["fix", "crown", "레이드를 막아도 배틀패스 XP가 안 들어오던 문제"],
-		["new", "sparkle", "테스트 모드: 재화 무한 (진짜 계정 기록은 안 건드려요)"]]],
-	["11월 26일", "꾸미기 · 계정 · 앱", [
-		["new", "crown", "로봇 · 기지 · 테마 스킨 · 걸작 · 세트 · 소로 상자 · 별 뽑기 · 배틀패스"],
-		["new", "note", "테마 배경음 27곡 · 레이드 · 걸작 세트 전용 편곡"],
-		["new", "user", "웹과 같은 계정으로 로그인 · 클라우드 저장"],
-		["new", "gem", "PC exe · 안드로이드 apk · 새 버전 알림"],
-		["new", "sparkle", "SOROMA GAMES 인트로 · 테마별 승리 · 기지별 패배 연출"]]],
-	["11월 26일", "게임 안 다듬기", [
-		["new", "", "웹과 같은 전투 AI · 분대 돌격 · 지원 로봇 · 적 카이팅"],
-		["new", "", "마우스 올리면 말풍선 · 휠 · 가장자리 이동 · 깃발 · 조작법 창"],
-		["new", "sparkle", "효과 · 효과음 · 배경음 · 튜토리얼 · 자동 저장 · 이어하기"],
-		["up", "", "로봇끼리 안 겹치게 밀어내기 (고도판에서 새로)"]]],
-	["11월 25일", "고도판 첫 버전", [
-		["new", "", "큰 맵 · 시야 · 길찾기 · 미니맵"],
-		["new", "", "생산 · 채굴 · 적 기지 · 전투 · 정복 · 레이드 · 부활 · 업그레이드 · 진화"],
-		["new", "", "웹 SOROK과 같은 HUD · 상점 · 일시정지"]]],
+	["11월 30일", "일반전 짧게 · 밸런스", [
+		["new", "", "적 기지 30곳 · 지도 축소 · 첫 레이드 10~13분"],
+		["new", "", "남은 기지 5곳 이하면 미니맵에 표시"],
+		["up", "", "정복한 기지 둘레가 밝아져요 · 정찰 로봇 연료 늘림"],
+		["up", "", "기름: 이속·공속 +30% · 공격력 +10%"],
+		["up", "", "시야 폭탄·드론 재사용이 판이 갈수록 짧아져요"],
+		["fix", "", "드론이 어둠을 밝히지 못하던 문제"]]],
+	["11월 29일", "계정 · 대전", [
+		["new", "user", "대전 화면 · 내 기록 · 친구"],
+		["new", "gift", "우편함 · 공지"],
+		["up", "", "로그인할 수 없나요? · 비밀번호 보기"],
+		["up", "", "부적절한 닉네임 금지"]]],
+	["11월 26일", "로비 · 상점", [
+		["new", "crown", "로봇 · 기지 · 테마 스킨 · 걸작 · 소로 상자 · 별 뽑기 · 배틀패스"],
+		["new", "note", "테마 배경음 27곡"],
+		["new", "user", "계정 로그인 · 클라우드 저장"],
+		["up", "chart", "확률표 · 패치 노트 새 디자인"]]],
+	["11월 25일", "첫 버전", [
+		["new", "", "PC · 모바일 앱 출시"],
+		["new", "", "생산 · 채굴 · 전투 · 정복 · 레이드 · 업그레이드 · 진화"]]],
 ]
 
 func _rows_notes() -> Array:
@@ -6633,7 +6621,7 @@ func _L_nhero(x0: float, y: float, W: float) -> float:
 	_E({"k": "box", "r": r, "st": [[0.0, Color("#1a2a3a")], [0.55, Color("#14202c")], [1.0, Color("#2a2040")]], "ang": 110.0, "rad": 14.0, "bc": Color("#3a5068")})
 	_E({"k": "pvb", "r": Rect2(x0 + 14.0, y + 10.0, 140.0, 84.0)})
 	_E({"k": "t", "p": Vector2(x0 + 172.0, y + 44.0), "s": "패치 노트", "fs": 24, "b": true, "c": Color("#ffd76a")})
-	_E({"k": "t", "p": Vector2(x0 + 172.0, y + 72.0), "s": "SOROK 고도판이 어떻게 바뀌어 왔는지 모아 봤어요", "fs": 13, "c": Color("#aab8c5"), "w": W - 172.0 - 150.0})
+	_E({"k": "t", "p": Vector2(x0 + 172.0, y + 72.0), "s": "업데이트 기록", "fs": 13, "c": Color("#aab8c5"), "w": W - 172.0 - 150.0})
 	var vs := "버전 " + (app_ver if app_ver != "" else "개발판")
 	var vw := _tw(vs, 12, true) + 22.0
 	_E({"k": "box", "r": Rect2(x0 + W - 16.0 - vw, y + 16.0, vw, 26.0), "st": Color("#0b1015"), "rad": 13.0, "bc": Color("#4fd1b5")})
@@ -7940,7 +7928,7 @@ func toggle_flag(w: Vector2) -> void:
 			msg("깃발을 뽑았어요")
 			return
 	if flags.size() >= 20:
-		msg("깃발은 최대 20개까지 꽂을 수 있어요. 깃발 위에서 T를 누르면 뽑혀요")
+		msg("깃발은 최대 20개 · 깃발 위에서 T로 뽑아요")
 		return
 	flags.append(w)
 	fx.append({"k": "ring", "p": w, "t": 0.6, "r": 40.0})
@@ -8019,19 +8007,19 @@ func info_txt(u: Dictionary) -> String:
 	if not (u.t == "m" or u.t == "s" or u.t == "h"):
 		s += "\n공속 " + "%.2f" % float(u.aspd) + "회/초"
 	if u.t == "m":
-		s += "\n캔 광석 " + str(int(u.mo)) + " · 진화석 " + str(u.ms) + (" · 운반 중 " + str(u.c) if u.c > 0 else "") + "\n운반량 " + str(carry(u)) + " (진화 광산은 6레벨부터)"
+		s += "\n캔 광석 " + str(int(u.mo)) + " · 진화석 " + str(u.ms) + (" · 운반 중 " + str(u.c) if u.c > 0 else "") + "\n운반량 " + str(carry(u))
 	if u.t == "s":
 		s += "\n시야 " + str(roundi(vis(u))) + " · 연료 " + str(roundi(u.f)) + "/" + str(roundi(u.fm))
 	if u.t == "h":
 		s += "\n치유 " + "%.1f" % heal_v(u) + "/초"
 	if u.oilT > 0.0:
-		s += "\n기름 효과 " + str(ceili(u.oilT)) + "초 (이속·공속 +30% · 공격력 +10%)"
+		s += "\n기름 효과 " + str(ceili(u.oilT)) + "초"
 	return s
 
 func einfo_txt(u: Dictionary) -> String:
 	var n := "외계 사격병"
 	if u.t == "k":
-		n = "외계 추격자" + (" (추격 중!)" if u.ag != null else " · 건드리면 끝까지 쫓아와요")
+		n = "외계 추격자" + (" (추격 중!)" if u.ag != null else " · 건드리면 쫓아와요")
 	elif u.t == "c":
 		n = "외계 근접병"
 	var s: String = n + " Lv " + str(u.lv) + "/11" + (" · 진화 " + str(u.ev) if u.ev > 0 else "")
@@ -8058,28 +8046,27 @@ func hov_obj(w: Vector2):
 		return {"p": best.p, "ev": best.ev > 0, "tip": info_txt(best) if best.team == 0 else einfo_txt(best)}
 	if w.distance_to(B) < 58.0:
 		var cap := captured()
-		return {"p": B + Vector2(0, -30), "ev": false, "tip": "우리 기지\n체력 " + str(mini(ceili(base.hp), roundi(base.mh))) + " / " + str(roundi(base.mh)) + " · 초당 2 회복\n포탑 공격력 " + "%.1f" % (45.0 * (1.0 + 0.05 * cap)) + " · 1초마다 · 사거리 280\n정복한 기지 1개마다 포탑 +5%\n우물(반경 300): 초당 체력 10% · 전투 중 3%"}
+		return {"p": B + Vector2(0, -30), "ev": false, "tip": "우리 기지\n체력 " + str(mini(ceili(base.hp), roundi(base.mh))) + " / " + str(roundi(base.mh)) + "\n포탑 공격력 " + "%.1f" % (45.0 * (1.0 + 0.05 * cap)) + " · 사거리 280\n주변(반경 300)에서 로봇 회복"}
 	for o in outs:
 		if w.distance_to(o.p) < 42.0 and seen(o.p):
 			var z: int = o.tr + 1
 			if o.cap:
-				return {"p": (o.p as Vector2) + Vector2(0, -30), "ev": false, "tip": "정복한 기지 · " + str(z) + "구역\n기지 수입 초당 +" + "%.2f" % ((0.3 + 0.25 * o.s) * eco()) + "\n우리 기지 포탑 +5%"}
+				return {"p": (o.p as Vector2) + Vector2(0, -30), "ev": false, "tip": "정복한 기지 · " + str(z) + "구역\n수입 초당 +" + "%.2f" % ((0.3 + 0.25 * o.s) * eco())}
 			var df: Array = ens.filter(func(e): return e.hp > 0 and e.get("oid", -1) == o.id and e.ag == null)
 			var de := df.filter(func(e): return e.ev > 0).size()
-			var g := roundi(20.0 + 20.0 * o.s * o.s)
+			var g := roundi((20.0 + 20.0 * o.s * o.s) * 1.5)
 			var s := "외계 기지 · " + str(z) + "구역 · Lv " + str(o.lv) + (" · 진화 " + str(o.ev) + "단계" if o.ev > 0 else "")
 			s += "\n체력 " + str(mini(ceili(o.hp), roundi(o.mx))) + " / " + str(roundi(o.mx))
-			s += "\n포탑 공격력 " + "%.1f" % (o.atk * 3.0) + " · 1.3초마다 · 사거리 200\n같은 로봇 연속 공격 시 최대 +120%"
-			s += "\n수비대 " + str(df.size()) + "마리" + (" (진화 " + str(de) + ")" if de > 0 else "") + " · 기지를 부수면 사라져요"
-			s += "\n보호막: 받는 피해 " + str(roundi(shm(o) * 100.0)) + "% (수비대를 잡을수록 약해져요)"
-			s += "\n정복 보상: 광석 " + str(g) + " · 진화석 " + str(4 * z) + " · 게임 끝 청석 +" + str(10 * z)
+			s += "\n포탑 공격력 " + "%.1f" % (o.atk * 3.0) + " · 사거리 200"
+			s += "\n수비대 " + str(df.size()) + "마리" + (" (진화 " + str(de) + ")" if de > 0 else "") + " · 받는 피해 " + str(roundi(shm(o) * 100.0)) + "%"
+			s += "\n정복: 광석 " + str(g) + " · 진화석 " + str(roundi(6.5 * z)) + " · 청석 +" + str(17 * z)
 			return {"p": (o.p as Vector2) + Vector2(0, -30), "ev": o.ev > 0, "tip": s}
 	for m in mines:
 		if w.distance_to(m.p) < 24.0 and seen(m.p):
 			var n := bots.filter(func(q): return q.mine != null and is_same(q.mine, m)).size()
 			if m.ev:
-				return {"p": (m.p as Vector2) + Vector2(0, -14), "ev": true, "tip": "진화 광산" + (" · 안전 지역" if m.get("safe", false) else "") + "\n남은 진화석 " + str(m.amt) + " / 150\n6레벨 이상 채굴 로봇만 캘 수 있어요\n채굴 중인 로봇 " + str(n) + "대"}
-			return {"p": (m.p as Vector2) + Vector2(0, -14), "ev": false, "tip": "광산\n남은 광석 " + str(ceili(m.amt)) + " / 700\n채굴 중인 로봇 " + str(n) + "대\n채굴 로봇을 선택하고 광산을 누르면 캐요"}
+				return {"p": (m.p as Vector2) + Vector2(0, -14), "ev": true, "tip": "진화 광산" + (" · 안전 지역" if m.get("safe", false) else "") + "\n남은 진화석 " + str(m.amt) + " / 150 · 6레벨부터\n채굴 중 " + str(n) + "대"}
+			return {"p": (m.p as Vector2) + Vector2(0, -14), "ev": false, "tip": "광산\n남은 광석 " + str(ceili(m.amt)) + " / 700\n채굴 중 " + str(n) + "대"}
 	return null
 
 var _wrap_c := {}
@@ -8234,7 +8221,7 @@ func _shop(f: Font, hov) -> void:
 	draw_rect(Rect2(Vector2.ZERO, ui_size()), Color(0, 0, 0, 0.35))
 	sb_shop.draw(get_canvas_item(), sr)
 	draw_string(f, sr.position + Vector2(18, 34), "상 점", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, GOLD)
-	var hint := "누르면 바로 구매해요 · X로 닫기" if touch_ui() else "Y 키로 열고 닫아요 · 우클릭으로 구매 · 마우스를 올리면 설명이 나와요"
+	var hint := "누르면 구매" if touch_ui() else "우클릭으로 구매 · Y로 닫기"
 	draw_string(f, sr.position + Vector2(84, 32), hint, HORIZONTAL_ALIGNMENT_LEFT, sr.size.x - 140.0, 12, Color("#96aab9"))
 	draw_line(sr.position + Vector2(0, 48), sr.position + Vector2(sr.size.x, 48), Color(0.79, 0.64, 0.33, 0.4), 1.0)
 	draw_line(sr.position + Vector2(170, 48), sr.position + Vector2(170, sr.size.y - 44.0), Color(1, 1, 1, 0.06), 1.0)
