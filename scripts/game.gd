@@ -1503,10 +1503,10 @@ func _add(id: String, r: Rect2, on: bool = true, tip: String = "", arg = null) -
 	return it
 
 func d_cd() -> float:
-	return snappedf(maxf(3.0, minf(8.0, 8.0 - 5.0 * (t / 60.0 - 5.0) / 20.0)), 0.1)
+	return snappedf(maxf(3.0, minf(6.0, 6.0 - 3.0 * (t / 60.0 - 5.0) / 20.0)), 0.1)
 
 func vb_cdv() -> float:
-	return roundf(maxf(120.0, minf(300.0, 300.0 - 9.0 * (t / 60.0 - 5.0))))
+	return roundf(maxf(120.0, minf(240.0, 240.0 - 6.0 * (t / 60.0 - 5.0))))
 
 func hud_rect() -> Rect2:
 	var u := ui_size()
