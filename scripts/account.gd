@@ -730,8 +730,14 @@ func _do_renick() -> void:
 	if not tag_ok(tg):
 		say("태그는 3~5자예요 (띄어쓰기 없이)")
 		return
-	say("확인 중…")
+	if bad_nick(n, tg):
+		say("쓸 수 없는 단어가 들어 있어요. 다른 닉네임으로 정해 주세요")
+		return
 	var old := rkey(str(ses.get("an", ses.get("nick", ""))), str(ses.get("at", ses.get("tag", DTAG))))
+	if old == rkey(n, tg):
+		say("지금과 다른 닉네임으로 정해 주세요")
+		return
+	say("확인 중…")
 	var cr := await claim_nick(n, tg)
 	if cr == "taken":
 		say("이미 있는 이름#태그예요. 다른 걸로 해 주세요")
@@ -824,6 +830,39 @@ func ensure_acct() -> void:
 
 func rkey(n: String, t: String) -> String:
 	return (n + "#" + t).to_lower()
+
+# ── 닉네임 금지어 (욕설 · 음란 · 운영자 사칭) ──
+const BAD_WORDS := ["시발", "씨발", "씨바", "시바", "씨빨", "시빨", "쉬발", "ㅅㅂ", "ㅆㅂ", "ㅅ ㅂ", "병신", "븅신", "ㅂㅅ", "좆", "존나", "졸라", "ㅈㄴ", "지랄", "ㅈㄹ",
+	"개새", "새끼", "섀끼", "썅", "씹", "니미", "느금", "엠창", "애미", "애비", "에미", "느개비", "닥쳐", "꺼져", "미친놈", "미친년", "또라이", "찐따", "장애인", "한남", "김치녀", "틀딱", "급식충", "일베", "메갈",
+	"섹스", "섹1스", "야동", "보지", "자지", "봊", "잦", "성기", "강간", "창녀", "걸레", "딸딸", "자위", "꼴려", "꼴림", "후장", "젖", "빨통", "오르가", "사정해", "노출", "변태", "야사", "몸캠", "조건만남",
+	"sex", "fuck", "fuk", "fck", "shit", "bitch", "porn", "dick", "pussy", "cock", "penis", "vagina", "boob", "nigger", "nigga", "whore", "slut", "cunt", "asshole", "rape", "hitler", "nazi", "hentai", "nude", "xxx", "milf", "horny", "faggot", "retard"]
+const STAFF_WORDS := ["운영자", "관리자", "운영진", "개발자", "공식", "admin", "sorok", "soroma", "moderator", "official", "staff", "system"]
+
+func _nick_norm(t: String) -> String:
+	var s := t.to_lower()
+	var mp := {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i"}
+	var o := ""
+	for ch in s:
+		if mp.has(ch):
+			o += mp[ch]
+		elif (ch >= "a" and ch <= "z") or (ch >= "가" and ch <= "힣") or (ch >= "ㄱ" and ch <= "ㅣ"):
+			o += ch
+	return o
+
+func bad_nick(n: String, tg: String) -> bool:
+	var raw := (n + tg).to_lower().replace(" ", "")
+	var nn := _nick_norm(n) + "|" + _nick_norm(tg)
+	for w in BAD_WORDS:
+		var wn := _nick_norm(w)
+		if wn != "" and (nn.contains(wn) or raw.contains(w)):
+			return true
+	if not is_admin():
+		if _nick_norm(n).begins_with("gm"):
+			return true
+		for w in STAFF_WORDS:
+			if nn.contains(w) or raw.contains(w):
+				return true
+	return false
 
 func name_ok(n: String) -> bool:
 	return n.length() >= 3 and n.length() <= 16 and not ("#" in n or "/" in n or "\\" in n or "?" in n or "%" in n)
@@ -1705,6 +1744,9 @@ func _do_create() -> void:
 	if not tag_ok(tg):
 		say("태그는 3~5자예요 (띄어쓰기 없이)")
 		return
+	if bad_nick(n, tg):
+		say("쓸 수 없는 단어가 들어 있어요. 다른 닉네임으로 정해 주세요")
+		return
 	say("가입 중…")
 	var j := await idt("signUp", {"email": em, "password": pw, "returnSecureToken": true})
 	if j.has("err"):
@@ -1754,6 +1796,9 @@ func _do_nick() -> void:
 			return
 		if not tag_ok(tg):
 			say("태그는 3~5자예요 (띄어쓰기 없이)")
+			return
+		if bad_nick(n, tg):
+			say("쓸 수 없는 단어가 들어 있어요. 다른 닉네임으로 정해 주세요")
 			return
 		say("확인 중…")
 		var cr := await claim_nick(n, tg)
