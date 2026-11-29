@@ -7194,7 +7194,9 @@ func _intro(f: Font) -> void:
 			var fy: float = sin(an) * p.r * 0.58
 			var pos := Vector2(p.sx + (fx - p.sx) * q, p.sy * 0.7 + (fy - p.sy * 0.7) * q)
 			var kk: float = p.k
-			draw_circle(C0 + pos * k, maxf(0.6, p.s * k), Color((255 - 150 * kk) / 255.0, 220 / 255.0, (140 + 90 * kk) / 255.0, q * (0.92 - 0.62 * kk) * s1))
+			# 별 2천여 개: 작은 점이라 원 대신 네모로 그려요 (원은 점 하나에 꼭짓점이 수십 개라 무거워요)
+			var pr: float = maxf(0.6, p.s * k)
+			draw_rect(Rect2(C0 + pos * k - Vector2(pr, pr), Vector2(pr, pr) * 2.0), Color((255 - 150 * kk) / 255.0, 220 / 255.0, (140 + 90 * kk) / 255.0, q * (0.92 - 0.62 * kk) * s1))
 		_glow(C0, 90 * k, 70 * k, Color(1.0, 236 / 255.0, 180 / 255.0, ap * s1))
 		var dk := ti - 1.5
 		var sp := 0.0 if ti < 1.2 else minf(1.0, (ti - 1.2) / 0.3) * 0.55
@@ -9773,7 +9775,8 @@ func ell_fill(ci: CanvasItem, c: Vector2, rx: float, ry: float, col: Color) -> v
 	ci.draw_colored_polygon(ell(c, rx, ry), col)
 
 func ell_line(ci: CanvasItem, c: Vector2, rx: float, ry: float, col: Color, w: float = 1.5) -> void:
-	ci.draw_polyline(Transform2D(Vector2(rx, 0), Vector2(0, ry), c) * _ell_unit(28, true), col, w, true)
+	var n := 28 if rx < 80.0 else (64 if rx < 250.0 else 120)
+	ci.draw_polyline(Transform2D(Vector2(rx, 0), Vector2(0, ry), c) * _ell_unit(n, true), col, w, true)
 
 func poly(ci: CanvasItem, pts: Array, col: Color) -> void:
 	ci.draw_colored_polygon(PackedVector2Array(pts), col)
