@@ -356,7 +356,7 @@ func calc(u: Dictionary) -> void:
 	u.mh = d.hp * lm(u) * em(u)
 	u.hp = minf(u.mh, r * u.mh)
 	u.sp = d.sp * (1.0 + 0.03 * (u.lv - 1)) * (1.0 + 0.08 * u.ev)
-	u.fm = (1600.0 + 260.0 * (u.lv - 1)) / (1.0 - 0.12 * u.ev) if u.t == "s" else 0.0
+	u.fm = (2400.0 + 260.0 * (u.lv - 1)) / (1.0 - 0.12 * u.ev) if u.t == "s" else 0.0
 	u.f = u.fm * fr
 	u.aspd = (1.0 + 0.03 * (u.lv - 1)) * (1.0 + 0.06 * u.ev)
 
@@ -414,7 +414,7 @@ func income() -> float:
 	var s := 0.0
 	for o in outs:
 		if o.cap:
-			s += (0.3 + 0.25 * o.s) * 1.5
+			s += 0.3 + 0.25 * o.s
 	return s * eco()
 
 func is_cmb(k: String) -> bool:
@@ -1503,10 +1503,10 @@ func _add(id: String, r: Rect2, on: bool = true, tip: String = "", arg = null) -
 	return it
 
 func d_cd() -> float:
-	return snappedf(maxf(3.0, minf(8.0, 8.0 - 5.0 * (t / 60.0 - 20.0) / 60.0)), 0.1)
+	return snappedf(maxf(3.0, minf(8.0, 8.0 - 5.0 * (t / 60.0 - 5.0) / 20.0)), 0.1)
 
 func vb_cdv() -> float:
-	return roundf(maxf(120.0, minf(300.0, 300.0 - 3.0 * (t / 60.0 - 20.0))))
+	return roundf(maxf(120.0, minf(300.0, 300.0 - 9.0 * (t / 60.0 - 5.0))))
 
 func hud_rect() -> Rect2:
 	var u := ui_size()
@@ -8913,6 +8913,8 @@ func update_game(dt: float) -> void:
 	for o in outs:
 		if not o.cap and o.hp <= 0:
 			o.cap = true
+			# 정복한 기지 둘레가 밝아져서 다음 기지로 가는 길이 열려요
+			reveal(o.p, 320.0)
 			var g: float = (20.0 + 20.0 * o.s * o.s) * 1.5
 			var sg: int = roundi(6.5 * (int(o.tr) + 1))
 			ore += g
@@ -8925,7 +8927,7 @@ func update_game(dt: float) -> void:
 			sfx("capture")
 			msg("기지 정복! 광석 +" + str(int(g)) + " · 진화석 +" + str(sg) + " · 채굴·기지 수입 ×" + String.num(eco(), 2))
 			var left_n := outs.size() - captured()
-			if left_n > 0 and left_n <= 3:
+			if left_n > 0 and left_n <= 5:
 				msg("남은 적 기지 " + str(left_n) + "곳! 미니맵에 위치가 표시돼요")
 			if captured() >= outs.size():
 				won = true
@@ -9368,7 +9370,7 @@ func _minimap() -> void:
 	for m in mines:
 		if m.amt > 0 and seen(m.p):
 			draw_rect(Rect2(o + (m.p as Vector2) * k - Vector2(1.2, 1.2), Vector2(2.5, 2.5)), Color("#c08cff") if m.ev else Color("#5fe0c4"))
-	var few := outs.size() - captured() <= 3
+	var few := outs.size() - captured() <= 5
 	for q in outs:
 		if seen(q.p):
 			draw_rect(Rect2(o + (q.p as Vector2) * k - Vector2(2.5, 2.5), Vector2(5, 5)), Color("#4aa86a") if q.cap else Color("#9b5fd0"))
