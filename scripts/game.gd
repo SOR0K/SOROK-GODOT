@@ -6679,6 +6679,24 @@ func _L_note(row: Dictionary, x0: float, y: float, W: float) -> float:
 # ═════════ SOROK CLIENT (웹 런처 화면: 왼쪽 계정 · 오른쪽 그림 + 플레이) ═════════
 var ln_on := false
 
+# PC: 런처(로그인 화면)는 창으로, 로비·게임에 들어가면 전체화면
+var _win_full = null
+func _win_tick() -> void:
+	if touch_mode or OS.has_feature("mobile") or OS.get_cmdline_user_args().has("--selftest"):
+		return
+	var want := not (scene == "client" or scene == "intro")
+	if _win_full == want:
+		return
+	_win_full = want
+	if want:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		var scr := DisplayServer.screen_get_usable_rect()
+		var sz := Vector2i(mini(1280, scr.size.x - 40), mini(720, scr.size.y - 60))
+		DisplayServer.window_set_size(sz)
+		DisplayServer.window_set_position(scr.position + (scr.size - sz) / 2)
+
 # 글자를 실제 화면 픽셀 크기로 만들어요 (휴대폰에서 UI를 키울 때 글자가 계단처럼 깨지지 않게)
 var _os_v := 0.0
 func _os_tick() -> void:
@@ -8724,6 +8742,7 @@ func _process(dt: float) -> void:
 		promo_i += 1
 	_gnd_tick()
 	_os_tick()
+	_win_tick()
 	if scene == "lobby" or scene == "intro" or scene == "client":
 		_box_tick()
 		queue_redraw()
