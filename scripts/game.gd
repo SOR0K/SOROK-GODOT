@@ -1991,6 +1991,7 @@ func throw_at(w: Vector2) -> void:
 		SS.spItem += 25
 		dr_cd = d_cd()
 		drones.append({"p": w, "t": 4.0})
+		_fog_area(w, 260.0)
 		msg("정찰 드론 투하! 4초 동안 보여요")
 		sfx("drone")
 	aim = ""
@@ -8837,7 +8838,11 @@ func update_game(dt: float) -> void:
 	dr_cd = maxf(0.0, dr_cd - dt)
 	for d in drones:
 		d.t -= dt
-	drones = drones.filter(func(d): return d.t > 0.0)
+	var gone: Array = drones.filter(func(d): return d.t <= 0.0)
+	if not gone.is_empty():
+		drones = drones.filter(func(d): return d.t > 0.0)
+		for d in gone:
+			_fog_area(d.p, 260.0)
 	for o in outs:
 		o.n = 0
 	for e in ens:
@@ -9041,7 +9046,7 @@ func _draw0() -> void:
 		_bar(B.x, B.y - 68.0, 90.0, base.hp / base.mh, Color("#5fe0c4") if base.hp / base.mh > 0.3 else Color("#e5604d"), 6.0)
 		draw_string(f, Vector2(B.x - 40.0, B.y - 73.0), str(ceili(maxf(0.0, base.hp))), HORIZONTAL_ALIGNMENT_CENTER, 80, 11, Color("#e6edf3"))
 	for m in mines:
-		if vr.has_point(m.p) and seen(m.p):
+		if vr.has_point(m.p) and vis2(m.p):
 			art_mine(self, m, t)
 			_bar(m.p.x, m.p.y + 20.0, 28.0, float(m.amt) / (150.0 if m.ev else 700.0), Color("#c08cff") if m.ev else Color("#5fe0c4"), 3.0)
 	for o in outs:
@@ -9318,9 +9323,26 @@ func _fog_upd(i: int, j: int) -> void:
 	var c := Color(0, 0, 0, 0)
 	if not exa(i, j):
 		c = FOG
+		# 정찰 드론 범위 안은 4초 동안 반쯤 밝게 (웹과 같이)
+		var cp := Vector2(i * CELL + CELL / 2.0, j * CELL + CELL / 2.0)
+		for d in drones:
+			if cp.distance_to(d.p) < 260.0:
+				c = Color(FOG, 0.45)
+				break
 	elif not (exa(i - 1, j) and exa(i + 1, j) and exa(i, j - 1) and exa(i, j + 1)):
 		c = Color(FOG, 0.4)
 	fog_img.set_pixel(i, j, c)
+
+# 드론이 생기거나 사라질 때 그 둘레 안개를 다시 칠해요
+func _fog_area(p: Vector2, r: float) -> void:
+	var j0 := maxi(0, int((p.y - r) / CELL) - 1)
+	var j1 := mini(GN - 1, int((p.y + r) / CELL) + 1)
+	var i0 := maxi(0, int((p.x - r) / CELL) - 1)
+	var i1 := mini(GN - 1, int((p.x + r) / CELL) + 1)
+	for j in range(j0, j1 + 1):
+		for i in range(i0, i1 + 1):
+			_fog_upd(i, j)
+	mm_dirty = true
 
 func _fog(_i0: int, _j0: int, _i1: int, _j1: int) -> void:
 	draw_texture_rect(fog_tex, Rect2(0, 0, GN * CELL, GN * CELL), false)
