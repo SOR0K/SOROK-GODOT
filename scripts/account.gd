@@ -583,7 +583,7 @@ func show_notice() -> void:
 # ── 가운데 카드 창 (공지 · 우편함 · 알림) ──
 signal pop_done
 var pop_root: Control = null
-func _overlay(title: String, w: float = 520.0) -> VBoxContainer:
+func _overlay(title: String, w: float = 520.0, brand: bool = true) -> VBoxContainer:
 	close_overlay()
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -594,6 +594,10 @@ func _overlay(title: String, w: float = 520.0) -> VBoxContainer:
 	pop_root = root
 	var dim := ColorRect.new()
 	dim.color = Color(0.02, 0.03, 0.05, 0.72)
+	# 창 바깥을 누르면 닫혀요
+	dim.gui_input.connect(func(ev):
+		if (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or (ev is InputEventScreenTouch and ev.pressed):
+			close_overlay.call_deferred())
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(dim)
 	var cc := CenterContainer.new()
@@ -612,7 +616,8 @@ func _overlay(title: String, w: float = 520.0) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", _fs(12))
 	p.add_child(v)
-	_label(v, "◆ SOROK", 12, Color("#c9a255"), true)
+	if brand:
+		_label(v, "◆ SOROK", 12, Color("#c9a255"), true)
 	_label(v, title, 20, Color("#1a1d22"), true)
 	return v
 

@@ -2879,15 +2879,18 @@ func _tb_icon(k: String, c: Vector2, s: float) -> void:
 
 var lmode := 0     # 로비에서 고른 게임 모드 (0 일반전 · 1 경쟁전 · 2 사용자 설정)
 func _ask_cont() -> void:
-	var v: VBoxContainer = acct._overlay("일반전", 460)
-	acct._label(v, "하던 판이 있어요 · 어떻게 할까요?", 14, Color("#3a424c"))
-	acct._btn(v, "▶ 이어하기", func():
+	var v: VBoxContainer = acct._overlay("일반전", 420, false)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", acct._fs(10))
+	v.add_child(h)
+	var cb: Button = acct._btn(h, "▶ 이어하기", func():
 		acct.close_overlay()
 		start_game(true), true)
-	acct._btn(v, "새 게임 (하던 판은 사라져요)", func():
+	cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var nb: Button = acct._btn(h, "새 게임", func():
 		acct.close_overlay()
 		start_game(false))
-	acct._btn(v, "취소", acct.close_overlay)
+	nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 var promo_i := 0
 var promo_t := 0.0
