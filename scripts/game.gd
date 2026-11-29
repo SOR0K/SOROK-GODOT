@@ -1778,6 +1778,9 @@ func ui_press(it: Dictionary, rclick: bool = false) -> void:
 		"retry":
 			end_game(true)
 		"tutskip":
+			if tut_mode:
+				end_tut(false)
+				return
 			tut = -1
 			SV.tut_done = true
 			sv_save()
@@ -2275,11 +2278,11 @@ func _hud(f: Font) -> void:
 		draw_rect(Rect2(Vector2.ZERO, u), Color(0, 0, 0, 0.6))
 		draw_string(f, Vector2(0, u.y / 2.0 - 100.0), "일시정지", HORIZONTAL_ALIGNMENT_CENTER, u.x, 34, GOLD)
 		for it in ui:
-			var lb: String = {"resume": "계속하기", "pset": "설정", "tolobby": "저장하고 로비로", "endg": "게임 종료"}.get(it.id, "")
+			var lb: String = {"resume": "계속하기", "pset": "설정", "tolobby": "튜토리얼 나가기" if tut_mode else "저장하고 로비로", "endg": "게임 종료"}.get(it.id, "")
 			if it.id == "endg" and quit_arm > t_real:
 				lb = "정말 끝낼까요? 한 번 더"
 			_btn(f, it.r, lb, hov == it, 17, Color("#ff9a8a") if it.id == "endg" else Color.WHITE)
-		if quit_arm > t_real:
+		if quit_arm > t_real and not tut_mode:
 			draw_string(f, Vector2(0, u.y / 2.0 + 190.0), "게임을 끝내면 저장이 지워지고, 10분 이상 했으면 청석을 받아요", HORIZONTAL_ALIGNMENT_CENTER, u.x, 13, Color("#c9d4dc"))
 	if won or lost:
 		if won:
@@ -2320,6 +2323,8 @@ var wipe_arm := ""
 var wipe_t := 0.0
 var raid_wins := 0
 var tut := -1
+# 튜토리얼 전용 판: 저장·기록·보상 없이 따로 돌고, 끝나면 로비로 (이어하기 저장은 그대로)
+var tut_mode := false
 var tut_c := Vector2.ZERO
 var lob_scroll := 0.0
 
@@ -2356,7 +2361,7 @@ func _strip(d: Dictionary, keys: Array) -> Dictionary:
 	return o
 
 func save_game() -> void:
-	if scene != "game" or won or lost:
+	if scene != "game" or won or lost or tut_mode:
 		return
 	var S := {"v": 1, "mw": MAPW, "t": t, "ore": ore, "stone": stone, "next_raid": next_raid, "raid_warned": raid_warned, "kills": kills, "lost_n": lost_n,
 		"oil": oil, "vb_cd": vb_cd, "dr_cd": dr_cd, "SS": SS, "base_hp": base.hp, "flags": flags, "cam": cam.position, "zm": zm,
@@ -2443,7 +2448,37 @@ func del_save() -> void:
 	if has_save():
 		DirAccess.remove_absolute(SAVE_P)
 
+func start_tut() -> void:
+	tut_mode = true
+	scene = "game"
+	paused = false
+	shop_open = false
+	info_open = false
+	keys_open = false
+	new_game()
+	raid_wins = 0
+	next_raid = 1e9
+	tut = 0
+	tut_c = cam.position
+	save_acc = 0.0
+	lmsg = ""
+
+func end_tut(done: bool) -> void:
+	tut_mode = false
+	tut = -1
+	if done:
+		SV.tut_done = true
+		sv_save()
+	won = false
+	lost = false
+	paused = false
+	shop_open = false
+	scene = "lobby"
+	lsec = "main"
+	lmsg = "튜토리얼을 마쳤어요" if done else "튜토리얼을 나왔어요"
+
 func start_game(cont: bool, with_tut: bool = false) -> void:
+	tut_mode = false
 	scene = "game"
 	paused = false
 	shop_open = false
@@ -2487,6 +2522,9 @@ func cs_gain() -> int:
 	return g
 
 func end_game(retry: bool = false) -> void:
+	if tut_mode:
+		end_tut(false)
+		return
 	var t0 := t
 	_rec_stats(t0)
 	var ok := t0 >= 600.0 or won
@@ -2507,6 +2545,9 @@ func end_game(retry: bool = false) -> void:
 	lmsg = "[배틀패스 +" + str(bx) + " XP] " + ("게임 종료! 청석 " + str(g) + "개를 받았어요 (번 광석의 4% + 정복 보너스)" if ok else "10분 이상 해야 청석을 받아요 · 이번 판 " + str(int(t0 / 60.0)) + "분이라 청석이 없어요")
 
 func to_lobby_saved() -> void:
+	if tut_mode:
+		end_tut(false)
+		return
 	save_game()
 	scene = "lobby"
 	lsec = "main"
@@ -2543,6 +2584,9 @@ func _tut_ok(i: int) -> bool:
 func tut_next() -> void:
 	tut += 1
 	if tut >= tut_steps().size():
+		if tut_mode:
+			end_tut(true)
+			return
 		tut = -1
 		SV.tut_done = true
 		sv_save()
@@ -3178,7 +3222,7 @@ func lobby_press(it: Dictionary, sp: Vector2) -> void:
 			lob_scroll = 0.0
 			_apply_sv()
 			sv_save()
-		"ltut": start_game(false, true)
+		"ltut": start_tut()
 		"lmute":
 			SV.mute = not SV.mute
 			_apply_sv()
@@ -3189,30 +3233,6 @@ func lobby_press(it: Dictionary, sp: Vector2) -> void:
 		"sl":
 			slider_drag = it.arg
 			_slider_set(it.arg, sp)
-		"lwipe", "lwipeall":
-			if wipe_arm != it.id:
-				wipe_arm = it.id
-				wipe_t = t_real
-				return
-			wipe_arm = ""
-			SV.cs = 0
-			for k in ["own", "bown", "town"]:
-				SV[k] = []
-			for k in ["eq", "beq", "teq"]:
-				SV[k] = ""
-			SV.frag = {}
-			if it.id == "lwipeall":
-				SV.ss = 0
-				SV.sfrag = 0
-				SV.spity = 0
-				SV.fbox = 0
-				SV.hist = []
-				SV.erase("bp")
-				_sv_defaults()
-				SV.tut_done = false
-				del_save()
-			sv_save()
-			lmsg = "초기화했어요"
 
 func _lobby_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
@@ -5496,7 +5516,7 @@ func _rows_set() -> Array:
 		return _rows_prob()
 	var R: Array = []
 	R.append({"h": "튜토리얼"})
-	R.append({"row2": [{"l": "튜토리얼 다시하기 (새 게임으로 시작)", "a": "ltut"}]})
+	R.append({"row2": [{"l": "튜토리얼 하기", "a": "ltut"}]})
 	R.append({"h": "화면"})
 	R.append({"vol": [["UI 크기", "uis"]]})
 	R.append({"h": "소리"})
@@ -5511,8 +5531,6 @@ func _rows_set() -> Array:
 	R.append({"h": "조작"})
 	R.append({"row2": [{"l": "조작법 전체 보기" + ("" if touch_ui() else " (Tab)"), "a": "lkeys"}, {"l": "계정 관리", "a": "lacct"}]})
 	R.append({"p": "한 손가락 이동 · 두 손가락 확대 · 탭 명령 · 꾹 눌러 끌면 묶기" if touch_ui() else "좌클릭 명령 · 우클릭 끌기로 묶기 · WASD 이동 · 1~5 종류 선택"})
-	R.append({"h": "데이터"})
-	R.append({"row2": [{"l": "정말? 한 번 더" if wipe_arm == "lwipe" else "청석·스킨 초기화", "a": "lwipe"}, {"l": "정말? 한 번 더" if wipe_arm == "lwipeall" else "게임 전체 초기화", "a": "lwipeall", "sty": "red"}]})
 	return R
 
 # ── 화면 만들기 ──
