@@ -849,9 +849,17 @@ func _nick_norm(t: String) -> String:
 			o += ch
 	return o
 
+# 글자만 남기기 (숫자·기호는 빼요 · 한글 사이에 숫자를 끼워 넣는 것 막기)
+func _nick_strip(t: String) -> String:
+	var o := ""
+	for ch in t.to_lower():
+		if (ch >= "a" and ch <= "z") or (ch >= "가" and ch <= "힣") or (ch >= "ㄱ" and ch <= "ㅣ"):
+			o += ch
+	return o
+
 func bad_nick(n: String, tg: String) -> bool:
 	var raw := (n + tg).to_lower().replace(" ", "")
-	var nn := _nick_norm(n) + "|" + _nick_norm(tg)
+	var nn := _nick_norm(n) + "|" + _nick_norm(tg) + "|" + _nick_strip(n) + "|" + _nick_strip(tg)
 	for w in BAD_WORDS:
 		var wn := _nick_norm(w)
 		if wn != "" and (nn.contains(wn) or raw.contains(w)):
