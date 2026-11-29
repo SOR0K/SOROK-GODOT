@@ -6879,12 +6879,19 @@ func _client0(f: Font) -> void:
 	else:
 		draw_string(fb(), Vector2(tx, cr.position.y + 25.0), "로그인 안 함", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#1a1d22"))
 	draw_string(f, Vector2(tx, cr.position.y + 46.0), "청석 " + _cm(SV.cs) + " · 별석 " + str(SV.ss), HORIZONTAL_ALIGNMENT_LEFT, cr.end.x - tx - 8.0, 12, Color("#6a7480"))
-	var st := "로그인해 주세요"
+	# 상태 줄: 작은 점 + 서버 이름 (회색) · 저장 문제 있을 때만 주황 글씨
+	var sy := cr.position.y + 66.0
 	if logged:
-		st = acct.srv_name() + " · " + ("불러오는 중…" if booting() else {"ok": "저장됨", "sync": "저장 중…", "off": "오프라인", "err": "저장 실패", "conf": "확인 중"}.get(acct.state, "연결됨"))
-		if TEST:
-			st += " · 테스트 모드"
-	draw_string(f, Vector2(tx, cr.position.y + 66.0), st, HORIZONTAL_ALIGNMENT_LEFT, cr.end.x - tx - 8.0, 12, Color("#3a7bd5"))
+		var bad: bool = acct.state == "off" or acct.state == "err"
+		draw_circle(Vector2(tx + 3.5, sy - 4.0), 3.5, Color("#e8833a") if bad else Color("#3fbf6a"))
+		var st: String = acct.srv_name()
+		if booting():
+			st += " · 불러오는 중…"
+		draw_string(f, Vector2(tx + 12.0, sy), st, HORIZONTAL_ALIGNMENT_LEFT, cr.end.x - tx - 20.0, 11, Color("#8a929c"))
+		if bad and not booting():
+			draw_string(f, Vector2(tx + 12.0 + _tw(st, 11) + 6.0, sy), "저장 안 됨", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#e8833a"))
+	else:
+		draw_string(f, Vector2(tx, sy), "로그인해 주세요", HORIZONTAL_ALIGNMENT_LEFT, cr.end.x - tx - 8.0, 11, Color("#8a929c"))
 	y += 78.0 + 12.0
 	# 게임 카드 (.lngame)
 	var gr := Rect2(x, y, w, 64.0)
