@@ -1148,6 +1148,9 @@ func produce(k: String) -> void:
 	SS.spRobot += c
 	var u := mk_bot(k, B + Vector2(rng.randf_range(-40, 50), rng.randf_range(-50, 40)) + Vector2(70, 0))
 	bots.append(u)
+	# 산 로봇 한 마리만 선택 (그 전 선택은 모두 풀려요) → 바로 명령할 수 있어요
+	clear_sel()
+	u.sel = true
 	fx.append({"k": "ring", "p": u.p, "t": 0.5, "r": 30.0})
 
 func lvup_cost(u: Dictionary) -> int:
