@@ -180,6 +180,7 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	if OS.get_cmdline_user_args().has("--selftest"):
 		print("OVERSAMPLE_PROP ", "oversampling_override" in get_viewport())
+		print("NICKTEST ", [acct.bad_nick("시1발왕", "SR1"), acct.bad_nick("YASR", "1712"), acct.bad_nick("s.e.x", "SR1"), acct.bad_nick("Pigment", "SR1"), acct.bad_nick("운영자", "SR1"), acct.bad_nick("Fu ck", "SR1"), acct.bad_nick("무시알라", "NUFC")])
 		_selftest()
 	else:
 		_check_update()
