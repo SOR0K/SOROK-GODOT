@@ -541,7 +541,7 @@ func step_to(u: Dictionary, tg: Vector2, dt: float) -> float:
 	if d < 0.5:
 		return 0.0
 	var spd: float = minf(u.sp, u.spc) if float(u.get("spc", 0.0)) > 0.0 else float(u.sp)
-	var s := minf(d, spd * (1.2 if float(u.get("oilT", 0.0)) > 0.0 else 1.0) * dt)
+	var s := minf(d, spd * (1.3 if float(u.get("oilT", 0.0)) > 0.0 else 1.0) * dt)
 	u.fa = lerp_angle(float(u.fa), (tg - p).angle(), minf(1.0, dt * 14.0))
 	u.p = (p + (tg - p) / d * s).clamp(Vector2.ZERO, Vector2(MAPW, MAPW))
 	return d - s
@@ -635,8 +635,8 @@ func engage(u: Dictionary, tg: Dictionary, dt: float) -> void:
 
 # ═════════ 우리 로봇 행동 ═════════
 func _atk(u: Dictionary, tg: Dictionary) -> void:
-	hit(u, tg, patk(u))
-	u.cd = 1.0 / (u.aspd * (1.2 if u.oilT > 0.0 else 1.0))
+	hit(u, tg, patk(u) * (1.1 if u.oilT > 0.0 else 1.0))
+	u.cd = 1.0 / (u.aspd * (1.3 if u.oilT > 0.0 else 1.0))
 
 # 상대 반대쪽으로 살짝 물러나기 (밝혀진 곳으로만)
 func _away(u: Dictionary, from: Vector2, step: float, dt: float) -> void:
@@ -1617,7 +1617,7 @@ func shop_cards() -> Array:
 	elif shop_tab == "item":
 		out.append({"act": "dr", "n": "정찰 드론" + ("" if dr_cd <= 0.0 else " (" + str(snappedf(dr_cd, 0.1)) + "초)"), "cost": "25", "on": dr_cd <= 0.0 and ore >= 25.0, "desc": "던진 곳 반경 260을 4초 동안 보여줘요. 재사용 대기 " + str(d_cd()) + "초 (시간이 지날수록 짧아져요)."})
 		out.append({"act": "vb", "n": "시야 폭탄" + ("" if vb_cd <= 0.0 else " (%d:%02d)" % [int(vb_cd / 60.0), int(vb_cd) % 60]), "cost": "60", "on": vb_cd <= 0.0 and ore >= 60.0, "desc": "던진 곳 반경 180을 영구적으로 밝혀요. 재사용 대기 " + str(int(vb_cdv())) + "초 (시간이 지날수록 짧아져요)."})
-		out.append({"act": "oilb", "n": "기름 구매 (보유 " + str(oil) + ")", "cost": "40", "on": ore >= 40.0, "desc": "기름 1개를 사요. 들고 로봇 근처에 뿌리면 반경 70 안의 로봇이 20초간 이동·공격 속도 +20%, 정찰 로봇은 연료 +50%."})
+		out.append({"act": "oilb", "n": "기름 구매 (보유 " + str(oil) + ")", "cost": "40", "on": ore >= 40.0, "desc": "기름 1개를 사요. 들고 로봇 근처에 뿌리면 반경 70 안의 로봇이 20초간 이동·공격 속도 +30%, 공격력 +10%, 정찰 로봇은 연료 +50%."})
 		out.append({"act": "oilh", "n": "기름 들기 (보유 " + str(oil) + ")", "cost": "", "on": oil > 0, "desc": "기름을 들고 지도에서 로봇 근처를 누르면 뿌려요. 단축키 6 또는 Space."})
 	else:
 		var s := selected()
@@ -1977,7 +1977,7 @@ func throw_at(w: Vector2) -> void:
 		oil -= 1
 		fx.append({"k": "ring", "p": w, "t": 0.6, "r": 70.0})
 		sfx("oil")
-		msg("기름 뿌리기! 로봇 " + str(us_.size()) + "대가 20초간 이속·공속 +20%" + ("" if sc == 0 else " · 정찰 로봇 " + str(sc) + "대 연료 +50%"))
+		msg("기름 뿌리기! 로봇 " + str(us_.size()) + "대가 20초간 이속·공속 +30% · 공격력 +10%" + ("" if sc == 0 else " · 정찰 로봇 " + str(sc) + "대 연료 +50%"))
 	elif aim == "vb":
 		ore -= 60.0
 		SS.spItem += 60
@@ -2111,7 +2111,7 @@ func _hud(f: Font) -> void:
 			sp6 = str(int(vis(su)))
 			sp6n = "시야 범위"
 		stats = [[Color("#ff8a5a"), str(snappedf(patk(su), 0.1)) if hasatk else "-", "공격력"], [Color("#ffd25a"), ("%.2f" % su.aspd) if hasatk else "-", "공격 속도 (초당 횟수)"],
-			[Color("#7fd8ff"), str(int(su.sp * (1.2 if su.oilT > 0.0 else 1.0))), "이동 속도"], [Color("#c0a0ff"), str(su.ev) + "/3", "진화 단계"],
+			[Color("#7fd8ff"), str(int(su.sp * (1.3 if su.oilT > 0.0 else 1.0))), "이동 속도"], [Color("#c0a0ff"), str(su.ev) + "/3", "진화 단계"],
 			[Color("#8be28b"), str(snappedf(heal_v(su), 0.1)) if su.t == "h" else (str(int(su.rng)) if su.rng > 0 else "-"), "초당 치유량" if su.t == "h" else "공격 사거리"],
 			[Color("#f2a64e"), sp6, sp6n], [Color("#e6edf3"), str(s.size()), "선택한 로봇 수"], [Color("#ffb03a"), (str(ceili(su.oilT)) + "s") if su.oilT > 0.0 else "-", "기름 효과 남은 시간"]]
 	else:
@@ -8025,7 +8025,7 @@ func info_txt(u: Dictionary) -> String:
 	if u.t == "h":
 		s += "\n치유 " + "%.1f" % heal_v(u) + "/초"
 	if u.oilT > 0.0:
-		s += "\n기름 효과 " + str(ceili(u.oilT)) + "초 (이속·공속 +20%)"
+		s += "\n기름 효과 " + str(ceili(u.oilT)) + "초 (이속·공속 +30% · 공격력 +10%)"
 	return s
 
 func einfo_txt(u: Dictionary) -> String:
