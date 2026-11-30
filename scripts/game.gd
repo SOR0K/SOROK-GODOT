@@ -3597,16 +3597,16 @@ func _drag_move(pos: Vector2, rel: Vector2) -> void:
 			lob_scroll = clampf(lob_scroll - rel.y / us, 0.0, lob_max)
 
 const SK := [
-{"id":"j1","g":"ju","n":"봄 벚꽃","c":"#f4a6c0","a":"#fff0f5","pt":"dot","d":"분홍 장갑에 꽃잎 점무늬"},
-{"id":"j2","g":"ju","n":"한여름 바다","c":"#3fa7e0","a":"#e8fbff","pt":"band","d":"파도빛 몸체에 흰 물결 띠"},
-{"id":"j3","g":"ju","n":"가을 단풍","c":"#d9772b","a":"#ffe0a0","pt":"dot","d":"붉은 단풍색에 금빛 점"},
-{"id":"j4","g":"ju","n":"첫눈","c":"#dbeef8","a":"#5f9fd0","pt":"dot","d":"눈처럼 흰 장갑에 푸른 점"},
-{"id":"j5","g":"ju","n":"사막 모래","c":"#d8b878","a":"#6e5024","pt":"band","d":"모래색 위장 도색"},
-{"id":"j6","g":"ju","n":"정글 이끼","c":"#5f9a48","a":"#d8f0a0","pt":"band","d":"이끼 낀 녹색 장갑"},
-{"id":"j7","g":"ju","n":"강철 공장","c":"#7d8894","a":"#f2c14e","pt":"band","d":"회색 철판에 노란 경고 띠"},
-{"id":"j8","g":"ju","n":"산호초","c":"#ff8070","a":"#fff4d0","pt":"dot","d":"산호빛 몸체에 모래 점"},
-{"id":"j9","g":"ju","n":"박하 사탕","c":"#9ce8cc","a":"#ff5a7a","pt":"band","d":"민트색에 빨간 사탕 줄"},
-{"id":"j10","g":"ju","n":"자정","c":"#2c3e70","a":"#ffe27a","pt":"dot","d":"밤하늘 남색에 별빛 점"},
+{"id":"j1","g":"ju","n":"봄 벚꽃","c":"#ffd0e0","a":"#c86a8a","pt":"j1","d":"분홍 장갑에 꽃잎 점무늬"},
+{"id":"j2","g":"ju","n":"한여름 바다","c":"#8ad8ff","a":"#2a6a9a","pt":"j2","d":"파도빛 몸체에 흰 물결 띠"},
+{"id":"j3","g":"ju","n":"가을 단풍","c":"#f0a050","a":"#8a3a1a","pt":"j3","d":"주황 몸체에 단풍잎 무늬"},
+{"id":"j4","g":"ju","n":"첫눈","c":"#eef6ff","a":"#6a8aaa","pt":"j4","d":"흰 장갑에 눈 모자와 푸른 점"},
+{"id":"j5","g":"ju","n":"사막 모래","c":"#e8c88a","a":"#8a6a3a","pt":"j5","d":"모래색에 바람 물결"},
+{"id":"j6","g":"ju","n":"정글 이끼","c":"#5a8a4a","a":"#2a4a1e","pt":"j6","d":"이끼 낀 녹색 장갑"},
+{"id":"j7","g":"ju","n":"강철 공장","c":"#9aa4b0","a":"#f0c040","pt":"j7","d":"철판에 리벳과 경고 줄무늬"},
+{"id":"j8","g":"ju","n":"산호초","c":"#ff9a8a","a":"#a04a5a","pt":"j8","d":"산호빛 몸체에 모래 점"},
+{"id":"j9","g":"ju","n":"박하 사탕","c":"#ffffff","a":"#c83a3a","pt":"j9","d":"흰 몸체에 빨간 사탕 줄"},
+{"id":"j10","g":"ju","n":"자정","c":"#1a1e3a","a":"#5a6aaa","pt":"j10","d":"밤하늘 남색에 초승달과 별"},
 {"id":"k6","g":"kro","p":1100,"n":"심해","c":"#13324a","a":"#3ff0ff","pj":"bubble","pc":["#bffcff","#3ff0ff"],"pt":"k6","d":"물방울 탄환 · 거품 폭발"},
 {"id":"k5","g":"kro","p":1200,"n":"벚꽃 폭풍","c":"#ffd6e4","a":"#ff5f97","pj":"petal","pc":["#ffe0ec","#ff6fa0"],"pt":"k5","d":"회전하는 꽃잎 탄환 · 꽃잎 흩날림"},
 {"id":"k1","g":"kro","p":1300,"n":"오로라","c":"#1d4a52","a":"#7affd4","pj":"aurora","pc":["#7affd4","#c08cff"],"pt":"k1","d":"초록·보라 빛줄기 탄환"},
@@ -3614,9 +3614,9 @@ const SK := [
 {"id":"k2","g":"kro","p":1500,"n":"용암 핵","c":"#3a1a14","a":"#ff6a1f","pj":"fire","pc":["#ffd25a","#ff4a1a"],"pt":"k2","d":"불덩이 탄환 · 불씨 폭발"},
 {"id":"k4","g":"kro","p":1600,"n":"번개 군단","c":"#262b44","a":"#ffe14a","pj":"bolt","pc":["#ffffff","#ffe14a"],"pt":"k4","d":"지직거리는 번개 탄환 · 전기 스파크"},
 {"id":"k7","g":"kro","p":1700,"n":"황금 제국","c":"#c9a23a","a":"#fff1a8","pj":"star","pc":["#fffbe0","#ffcc33"],"pt":"k7","d":"회전하는 황금 별 탄환 · 금가루 폭발"},
-{"id":"j11","g":"ju","n":"네온 거리","c":"#ff3ad0","a":"#3affe8","pt":"band","d":"형광 분홍 몸체에 민트 네온 띠"},
-{"id":"j12","g":"ju","n":"군용 위장","c":"#5a6a3a","a":"#c8b878","pt":"dot","d":"국방색 위장 점무늬"},
-{"id":"j13","g":"ju","n":"라벤더","c":"#b89ae0","a":"#fff6ff","pt":"dot","d":"연보라 몸체에 흰 꽃 점"},
+{"id":"j11","g":"ju","n":"네온 거리","c":"#2a1a3a","a":"#ff3ad8","pt":"j11","d":"어두운 몸체에 네온 두 줄"},
+{"id":"j12","g":"ju","n":"군용 위장","c":"#6a7a4a","a":"#3a4226","pt":"j12","d":"국방색 위장 점무늬"},
+{"id":"j13","g":"ju","n":"라벤더","c":"#c8a8e8","a":"#6a4a9a","pt":"j13","d":"연보라 몸체에 라벤더 꽃대"},
 {"id":"k8","g":"kro","p":1250,"n":"네온 사이버","c":"#1a1030","a":"#ff3ad0","pj":"bolt","pc":["#3affe8","#ff3ad0"],"pt":"k8","d":"네온 번개 탄환 · 형광 스파크"},
 {"id":"k10","g":"kro","p":1350,"n":"장미 기사","c":"#5a1020","a":"#ff4a6a","pj":"petal","pc":["#ffd0d8","#d81a3a"],"pt":"k10","d":"붉은 장미 꽃잎 탄환 · 꽃잎 폭발"},
 {"id":"k9","g":"kro","p":1450,"n":"혜성","c":"#1a2240","a":"#9ad8ff","pj":"aurora","pc":["#ffffff","#5a9aff"],"pt":"k9","d":"꼬리 긴 혜성 빛줄기 탄환"},
@@ -3751,6 +3751,12 @@ func art_bot_s(ci: CanvasItem, k: String, col: Color, acc: Color, t: float, pat:
 	if pat.length() >= 2 and pat[0] == "k" and pat.substr(1).is_valid_int():
 		ci.draw_circle(Vector2.ZERO, 13, Color(acc, 0.16 + 0.1 * sin(t * 4.0)))
 		art_kro_bot(ci, k, pat, col, acc, t)
+		return
+	if pat.length() >= 2 and pat[0] == "j" and pat.substr(1).is_valid_int():
+		art_bot(ci, k, col, acc, t, false)
+		_ju_pat(ci, k, pat, acc, t)
+		if k == "c" or k == "r":
+			ci.draw_rect(Rect2(6 if k == "c" else 10, -1.5, 3, 3), Color(0.84, 0.98, 1.0, 0.55 + 0.45 * sin(t * 3.0)))
 		return
 	if pat == "glow":
 		ci.draw_circle(Vector2.ZERO, 13, Color(acc, 0.22 + 0.12 * sin(t * 4.0)))
@@ -3927,6 +3933,67 @@ func art_kro_bot(ci: CanvasItem, k: String, id: String, col: Color, acc: Color, 
 			_kstar(ci, S, hc, 1.6, Color.WHITE, tm)
 		_:
 			_mo(ci, S, hc, hr, acc)
+
+func _ju_pat(ci: CanvasItem, k: String, id: String, acc: Color, t: float) -> void:
+	# 주 등급 무늬: 기본 틀 그대로 · 몸통 안쪽에 작게
+	if k == "s":
+		ci.draw_circle(Vector2(-1, 0), 1.3, acc)
+		return
+	var o := Vector2(-2, 0) if k != "h" else Vector2(0, 0)
+	match id:
+		"j1":
+			for c in [Vector2(-3, -3), Vector2(2, 2), Vector2(-4, 4)]:
+				for q in 5:
+					ci.draw_circle(o + c + Vector2.from_angle(q * TAU / 5.0 + t * 0.5) * 1.3, 1.0, Color("#ff8ab0"))
+				ci.draw_circle(o + c, 0.7, Color("#fff3a0"))
+		"j2":
+			for j in 2:
+				var pts := PackedVector2Array()
+				for m in 6:
+					pts.append(o + Vector2(-5 + m * 2.0, -2.5 + j * 5.0 + sin(m * 1.4 + t * 4.0) * 0.9))
+				ci.draw_polyline(pts, Color.WHITE, 1.1)
+		"j3":
+			for q in 5:
+				var a := q * TAU / 5.0 + sin(t * 2.0) * 0.2
+				poly(ci, [o, o + Vector2.from_angle(a - 0.35) * 3.4, o + Vector2.from_angle(a) * 5.0, o + Vector2.from_angle(a + 0.35) * 3.4], Color("#d83a1a"))
+		"j4":
+			ci.draw_rect(Rect2(o.x - 5, -7, 10, 2.5), Color.WHITE)
+			for j in 4:
+				ci.draw_circle(o + Vector2(-4 + j * 2.7, 1 + (j % 2) * 3.0), 0.9, Color("#9fc4e0"))
+		"j5":
+			for j in 3:
+				ci.draw_polyline(PackedVector2Array([o + Vector2(-5, -3 + j * 3.0), o + Vector2(0, -4 + j * 3.0), o + Vector2(5, -2.6 + j * 3.0)]), Color("#b8945a"), 1.0)
+		"j6":
+			for j in 4:
+				ci.draw_circle(o + Vector2(-5 + j * 3.2, -5 + (j % 2)), 1.8, Color("#7ac05a"))
+			ci.draw_colored_polygon(_rot_ell(o + Vector2(2, 3), 2.6, 1.2, 0.5), Color("#7ac05a"))
+		"j7":
+			for j in 3:
+				poly(ci, [o + Vector2(-5 + j * 3.6, 1), o + Vector2(-3.4 + j * 3.6, 1), o + Vector2(-1.6 + j * 3.6, 5), o + Vector2(-3.2 + j * 3.6, 5)], Color("#2a2a2a"))
+			for sx in [-5.0, 4.0]:
+				ci.draw_circle(o + Vector2(sx, -4.5), 0.8, Color("#5a6270"))
+		"j8":
+			for j in 6:
+				ci.draw_circle(o + Vector2(-4 + (j % 3) * 4.0, -2.5 + int(j / 3) * 5.0), 1.1, [Color("#ffd76a"), Color.WHITE, Color("#8ad8ff")][j % 3])
+		"j9":
+			for j in 4:
+				ci.draw_line(o + Vector2(-6 + j * 3.4, -6), o + Vector2(-3 + j * 3.4, 6), Color("#e83a4a"), 1.3)
+		"j10":
+			ci.draw_circle(o + Vector2(2, -2), 2.6, Color("#ffe9a0"))
+			ci.draw_circle(o + Vector2(3.2, -2.6), 2.2, Color("#1a1e3a"))
+			for c in [Vector2(-3, 3), Vector2(-4, -3)]:
+				ci.draw_circle(o + c, 0.6 + 0.4 * absf(sin(t * 3.0 + c.x)), Color.WHITE)
+		"j11":
+			ci.draw_line(o + Vector2(-5, -2), o + Vector2(5, -2), Color(0.23, 0.85, 1, 0.7 + 0.3 * sin(t * 6.0)), 1.4)
+			ci.draw_line(o + Vector2(-5, 2.5), o + Vector2(2, 2.5), Color(1, 0.23, 0.85, 0.7 + 0.3 * cos(t * 6.0)), 1.4)
+		"j12":
+			for c in [[Vector2(-3, -2), 2.4, "#4a5a32"], [Vector2(2, 2), 2.8, "#8a8a5a"], [Vector2(3, -3), 1.6, "#3a4226"], [Vector2(-3, 3.5), 1.6, "#8a8a5a"]]:
+				ci.draw_colored_polygon(_rot_ell(o + c[0], c[1], c[1] * 0.7, 0.5), Color(c[2]))
+		"j13":
+			for j in 3:
+				ci.draw_line(o + Vector2(-4 + j * 4.0, 5), o + Vector2(-4 + j * 4.0, -1), Color("#5a8a4a"), 0.8)
+				for m in 3:
+					ci.draw_circle(o + Vector2(-4 + j * 4.0, -1 - m * 1.6), 1.0, Color("#8a5ad4"))
 
 func _kstar(ci: CanvasItem, S: float, c: Vector2, r: float, col: Color, tm: float) -> void:
 	var p := PackedVector2Array()
