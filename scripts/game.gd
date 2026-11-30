@@ -9510,8 +9510,8 @@ func _victory(f: Font) -> void:
 	_ui_reset()
 	if wt > 0.7:
 		var a := minf(1.0, (wt - 0.7) * 2.0)
-		var sub: String = "외계 기지 " + str(outs.size()) + "개를 모두 정복했어요!  ·  점수 " + _cm(score())
-		draw_string(f, Vector2(0, c.y + minf(108.0, VW * 0.088)), sub, HORIZONTAL_ALIGNMENT_CENTER, VW, int(minf(24.0, VW * 0.02)), Color(0.91, 0.93, 0.97, a))
+		var sub: String = "점수 " + _cm(score())
+		draw_string(f, Vector2(0, c.y + minf(108.0, VW * 0.088)), sub, HORIZONTAL_ALIGNMENT_CENTER, VW, int(minf(30.0, VW * 0.025)), Color(0.91, 0.93, 0.97, a))
 	if wt > 1.4:
 		var a := minf(1.0, (wt - 1.4) * 1.6)
 		var w := minf(520.0, VW - 40.0)
