@@ -306,6 +306,7 @@ func verified():
 func enter(nick_hint: String = "") -> void:
 	if await _ban_check():
 		return
+	g.adm_test_pref()
 	var r := await fs(HTTPClient.METHOD_GET, "servers/" + srv + "/users/" + str(ses.uid))
 	if r.st == 404:
 		show_nick(nick_hint)

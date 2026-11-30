@@ -227,7 +227,7 @@ func show_tab(t: String) -> void:
 	tab = t
 	for c in tabs_box.get_children():
 		c.queue_free()
-	for it in [["player", "플레이어"], ["notice", "공지"], ["list", "목록"], ["log", "우편 기록"]]:
+	for it in [["player", "플레이어"], ["notice", "공지"], ["list", "목록"], ["log", "우편 기록"], ["test", "테스트"]]:
 		var k: String = it[0]
 		_b(tabs_box, it[1], func(): show_tab(k), "on" if k == t else "w")
 	_clear()
@@ -241,6 +241,8 @@ func show_tab(t: String) -> void:
 			_list_tab()
 		"log":
 			_log_tab()
+		"test":
+			_test_tab()
 
 # ── 서버 묻기 ──
 func q(coll: String, where = null, order: String = "", lim: int = 40) -> Array:
@@ -636,3 +638,58 @@ func _log_tab() -> void:
 			show_tab("player")
 			_open_player(uid), "w")
 		lb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+
+# ═════════ 테스트 (운영자 계정 전용) ═════════
+func _test_tab() -> void:
+	var on: bool = g.test_mode
+	var c := _card(body, "🧪 테스트 모드")
+	_lab(c, ("● 켜짐 · 청석·별석 무한 · 클라우드 저장 꺼짐" if on else "○ 꺼짐 · 진짜 계정 재화 · 클라우드에 저장돼요"), 15, GOLD if on else GREEN, true)
+	_lab(c, "이 기기의 운영자 계정에만 적용돼요 · 다른 플레이어는 그대로예요", 12.5, SUB)
+	var r := _row(c)
+	_b(r, "테스트 모드 끄기" if on else "테스트 모드 켜기", func():
+		g.set_test(not on)
+		note("테스트 모드를 " + ("껐어요 · 진짜 데이터를 다시 불러와요" if on else "켰어요"))
+		show_tab("test"), "g")
+	var w := _card(body, "🎁 내 계정")
+	_lab(w, "청석 " + str(int(g.SV.cs)) + " · 별석 " + str(int(g.SV.get("ss", 0))) + " · 패스 XP " + str(int(g.SV.bp.xp)) + " · 소로 상자 " + str(int(g.SV.get("fbox", 0))), 13, SUB)
+	var r1 := _row(w)
+	_b(r1, "청석 +1000", func(): _grant("cs", 1000), "w")
+	_b(r1, "별석 +100", func(): _grant("ss", 100), "w")
+	_b(r1, "패스 XP +1000", func(): _grant("xp", 1000), "w")
+	_b(r1, "소로 상자 +10", func(): _grant("fbox", 10), "w")
+	var r2 := _row(w)
+	_b(r2, "모든 스킨 얻기", func(): _grant("skins", 0), "w")
+	_b(r2, "내 기록·점수 초기화", func():
+		if not _confirm("strs", "한 번 더 누르면 내 기록과 점수가 0이 돼요"):
+			return
+		g.SV.st = {}
+		g.sv_save()
+		note("내 기록과 점수를 초기화했어요")
+		show_tab("test"), "w")
+	var h := _card(body, "🛠 게임 안 도구")
+	_lab(h, "게임 중 상점(Y)의 [관리 · 게임] · [관리 · 전투] 탭에서 써요", 13, INK, true)
+	_lab(h, "광석·진화석 · 지도 밝히기 · 남은 기지 보기 · 속도 ×8 · 정지 · 무적 · 봇 자동 플레이 · 점수판 · 시간 +10분 · 즉시 승리/패배", 12.5, SUB)
+	_lab(h, "로봇 Lv11 · 진화 · 15대 소환 · 전부 부활 · 기지 회복 · 적 제거 · 레이드 앞당기기 · 레이드 5단계 소환", 12.5, SUB)
+	var r3 := _row(h)
+	_b(r3, "게임 테스트하기", func(): play(), "g")
+
+func _grant(k: String, n: int) -> void:
+	var SV: Dictionary = g.SV
+	match k:
+		"cs":
+			SV.cs = int(SV.cs) + n
+		"ss":
+			SV.ss = int(SV.get("ss", 0)) + n
+		"xp":
+			SV.bp.xp = mini(15000, int(SV.bp.xp) + n)
+		"fbox":
+			SV.fbox = int(SV.get("fbox", 0)) + n
+		"skins":
+			for pair in [["own", g.SK], ["bown", g.BS], ["town", g.TS]]:
+				var arr: Array = SV[pair[0]]
+				for q in pair[1]:
+					if not arr.has(q.id):
+						arr.append(q.id)
+	g.sv_save()
+	note("지급했어요" + (" (테스트 모드라 청석·별석은 무한으로 보여요)" if g.test_mode and (k == "cs" or k == "ss") else ""))
+	show_tab("test")

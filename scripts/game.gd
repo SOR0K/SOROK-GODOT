@@ -18,6 +18,17 @@ const BASE_VIEW := 280.0
 const WELL := 300.0
 # 테스트 모드: 재화 무한 · 기록은 테스트 전용 파일에만 · 클라우드에 올리지 않아요 (출시할 땐 false)
 const TEST := true
+# 지금 테스트 모드 (재화 무한 · 클라우드 저장 꺼짐) · 운영자 계정만 켜고 끌 수 있어요
+var test_mode := TEST
+# 운영자 게임 도구
+var adm_god := false
+var adm_frz := false
+var adm_spd := 1
+var adm_outs := false
+var adm_score := false
+var adm_bot := false
+var adm_bot_t := 0.0
+var botc = null
 const UT := {
 	"s": {"n": "정찰", "c": 15, "hp": 20.0, "atk": 0.0, "rng": 0.0, "sp": 150.0, "col": Color("#f2d14e"), "acc": Color("#ffffff"), "z": 7.0},
 	"m": {"n": "채굴", "c": 35, "hp": 30.0, "atk": 0.0, "rng": 0.0, "sp": 100.0, "col": Color("#f2a64e"), "acc": Color("#ffd9a8"), "z": 11.0},
@@ -170,7 +181,7 @@ func _ready() -> void:
 	new_game()
 	scene = "lobby"
 	acct = preload("res://scripts/account.gd").new()
-	acct.no_push = TEST
+	acct.no_push = test_mode
 	acct.g = self
 	acct.srv = "m" if touch_mode else "pc"
 	add_child(acct)
@@ -1113,13 +1124,15 @@ func ectrl(u: Dictionary, dt: float) -> void:
 		step_to(u, u.home, dt)
 
 # ═════════ 레이드 ═════════
-func raid() -> void:
+func raid(force_tier: int = -1) -> void:
 	var mxt := 1 if t < 2700 else (2 if t < 3600 else (3 if t < 4800 else 4))
 	var tier := 0
 	if t < 1800:
 		tier = 0 if rng.randf() < 0.6 else 1
 	else:
 		tier = mini(mxt, int(pow(rng.randf(), 1.4) * (mxt + 1)))
+	if force_tier >= 0:
+		tier = force_tier
 	var mins := t / 60.0
 	var n := 6 + 3 * tier + int(mins / 10.0)
 	var lv := clampi(roundi(1.0 + 1.5 * tier + mins / 12.0), 1, 11)
@@ -1583,6 +1596,8 @@ func _build_ui() -> void:
 		_add("shopbg", sr)
 		_add("shopx", Rect2(sr.end.x - 44.0, sr.position.y + 10.0, 34.0, 30.0))
 		var tabs := ["prod", "item", "up", "ctl"]
+		if acct.is_admin():
+			tabs += ["adm", "adm2"]
 		for i in tabs.size():
 			_add("tab", Rect2(sr.position.x + 12.0, sr.position.y + 56.0 + i * 46.0, 150.0, 38.0), true, "", tabs[i])
 		if shop_tab == "ctl":
@@ -1608,8 +1623,145 @@ func shop_rect() -> Rect2:
 	var hh := minf(u.y - 160.0, 440.0)
 	return Rect2((u.x - w) / 2.0, maxf(16.0, (u.y - 140.0 - hh) / 2.0), w, hh)
 
+# ═════════ 운영자 게임 도구 (운영자 계정만 · 상점 🛠 탭) ═════════
+func adm_cards() -> Array:
+	var C: Array = []
+	var A := func(k: String, n: String, d: String, on: bool = true): C.append({"act": "adm", "k": k, "n": n, "cost": "", "on": on, "desc": d})
+	var sl := selected().size()
+	if shop_tab == "adm":
+		A.call("ore", "광석 +1000", "지금 광석 " + str(int(ore)))
+		A.call("stone", "진화석 +50", "지금 진화석 " + str(stone))
+		A.call("map", "지도 전부 밝히기", "모든 땅의 어둠을 걷어요")
+		A.call("outs", "남은 기지 위치 " + ("숨기기" if adm_outs else "보기"), "미니맵에 남은 적 기지를 모두 표시")
+		A.call("spd", "게임 속도 ×" + str(adm_spd), "누를 때마다 ×1 → ×2 → ×4 → ×8")
+		A.call("frz", "게임 정지 " + ("켜짐 ⏸" if adm_frz else "꺼짐"), "시간·적·로봇이 모두 멈춰요 (상점·화면 이동은 돼요)")
+		A.call("god", "무적 " + ("켜짐" if adm_god else "꺼짐"), "우리 로봇과 기지가 죽지 않아요")
+		A.call("bot", "봇 자동 플레이 " + ("켜짐 🤖" if adm_bot else "꺼짐"), "봇이 생산·채굴·정찰·공격을 알아서 해요 · 속도와 같이 쓰면 빨리 볼 수 있어요")
+		A.call("score", "점수판 " + ("켜짐" if adm_score else "꺼짐"), "화면 오른쪽에 점수 계산과 잃은 로봇 수를 실시간으로 보여줘요")
+		A.call("time", "플레이 시간 +10분", "지금 %d:%02d · 레이드 시간도 같이 밀려요" % [int(t / 60.0), int(t) % 60])
+		A.call("win", "즉시 승리", "남은 기지를 모두 정복 처리해요")
+		A.call("lose", "즉시 패배", "기지를 파괴 처리해요")
+	else:
+		A.call("lv11", "선택 로봇 Lv11", "선택 " + str(sl) + "대", sl > 0)
+		A.call("ev1", "선택 로봇 진화 +1", "전투 로봇만 · Lv11로 맞추고 한 단계 진화", sl > 0)
+		A.call("ev3", "선택 로봇 진화 3단계", "전투 로봇만 · Lv11 · 3단계", sl > 0)
+		A.call("army", "전투 로봇 15대 소환", "근접·원거리·지원 5대씩 · Lv11 (최대 수 무시)")
+		A.call("revall", "부활 대기 전부 부활", "대기 " + str(dead.size()) + "대", not dead.is_empty())
+		A.call("heal", "기지 체력 회복", "기지 체력을 가득 채워요")
+		A.call("kill", "화면 안 적 전부 제거", "지금 보이는 화면 안의 적을 없애요")
+		A.call("nraid", "다음 레이드 30초 전으로", "레이드 경고부터 바로 볼 수 있어요")
+		for i in 5:
+			A.call("r" + str(i), "레이드 소환 · " + ["약한", "보통", "강한", "매우 강한", "재앙급"][i], "지금 바로 " + str(i + 1) + "단계 레이드가 와요")
+	return C
+
+func adm_do(k: String) -> void:
+	if not acct.is_admin():
+		return
+	match k:
+		"ore":
+			ore += 1000.0
+		"stone":
+			stone += 50
+		"map":
+			reveal(Vector2(MAPW, MAPW) / 2.0, float(MAPW))
+			msg("관리자: 지도를 모두 밝혔어요")
+		"outs":
+			adm_outs = not adm_outs
+		"spd":
+			adm_spd = {1: 2, 2: 4, 4: 8}.get(adm_spd, 1)
+			Engine.time_scale = float(adm_spd)
+		"frz":
+			adm_frz = not adm_frz
+		"god":
+			adm_god = not adm_god
+		"bot":
+			adm_bot = not adm_bot
+			adm_bot_t = 0.0
+			msg("관리자: 봇 자동 플레이 " + ("시작" if adm_bot else "끝"))
+		"score":
+			adm_score = not adm_score
+		"time":
+			t += 600.0
+			next_raid += 600.0
+		"win":
+			for o in outs:
+				o.cap = true
+			ens = ens.filter(func(e): return e.raid)
+			shop_open = false
+			won = true
+			won_at = t_real
+			sfx("victory")
+			wfx = []
+			ws = win_style()
+		"lose":
+			shop_open = false
+			base.hp = 0.0
+			lost = true
+			lost_at = t_real
+			sfx("boom")
+			cam_to(B)
+		"lv11", "ev1", "ev3":
+			var n := 0
+			for u in selected():
+				if k == "lv11":
+					u.lv = 11
+				elif is_cmb(u.t) and u.ev < 3:
+					u.lv = 11
+					u.ev = 3 if k == "ev3" else u.ev + 1
+				else:
+					continue
+				calc(u)
+				u.hp = u.mh
+				n += 1
+			msg("관리자: 로봇 " + str(n) + "대 강화")
+		"army":
+			for kk in ["c", "r", "h"]:
+				for i in 5:
+					var u := mk_bot(kk, B + Vector2(rng.randf_range(40, 180), rng.randf_range(-180, -40)))
+					u.lv = 11
+					calc(u)
+					u.hp = u.mh
+					bots.append(u)
+			sfx("spawn")
+		"revall":
+			for d in dead.duplicate():
+				revive(d)
+			dead.clear()
+		"heal":
+			base.hp = base.mh
+		"kill":
+			var vr := view_rect()
+			ens = ens.filter(func(e): return not vr.has_point(e.p))
+		"nraid":
+			next_raid = t + 30.0
+			raid_warned = false
+		"r0", "r1", "r2", "r3", "r4":
+			raid(int(k.substr(1)))
+			msg("관리자: " + ["약한", "보통", "강한", "매우 강한", "재앙급"][int(k.substr(1))] + " 레이드 소환")
+
+# 점수판 (운영자 · 점수판 켜짐)
+func _adm_score_draw(f: Font) -> void:
+	var u := ui_size()
+	var capS := 0
+	for o in outs:
+		if o.cap:
+			capS += 10 * (int(o.tr) + 1)
+	var winS := (1000 + maxi(0, int((3600.0 - t) / 60.0 * 30.0))) if won else 0
+	var L := [["점수", _cm(score())], ["정복한 기지", "+" + str(capS)], ["승리 · 빠른 클리어", "+" + str(winS) + (" (이기면 +" + str(1000 + maxi(0, int((3600.0 - t) / 60.0 * 30.0))) + ")" if not won else "")],
+		["레이드 방어", "+" + str(raid_wins * 50) + " (" + str(raid_wins) + "번)"], ["잃은 로봇 감점", "−" + str(pen)], ["잃은 로봇", str(lost_n) + "대"],
+		["로봇", str(bots.size()) + "대 · 대기 " + str(dead.size())], ["FPS", str(Engine.get_frames_per_second()) + (" · ×" + str(adm_spd) if adm_spd > 1 else "")]]
+	var w := 250.0
+	var r := Rect2(u.x - w - 12.0, 70.0, w, 18.0 + L.size() * 21.0)
+	_gbox(r, Color(0.04, 0.06, 0.09, 0.86), 180.0, 10.0, Color("#c9a255"))
+	for i in L.size():
+		var y := r.position.y + 24.0 + i * 21.0
+		draw_string(f, Vector2(r.position.x + 12.0, y), L[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#8a9bad"))
+		draw_string(fb() if i == 0 else f, Vector2(r.position.x, y), L[i][1], HORIZONTAL_ALIGNMENT_RIGHT, w - 12.0, 13 if i == 0 else 12, Color("#ffd76a") if i == 0 else Color("#e6edf3"))
+
 func shop_cards() -> Array:
 	var out: Array = []
+	if shop_tab == "adm" or shop_tab == "adm2":
+		return adm_cards()
 	if shop_tab == "prod":
 		for k in ORDER:
 			var c: int = UT[k].c
@@ -1895,9 +2047,11 @@ func ui_press(it: Dictionary, rclick: bool = false) -> void:
 			shop_desc = c.desc
 			if not it.on:
 				return
-			if not touch_ui() and not rclick:
+			if not touch_ui() and not rclick and c.act != "adm":
 				return
 			match c.act:
+				"adm":
+					adm_do(c.k)
 				"prod":
 					produce(c.k)
 				"rev":
@@ -2276,6 +2430,8 @@ func _hud(f: Font) -> void:
 		_info(f)
 	if not won and not lost:
 		_raid_ui(f)
+	if adm_score and acct.is_admin():
+		_adm_score_draw(f)
 	if shop_open:
 		_shop(f, hov)
 	if paused and pause_set:
@@ -2455,6 +2611,36 @@ func del_save() -> void:
 	if has_save():
 		DirAccess.remove_absolute(SAVE_P)
 
+# 운영자: 테스트 모드 켜기/끄기 (끄면 진짜 계정 재화·저장으로 돌아가요)
+func set_test(on: bool) -> void:
+	if not acct.is_admin():
+		return
+	test_mode = on
+	acct.no_push = on
+	var f := FileAccess.open("user://adm_test.cfg", FileAccess.WRITE)
+	if f != null:
+		f.store_string("1" if on else "0")
+	if not on and acct.ses != null:
+		# 서버의 진짜 데이터로 다시 불러와요
+		acct.enter()
+
+func adm_test_pref() -> void:
+	if not acct.is_admin() or not FileAccess.file_exists("user://adm_test.cfg"):
+		return
+	var f := FileAccess.open("user://adm_test.cfg", FileAccess.READ)
+	if f != null and f.get_as_text().strip_edges() == "0" and test_mode:
+		test_mode = false
+		acct.no_push = false
+
+func adm_reset() -> void:
+	adm_god = false
+	adm_frz = false
+	adm_spd = 1
+	adm_outs = false
+	adm_bot = false
+	Engine.time_scale = 1.0
+	botc = null
+
 func start_tut() -> void:
 	tut_mode = true
 	scene = "game"
@@ -2486,6 +2672,7 @@ func end_tut(done: bool) -> void:
 
 func start_game(cont: bool, with_tut: bool = false) -> void:
 	tut_mode = false
+	adm_reset()
 	scene = "game"
 	paused = false
 	shop_open = false
@@ -2550,6 +2737,7 @@ func end_game(retry: bool = false) -> void:
 		return
 	var t0 := t
 	var sc0 := score() if (won or lost) else -1
+	adm_reset()
 	_rec_stats(t0)
 	var ok := t0 >= 600.0 or won
 	var g := cs_gain() if ok else 0
@@ -2850,7 +3038,7 @@ func _logo(f: Font, small: bool = false) -> void:
 	if not _cos_on() and lsec == "main" and not acp_open:
 		_tb_draw(hv0)
 		tby += 54.0
-	if TEST:
+	if test_mode:
 		draw_string(fb(), Vector2(0, tby), "테스트 모드 · 재화 무한 · 클라우드 저장 꺼짐  ", HORIZONTAL_ALIGNMENT_RIGHT, u.x, 12, Color("#ff9a5a"))
 	var cy := 134.0
 	if small:
@@ -6209,11 +6397,11 @@ func _prof_info() -> Array:
 		nk = str(acct.ses.nick)
 		tg = "#" + str(acct.ses.get("tag", "SR1"))
 		var sw: String = {"ok": "저장됨", "sync": "저장 중…", "off": "오프라인", "err": "저장 실패", "conf": "확인 중"}.get(acct.state, "연결됨")
-		if TEST:
+		if test_mode:
 			sw = "테스트 · 클라우드 꺼짐"
 		st = acct.srv_name() + " · " + sw
 		dot = {"ok": Color("#4fd17a"), "sync": Color("#ffd76a")}.get(acct.state, Color("#ff8a6b"))
-		if TEST:
+		if test_mode:
 			dot = Color("#ff9a5a")
 	return [nk, tg, st, dot]
 
@@ -6362,7 +6550,7 @@ func _acp_draw(f: Font, hov) -> void:
 		var P := _prof_info()
 		draw_circle(Vector2(x + 14.0 + cw + 5.0, y + 43.0), 4.5, P[3])
 		var sw: String = {"ok": "저장됨", "sync": "저장 중…", "off": "오프라인", "err": "저장 실패", "conf": "확인 중"}.get(acct.state, "연결됨")
-		if TEST:
+		if test_mode:
 			sw = "테스트 모드 (꺼짐)"
 		draw_string(fb(), Vector2(x + 14.0 + cw + 15.0, y + 48.0), sw, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#e6edf3"))
 		y += 66.0 + 12.0
@@ -6513,7 +6701,7 @@ func acp_press(id: String) -> void:
 			if acct != null:
 				acct.logout()
 		"acp_save":
-			if TEST:
+			if test_mode:
 				acp_msg = "테스트 모드라 클라우드에 올리지 않아요"
 				return
 			acp_msg = "저장 중…"
@@ -6955,7 +7143,7 @@ func _client0(f: Font) -> void:
 	_spaced_l(Vector2(pr.position.x + (pr.size.x - _tw("플레이", 22, true) - 3.0 * 22 * 0.1) / 2.0, pr.position.y + 39.0), "불러오는 중" if busy else "플레이", 22 if not busy else 17, 0.1, Color("#2a1a00"), 0.0)
 	if busy:
 		_fade(pr, 0.35, Color("#0c1420"))
-	var vs := "버전 " + (app_ver if app_ver != "" else "개발판") + (" · 테스트 모드 (재화 무한)" if TEST else "")
+	var vs := "버전 " + (app_ver if app_ver != "" else "개발판") + (" · 테스트 모드 (재화 무한)" if test_mode else "")
 	draw_string(f, Vector2(hx, pr.end.y + 22.0), vs, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#8a9bad"))
 	if upd_url != "":
 		draw_string(fb(), Vector2(hx, pr.end.y + 42.0), "새 버전이 나왔어요 · 로비에서 받을 수 있어요", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#ffd76a"))
@@ -8284,7 +8472,7 @@ func _shop(f: Font, hov) -> void:
 				draw_string(f, r.position + Vector2(0, 21), "X", HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 15, Color.WHITE)
 			"tab":
 				(sb_tab_on if it.arg == shop_tab else sb_btn).draw(get_canvas_item(), r)
-				var nm: String = {"prod": "로봇 생산", "item": "아이템", "up": "업그레이드 · 진화", "ctl": "로봇 제어"}[it.arg]
+				var nm: String = {"prod": "로봇 생산", "item": "아이템", "up": "업그레이드 · 진화", "ctl": "로봇 제어", "adm": "🛠 관리 · 게임", "adm2": "🛠 관리 · 전투"}[it.arg]
 				draw_string(f, r.position + Vector2(12, 25), nm, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 16.0, 14, GOLD if it.arg == shop_tab else Color("#c9d4dc"))
 			"card":
 				var c: Dictionary = it.arg
@@ -8775,7 +8963,7 @@ func _process(dt: float) -> void:
 	t_real += dt
 	if scene == "intro" and dt > 0.05 and intro_slow.size() < 20:
 		intro_slow.append("%.2fs:%dms" % [t_real - intro_t0, int(dt * 1000.0)])
-	if TEST:
+	if test_mode:
 		if int(SV.cs) < 999999:
 			SV.cs = 999999
 		if int(SV.ss) < 99999:
@@ -8840,7 +9028,15 @@ func _process(dt: float) -> void:
 		queue_redraw()
 		return
 	var tu := Time.get_ticks_usec()
-	if not won and not lost and not paused:
+	if adm_bot and not won and not lost and not paused and not adm_frz:
+		adm_bot_t -= dt * Engine.time_scale
+		if adm_bot_t <= 0.0:
+			adm_bot_t = 1.0
+			if botc == null:
+				botc = preload("res://scripts/bot.gd").new()
+				botc.g = self
+			botc.tick()
+	if not won and not lost and not paused and not adm_frz:
 		# 앱이 멈췄다 돌아오면 지난 시간만큼 이어서 진행 (웹: 다른 창에 있어도 게임이 계속 진행돼요 · 최대 5분)
 		if dt > 0.1:
 			var el := minf(dt, 300.0)
@@ -8973,6 +9169,10 @@ func update_game(dt: float) -> void:
 				ws = win_style()
 	# 죽은 로봇 정리
 	var ra: bool = ens.any(func(e): return e.raid)
+	if adm_god:
+		for u in bots:
+			u.hp = u.mh
+		base.hp = base.mh
 	for u in bots:
 		if u.hp <= 0:
 			pen += 10 + int(u.lv) + 10 * int(u.ev)
@@ -9408,7 +9608,7 @@ func _minimap() -> void:
 	for m in mines:
 		if m.amt > 0 and seen(m.p):
 			draw_rect(Rect2(o + (m.p as Vector2) * k - Vector2(1.2, 1.2), Vector2(2.5, 2.5)), Color("#c08cff") if m.ev else Color("#5fe0c4"))
-	var few := outs.size() - captured() <= 5
+	var few := outs.size() - captured() <= 5 or adm_outs
 	for q in outs:
 		if seen(q.p):
 			draw_rect(Rect2(o + (q.p as Vector2) * k - Vector2(2.5, 2.5), Vector2(5, 5)), Color("#4aa86a") if q.cap else Color("#9b5fd0"))
