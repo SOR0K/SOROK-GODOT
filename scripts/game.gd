@@ -2466,7 +2466,7 @@ func _hud(f: Font) -> void:
 			if it.id == "wlobby":
 				var wt := t_real - won_at
 				var c := Vector2(u.x / 2.0, u.y * 0.36)
-				draw_string(f, Vector2(0, minf(u.y - 30.0, c.y + minf(115.0, u.x * 0.09) + 180.0)), "화면을 누르면 로비로 돌아가요", HORIZONTAL_ALIGNMENT_CENTER, u.x, 15, Color(0.91, 0.93, 0.97, 0.55 + 0.45 * sin(wt * 3.0)))
+				draw_string(f, Vector2(0, minf(u.y - 30.0, c.y + minf(138.0, u.x * 0.11) + 180.0)), "화면을 누르면 로비로 돌아가요", HORIZONTAL_ALIGNMENT_CENTER, u.x, 15, Color(0.91, 0.93, 0.97, 0.55 + 0.45 * sin(wt * 3.0)))
 			else:
 				_btn(f, it.r, "다시하기" if it.id == "retry" else "로비", hov == it, 16)
 	_zoom_badge(f)
@@ -9434,42 +9434,88 @@ func _victory(f: Font) -> void:
 			draw_rect(Rect2(p, Vector2(q.r + 1, q.r + 1)), col)
 		else:
 			draw_circle(p, q.r, col)
-	# 승리! 글씨
+	# 승리 글씨
 	_ui_reset()
 	var sk := (1.0 - wt / 0.8) * 10.0 if (ws.id == "tm2" and wt < 0.8) else 0.0
 	var sc := 0.4 + 1.0 * (wt / 0.6) + 0.15 * sin(wt / 0.6 * PI) if wt < 0.6 else 1.0 + 0.03 * sin(wt * 3.0)
 	var fs := int(minf(110.0, VW * 0.09))
 	_ui_tf(c + Vector2((rng.randf() - 0.5) * sk, (rng.randf() - 0.5) * sk), 0.0, sc)
-	var tw := f.get_string_size("승리!", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var T := "승리"
+	var tw := f.get_string_size(T, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	var bp := Vector2(-tw / 2.0, fs * 0.36)
 	var oc := Color("#2a1a4a") if ws.id == "tm3" else (Color("#0e1420") if ws.g == "kro" else Color("#5a3300"))
-	draw_circle(Vector2.ZERO, fs * 1.1, Color(C(ws.acc), 0.12))
-	draw_string_outline(f, bp, "승리!", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 14, oc)
+	var ac := C(ws.acc)
+	var gold := Color("#ffd76a")
+	draw_circle(Vector2.ZERO, fs * 1.25, Color(ac, 0.1))
+	draw_circle(Vector2.ZERO, fs * 0.85, Color(ac, 0.1))
+	# 월계수 가지 (양쪽)
+	var lr := minf(1.0, wt * 1.6)
+	for sd in [-1.0, 1.0]:
+		for j in 9:
+			var q := j / 8.0
+			if q > lr:
+				break
+			var a: float = PI / 2.0 + sd * (1.25 + q * 1.65)
+			var lp := Vector2(cos(a) * fs * 1.4, sin(a) * fs * 0.95 - fs * 0.05)
+			var la: float = a + sd * PI / 2.0
+			var lz := fs * (0.15 - q * 0.05)
+			draw_colored_polygon(_rot_ell(lp + Vector2.from_angle(la - sd * 0.6) * lz * 0.6, lz, lz * 0.38, la - sd * 0.6), gold.darkened(0.15))
+			draw_colored_polygon(_rot_ell(lp + Vector2.from_angle(la + sd * 0.6) * lz * 0.6, lz, lz * 0.38, la + sd * 0.6), gold)
+		var br := PackedVector2Array()
+		for j in 17:
+			var a: float = PI / 2.0 + sd * (1.25 + 1.65 * lr * j / 16.0)
+			br.append(Vector2(cos(a) * fs * 1.4, sin(a) * fs * 0.95 - fs * 0.05))
+		draw_polyline(br, gold.darkened(0.3), 3.0)
+	# 입체 그림자 → 테두리 → 글씨
+	for k in range(7, 0, -1):
+		draw_string(f, bp + Vector2(0, k * 1.6), T, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, oc.lerp(Color.BLACK, 0.2))
+	draw_string_outline(f, bp, T, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 26, Color(ac, 0.25 + 0.1 * sin(wt * 3.0)))
+	draw_string_outline(f, bp, T, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 14, oc)
+	draw_string_outline(f, bp, T, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, gold.lightened(0.2))
 	var g0 := C(ws.grad[0])
 	var g1 := C(ws.grad[1])
 	var g2 := C(ws.grad[2])
 	if ws.id == "tm3":
-		draw_string(f, bp, "승리!", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, hsl(fmod(wt * 120.0, 360.0), 1.0, 0.72))
+		draw_string(f, bp, T, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, hsl(fmod(wt * 120.0, 360.0), 1.0, 0.72))
 	else:
-		draw_string(f, bp, "승리!", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, g1)
-		draw_string(f, bp + Vector2(0, -2), "승리!", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(g0, 0.35))
-		draw_string(f, bp + Vector2(0, 2), "승리!", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(g2, 0.25))
-	if ws.set != "":
-		var cw := fs * 0.5
-		var cy := -fs * 0.78
-		var crown := PackedVector2Array([Vector2(-cw, cy + cw * 0.45), Vector2(-cw, cy - cw * 0.05), Vector2(-cw * 0.5, cy + cw * 0.2), Vector2(0, cy - cw * 0.3), Vector2(cw * 0.5, cy + cw * 0.2), Vector2(cw, cy - cw * 0.05), Vector2(cw, cy + cw * 0.45)])
-		draw_colored_polygon(crown, C(ws.acc))
-		crown.append(crown[0])
-		draw_polyline(crown, Color("#3a2400"), 3.0)
+		draw_string(f, bp, T, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, g1)
+		draw_string(f, bp + Vector2(0, -3), T, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(g0, 0.4))
+		draw_string(f, bp + Vector2(0, 3), T, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(g2, 0.3))
+	# 반짝임
+	for k in 4:
+		var ph := fmod(wt * 0.7 + k * 0.27, 1.0)
+		var sp := Vector2(-tw * 0.5 + tw * fmod(k * 0.37 + 0.15, 1.0), -fs * 0.35 + (k % 2) * fs * 0.45)
+		var sz := fs * 0.16 * sin(ph * PI)
+		if sz > 0.5:
+			draw_colored_polygon(PackedVector2Array([sp + Vector2(0, -sz), sp + Vector2(sz * 0.22, 0), sp + Vector2(0, sz), sp + Vector2(-sz * 0.22, 0)]), Color.WHITE)
+			draw_colored_polygon(PackedVector2Array([sp + Vector2(-sz, 0), sp + Vector2(0, sz * 0.22), sp + Vector2(sz, 0), sp + Vector2(0, -sz * 0.22)]), Color.WHITE)
+	# 왕관
+	var cw := fs * 0.42
+	var cy := -fs * 0.82
+	var crown := PackedVector2Array([Vector2(-cw, cy + cw * 0.45), Vector2(-cw, cy - cw * 0.05), Vector2(-cw * 0.5, cy + cw * 0.2), Vector2(0, cy - cw * 0.3), Vector2(cw * 0.5, cy + cw * 0.2), Vector2(cw, cy - cw * 0.05), Vector2(cw, cy + cw * 0.45)])
+	draw_colored_polygon(crown, gold)
+	draw_rect(Rect2(-cw, cy + cw * 0.3, cw * 2.0, cw * 0.15), gold.darkened(0.2))
+	crown.append(crown[0])
+	draw_polyline(crown, Color("#3a2400"), 3.0)
+	for q in [Vector2(-cw, cy - cw * 0.05), Vector2(0, cy - cw * 0.3), Vector2(cw, cy - cw * 0.05)]:
+		draw_circle(q, cw * 0.1, Color("#ff5a6a") if q.x == 0 else Color("#6ad2ff"))
+	# 아래 장식선
+	var ly := fs * 0.62
+	var lw := tw * 0.75 * minf(1.0, wt * 1.4)
+	draw_line(Vector2(-lw, ly), Vector2(-fs * 0.12, ly), Color(gold, 0.85), 2.5)
+	draw_line(Vector2(fs * 0.12, ly), Vector2(lw, ly), Color(gold, 0.85), 2.5)
+	draw_colored_polygon(PackedVector2Array([Vector2(0, ly - fs * 0.08), Vector2(fs * 0.08, ly), Vector2(0, ly + fs * 0.08), Vector2(-fs * 0.08, ly)]), gold)
+	for sd in [-1.0, 1.0]:
+		draw_circle(Vector2(sd * lw, ly), 3.5, gold)
 	_ui_reset()
 	if wt > 0.7:
 		var a := minf(1.0, (wt - 0.7) * 2.0)
-		var sub: String = "외계 기지 " + str(outs.size()) + "개를 모두 정복했어요!  ·  점수 " + _cm(score()) + ("  ·  " + ws.set + " 완성!" if ws.set != "" else "")
-		draw_string(f, Vector2(0, c.y + minf(80.0, VW * 0.065)), sub, HORIZONTAL_ALIGNMENT_CENTER, VW, int(minf(24.0, VW * 0.02)), Color(0.91, 0.93, 0.97, a))
+		var sub: String = "외계 기지 " + str(outs.size()) + "개를 모두 정복했어요!  ·  점수 " + _cm(score())
+		draw_string(f, Vector2(0, c.y + minf(108.0, VW * 0.088)), sub, HORIZONTAL_ALIGNMENT_CENTER, VW, int(minf(24.0, VW * 0.02)), Color(0.91, 0.93, 0.97, a))
 	if wt > 1.4:
 		var a := minf(1.0, (wt - 1.4) * 1.6)
 		var w := minf(520.0, VW - 40.0)
-		var py := c.y + minf(115.0, VW * 0.09)
+		var py := c.y + minf(138.0, VW * 0.11)
 		var r := Rect2(c.x - w / 2.0, py, w, 150.0)
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(14 / 255.0, 20 / 255.0, 30 / 255.0, 0.92 * a)
