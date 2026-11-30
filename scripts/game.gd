@@ -3631,7 +3631,13 @@ const SK := [
 {"id":"m8","g":"star","n":"어둠의 개척자","c":"#1a0e2a","a":"#8a3aff","pj":"void","pc":["#f0e0ff", "#8a3aff"],"pt":"m8","d":"그림자 망토와 공허의 눈 · 보랏빛 균열 탄환"},
 {"id":"m9","g":"star","n":"증기 기관","c":"#b8733a","a":"#c9a23a","pj":"gear","pc":["#fff1a8", "#c9a23a"],"pt":"m9","d":"황동 톱니와 피스톤 · 회전하는 톱니 탄환"},
 {"id":"m10","g":"star","n":"세계수 정령","c":"#6a4a2a","a":"#5ac85a","pj":"seed","pc":["#b0ffb8", "#5ac85a"],"pt":"m10","d":"덩굴 감긴 나무 정령 · 빛나는 씨앗 탄환"},
-{"id":"m11","g":"star","n":"행성 탐사대","c":"#2a2060","a":"#ffd8a0","pj":"planet","pc":["#ffd8a0", "#e8a85a"],"pt":"m11","d":"고리 행성과 위성 · 작은 행성 탄환"}]
+{"id":"m11","g":"star","n":"행성 탐사대","c":"#2a2060","a":"#ffd8a0","pj":"planet","pc":["#ffd8a0", "#e8a85a"],"pt":"m11","d":"고리 행성과 위성 · 작은 행성 탄환"},
+{"id":"mx1","g":"lim","ex":1,"n":"크리스마스 병정","c":"#d83a3a","a":"#ffd76a","pj":"snowball","pc":["#ffffff","#c8d4e6"],"pt":"x1","d":"호두까기 병정 · 선물 상자 포탑 · 트리 요정 · 눈뭉치 탄환"},
+{"id":"mx2","g":"lim","ex":1,"n":"무덤지기","c":"#3a3a44","a":"#8affb0","pj":"ghost","pc":["#f4f8ff","#8affb0"],"pt":"x2","d":"해골 기사 · 유령 · 호박 등불 · 유령 탄환"},
+{"id":"j14","g":"ju","n":"스포츠","c":"#f4f0e6","a":"#3a6ad4","pt":"x3","d":"축구공 · 야구공 · 농구공 · 테니스공 · 셔틀콕"},
+{"id":"j15","g":"ju","n":"봉제 인형","c":"#c8966a","a":"#ff7aa0","pt":"x4","d":"곰 · 토끼 · 하트 쿠션 · 양말 인형 · 실타래"},
+{"id":"j16","g":"ju","n":"반도체","c":"#2a2e3a","a":"#3affa0","pt":"x5","d":"CPU 칩 · 레이저 · 축전기 · 전자"},
+{"id":"j17","g":"ju","n":"과일","c":"#2a8a3a","a":"#ff5a5a","pt":"x6","d":"수박 · 딸기 · 바나나 · 파인애플 · 체리"}]
 const BS := [
 {"id":"b1","kb":"b1","n":"벚꽃 정원","d":"분홍 꽃잎빛 돔과 정원 판","pl":"#3a2a30","rim":"#f4a6c0","bd":"#5a3a46","tp":"#ffd0de","gl":"#ff8fb8","lt":"#fff0f5"},
 {"id":"b2","kb":"b2","n":"빙하 요새","d":"얼음 판 위의 푸른 돔","pl":"#1e2c38","rim":"#bfe6ff","bd":"#4a6a82","tp":"#e6f6ff","gl":"#6ac8ff","lt":"#ffffff"},
@@ -3647,7 +3653,7 @@ const BS := [
 {"id":"b12","kb":"b12","ex":1,"n":"은하 요새","d":"패스 전용 · 별빛 돔과 보랏빛 조명","pl":"#0c0a1e","rim":"#c08cff","bd":"#1a1440","tp":"#3a2a7a","gl":"#c08cff","lt":"#ffffff"},
 {"id":"mb1","g":"star","ex":1,"ms":"mb1","n":"천상의 성소","d":"금빛 기둥과 회전하는 후광 · 하늘로 솟는 빛기둥","pl":"#e8eef8","rim":"#ffd25a","bd":"#c8d0e0","tp":"#ffffff","gl":"#ffd25a","lt":"#ffffff"},
 {"id":"mb2","g":"star","ex":1,"ms":"mb2","n":"용의 둥지","d":"거대한 뿔과 용암 웅덩이 · 빛나는 용의 눈","pl":"#1a0806","rim":"#5a1a10","bd":"#3a1410","tp":"#5a2a1e","gl":"#ff6a1f","lt":"#ffd25a"},
-{"id":"mb3","g":"star","ex":1,"ms":"mb3","n":"프리즘 첨탑","d":"색이 변하는 결정 첨탑과 공전하는 조각","pl":"#0e1426","rim":"#e8f6ff","bd":"#2a3a6a","tp":"#c8e0ff","gl":"#7affd4","lt":"#ffffff"},{"id":"mb4","g":"star","ex":1,"ms":"mb4","n":"진주 산호궁","d":"산호 숲과 진주 궁전 · 떠다니는 해파리","pl":"#0e3a5a","rim":"#7ff0ff","bd":"#1a5a7a","tp":"#ffc8e0","gl":"#7ff0ff","lt":"#ffffff"},{"id":"mb5","g":"star","ex":1,"ms":"mb5","n":"도깨비 전각","d":"단청 전각과 대나무 숲 · 맴도는 도깨비불","pl":"#1a3c26","rim":"#c83a3a","bd":"#2a3a4a","tp":"#c83a3a","gl":"#4ac8ff","lt":"#ffe26a"},{"id":"mb6","g":"star","ex":1,"ms":"mb6","n":"얼음 궁전","d":"얼음 첨탑 궁전과 오로라","pl":"#9ac8e0","rim":"#bff4ff","bd":"#8ad8ff","tp":"#e8f6ff","gl":"#6ac8ff","lt":"#ffffff"},{"id":"mb7","g":"star","ex":1,"ms":"mb7","n":"빛의 성채","d":"날개 달린 성채와 회전하는 빛줄기","pl":"#c8a040","rim":"#ffd76a","bd":"#fffbe8","tp":"#ffd76a","gl":"#fff1a8","lt":"#ffffff"},{"id":"mb8","g":"star","ex":1,"ms":"mb8","n":"흑요석 탑","d":"흑요석 탑과 보랏빛 균열 · 공전하는 결정","pl":"#0e0818","rim":"#8a3aff","bd":"#1a1024","tp":"#2a1a3a","gl":"#8a3aff","lt":"#d8a8ff"},{"id":"mb9","g":"star","ex":1,"ms":"mb9","n":"증기 시계탑","d":"시계탑 공장과 돌아가는 톱니 · 증기 굴뚝","pl":"#3a2a1a","rim":"#c9a23a","bd":"#8a4a2a","tp":"#c9a23a","gl":"#ff8a2a","lt":"#ffd27a"},{"id":"mb10","g":"star","ex":1,"ms":"mb10","n":"세계수","d":"거대한 나무와 빛나는 열매 · 흩날리는 잎","pl":"#2a4a2a","rim":"#5ac85a","bd":"#6a4a2a","tp":"#4aa84a","gl":"#b0ffb8","lt":"#ffe8a0"},{"id":"mb11","g":"star","ex":1,"ms":"mb11","n":"고리 행성","d":"고리 행성 기지와 공전하는 위성","pl":"#1a1440","rim":"#ffd8a0","bd":"#2a2060","tp":"#e8a85a","gl":"#7ad8ff","lt":"#ffffff"}]
+{"id":"mb3","g":"star","ex":1,"ms":"mb3","n":"프리즘 첨탑","d":"색이 변하는 결정 첨탑과 공전하는 조각","pl":"#0e1426","rim":"#e8f6ff","bd":"#2a3a6a","tp":"#c8e0ff","gl":"#7affd4","lt":"#ffffff"},{"id":"mb4","g":"star","ex":1,"ms":"mb4","n":"진주 산호궁","d":"산호 숲과 진주 궁전 · 떠다니는 해파리","pl":"#0e3a5a","rim":"#7ff0ff","bd":"#1a5a7a","tp":"#ffc8e0","gl":"#7ff0ff","lt":"#ffffff"},{"id":"mb5","g":"star","ex":1,"ms":"mb5","n":"도깨비 전각","d":"단청 전각과 대나무 숲 · 맴도는 도깨비불","pl":"#1a3c26","rim":"#c83a3a","bd":"#2a3a4a","tp":"#c83a3a","gl":"#4ac8ff","lt":"#ffe26a"},{"id":"mb6","g":"star","ex":1,"ms":"mb6","n":"얼음 궁전","d":"얼음 첨탑 궁전과 오로라","pl":"#9ac8e0","rim":"#bff4ff","bd":"#8ad8ff","tp":"#e8f6ff","gl":"#6ac8ff","lt":"#ffffff"},{"id":"mb7","g":"star","ex":1,"ms":"mb7","n":"빛의 성채","d":"날개 달린 성채와 회전하는 빛줄기","pl":"#c8a040","rim":"#ffd76a","bd":"#fffbe8","tp":"#ffd76a","gl":"#fff1a8","lt":"#ffffff"},{"id":"mb8","g":"star","ex":1,"ms":"mb8","n":"흑요석 탑","d":"흑요석 탑과 보랏빛 균열 · 공전하는 결정","pl":"#0e0818","rim":"#8a3aff","bd":"#1a1024","tp":"#2a1a3a","gl":"#8a3aff","lt":"#d8a8ff"},{"id":"mb9","g":"star","ex":1,"ms":"mb9","n":"증기 시계탑","d":"시계탑 공장과 돌아가는 톱니 · 증기 굴뚝","pl":"#3a2a1a","rim":"#c9a23a","bd":"#8a4a2a","tp":"#c9a23a","gl":"#ff8a2a","lt":"#ffd27a"},{"id":"mb10","g":"star","ex":1,"ms":"mb10","n":"세계수","d":"거대한 나무와 빛나는 열매 · 흩날리는 잎","pl":"#2a4a2a","rim":"#5ac85a","bd":"#6a4a2a","tp":"#4aa84a","gl":"#b0ffb8","lt":"#ffe8a0"},{"id":"mb11","g":"star","ex":1,"ms":"mb11","n":"고리 행성","d":"고리 행성 기지와 공전하는 위성","pl":"#1a1440","rim":"#ffd8a0","bd":"#2a2060","tp":"#e8a85a","gl":"#7ad8ff","lt":"#ffffff"},{"id":"bx1","g":"lim","ex":1,"ms":"bx1","n":"크리스마스 오두막","d":"트리와 오두막 · 선물 더미 · 내리는 눈","pl":"#b8c8d8","rim":"#ffd76a","bd":"#8a5a3a","tp":"#f4f8ff","gl":"#ff5a6a","lt":"#ffd76a"},{"id":"bx2","g":"lim","ex":1,"ms":"bx2","n":"달밤의 묘지","d":"납골당과 비석 · 떠다니는 유령 · 안개","pl":"#1a2418","rim":"#8affb0","bd":"#5a5a64","tp":"#44444e","gl":"#8affb0","lt":"#f6ecd0"},{"id":"b13","ms":"bx3","n":"경기장","d":"관중석과 전광판 · 잔디 구장","pl":"#8a8a94","rim":"#ffd23a","bd":"#3a9a3a","tp":"#d83a3a","gl":"#ffd23a","lt":"#ffffff"},{"id":"b14","ms":"bx4","n":"반짇고리","d":"실타래와 바늘 · 바느질 상자","pl":"#c89ab8","rim":"#ff7aa0","bd":"#c8865a","tp":"#e8a878","gl":"#ff7aa0","lt":"#ffffff"},{"id":"b15","ms":"bx5","n":"반도체 칩","d":"기판 위 거대한 칩 · 흐르는 전류","pl":"#0e3a24","rim":"#3affa0","bd":"#22262e","tp":"#30343e","gl":"#3affa0","lt":"#c8a040"},{"id":"b16","ms":"bx6","n":"과일 바구니","d":"과일이 가득한 바구니 · 피크닉 천","pl":"#c83a3a","rim":"#ffd23a","bd":"#c8865a","tp":"#f4f0e6","gl":"#ff9a2a","lt":"#ffffff"}]
 const TS := [
 {"id":"t1","g":"ju","n":"설원","d":"눈 덮인 들판과 푸른 적","tn":["#c9d6de","#d3dfe6","#bfccd5","#dbe5eb"],"en":["#4a6a9a","#6a8ab0"],"ob":["#2a3a50","#5a7a9a","#8aaac8"]},
 {"id":"t2","g":"ju","n":"사막","d":"모래 언덕과 흙빛 요새","tn":["#c9a66b","#d1ae72","#bf9c62","#d8b67a"],"en":["#8a4a2a","#a8683a"],"ob":["#5a3a20","#8a5a30","#b07a44"]},
@@ -3683,11 +3689,19 @@ const TS := [
 {"id":"tm8","g":"star","ex":1,"p":0,"n":"공허의 균열","d":"보랏빛 균열이 갈라진 땅 · 그림자가 솟아요 · 적이 균열 탄환을 쏴요","tn":["#140c20", "#180e26", "#110a1c", "#1c122c"],"en":["#8a3aff", "#c08cff"],"ob":["#08040e", "#2a1a3a", "#8a3aff"],"amb":"void","pj":"void","pc":["#f0e0ff", "#8a3aff"],"a":"#8a3aff"},
 {"id":"tm9","g":"star","ex":1,"p":0,"n":"증기 공장","d":"황동 파이프와 증기 · 적이 톱니를 날려요","tn":["#4a3a2a", "#50402e", "#443526", "#564432"],"en":["#8a4a2a", "#b8733a"],"ob":["#2a1e14", "#6a4a2a", "#c9a23a"],"amb":"steam","pj":"gear","pc":["#fff1a8", "#c9a23a"],"a":"#c9a23a"},
 {"id":"tm10","g":"star","ex":1,"p":0,"n":"빛나는 숲","d":"세계수 아래 빛나는 숲 · 포자가 떠다녀요 · 적이 씨앗을 쏴요","tn":["#1e3a24", "#22402a", "#1a3420", "#264630"],"en":["#c8a040", "#e0c060"],"ob":["#142a18", "#4aa84a", "#b0ffb8"],"amb":"spore","pj":"seed","pc":["#b0ffb8", "#5ac85a"],"a":"#5ac85a"},
-{"id":"tm11","g":"star","ex":1,"p":0,"n":"우주 공간","d":"별과 행성이 떠 있는 우주 · 적이 작은 행성을 던져요","tn":["#0c0a20", "#0f0c26", "#0a081c", "#12102c"],"en":["#ff8a4a", "#ffb04a"],"ob":["#06041a", "#2a2060", "#ffd8a0"],"amb":"star","pj":"planet","pc":["#ffd8a0", "#e8a85a"],"a":"#ffd8a0"}]
+{"id":"tm11","g":"star","ex":1,"p":0,"n":"우주 공간","d":"별과 행성이 떠 있는 우주 · 적이 작은 행성을 던져요","tn":["#0c0a20", "#0f0c26", "#0a081c", "#12102c"],"en":["#ff8a4a", "#ffb04a"],"ob":["#06041a", "#2a2060", "#ffd8a0"],"amb":"star","pj":"planet","pc":["#ffd8a0", "#e8a85a"],"a":"#ffd8a0"},
+{"id":"tx1","g":"lim","ex":1,"p":0,"n":"눈 내리는 성탄 밤","d":"트리와 선물이 가득한 눈밭 · 적이 눈뭉치를 던져요","tn":["#e8f0fa", "#eef4fc", "#e0eaf6", "#f4f8ff"],"en":["#c8323a", "#1f7a45"],"ob":["#6a8aa8", "#1f7a45", "#ff5a6a"],"amb":"snow","pj":"snowball","pc":["#ffffff","#c8d4e6"],"a":"#ff5a6a"},
+{"id":"tx2","g":"lim","ex":1,"p":0,"n":"안개 낀 묘지","d":"비석 사이로 안개가 흘러요 · 적이 유령을 날려요","tn":["#1e2620", "#222a24", "#1a221c", "#263028"],"en":["#8affb0", "#c8ffd8"],"ob":["#0e140e", "#3a3a44", "#8affb0"],"amb":"fog","pj":"ghost","pc":["#f4f8ff","#8affb0"],"a":"#8affb0"},
+{"id":"t14","g":"ju","n":"경기장","d":"잔디 구장과 하얀 선","tn":["#3a8a3a", "#40923f", "#368236", "#46984a"],"en":["#d83a3a", "#ffd23a"],"ob":["#2a5a2a", "#ffffff", "#d83a3a"]},
+{"id":"t15","g":"ju","n":"펠트 천","d":"바느질 자국이 있는 펠트 들판","tn":["#e8c8d8", "#eed0de", "#e0c0d0", "#f2d8e4"],"en":["#6a4a9a", "#8a6ab8"],"ob":["#a86a8a", "#ffffff", "#ff7aa0"]},
+{"id":"t16","g":"ju","n":"회로 기판","d":"초록 기판 위 금빛 배선","tn":["#1a5a3a", "#1e6040", "#175436", "#226646"],"en":["#ff8a2a", "#ffb04a"],"ob":["#0e3a24", "#c8a040", "#3affa0"]},
+{"id":"t17","g":"ju","n":"과수원","d":"과일 나무가 늘어선 과수원","tn":["#6aa84a", "#70ae50", "#64a044", "#78b456"],"en":["#a83a8a", "#c85aaa"],"ob":["#5a3a1a", "#3a8a3a", "#ff5a5a"]}]
 const TMN := {"t1":["#7ab8e0","#e6f6ff","rgba(200,230,255,.18)","snow"],"t2":["#d8a040","#fff0b0","rgba(255,210,120,.16)","sand"],"t3":["#3ac0a0","#b0ffe8","rgba(95,224,196,.14)","grass"],"t4":["#e07a3a","#ffd0a0","rgba(255,140,80,.16)","rock"],"t5":["#9ab0ff","#e8eeff","rgba(170,190,255,.16)","crater"],"t6":["#8ac040","#e0ffb0","rgba(160,220,90,.15)","moss"],"t7":["#ff8a7a","#fff0e0","rgba(255,150,130,.16)","shell"],"t8":["#e08a2a","#ffe0a0","rgba(255,170,80,.16)","leaf"],"t9":["#ffb04a","#fff0c0","rgba(255,180,80,.16)","rock"],"t10":["#7ad0e0","#e0faff","rgba(120,210,230,.15)","rubble"],
  "tk1":["#3ff0ff","#d8ffff","rgba(63,240,255,.22)","bubble"],"tk2":["#ff6fa0","#ffe0ec","rgba(255,111,160,.2)","petal"],"tk3":["#6ac8ff","#ffffff","rgba(160,220,255,.22)","ice"],"tk4":["#ffe14a","#fffbe0","rgba(255,225,74,.2)","spark"],"tk5":["#ff6a1f","#ffd25a","rgba(255,106,31,.24)","ember"],"tk6":["#7affd4","#e8fff8","rgba(122,255,212,.22)","aurora"],"tk7":["#ffe27a","#fffbe0","rgba(255,226,122,.22)","star"],
- "t11":["#ff3ad0","#ffd0f6","rgba(255,58,208,.18)","rock"],"t12":["#c8a0ff","#f6eeff","rgba(200,160,255,.16)","grass"],"t13":["#e0904a","#ffe0b0","rgba(255,160,80,.15)","rock"],"tk8":["#3affe8","#e0fffb","rgba(58,255,232,.2)","spark"],"tk9":["#9ad8ff","#ffffff","rgba(154,216,255,.2)","star"],"tk10":["#ff4a6a","#ffd0d8","rgba(255,74,106,.2)","petal"],"tk11":["#c08cff","#f0e0ff","rgba(192,140,255,.22)","star"],"tm1":["#ffd25a","#fffbe0","rgba(255,226,140,.28)","star"],"tm2":["#ff6a1f","#ffd25a","rgba(255,106,31,.3)","ember"],"tm3":["#c8e0ff","#ffffff","rgba(200,230,255,.28)","aurora"],"tm4":["#ff6a9a","#ffd0e0","rgba(127,240,255,.25)","bubble"],"tm5":["#4ac8ff","#dff6ff","rgba(74,200,255,.25)","moss"],"tm6":["#8ad8ff","#ffffff","rgba(200,240,255,.28)","snow"],"tm7":["#ffd76a","#fffbe8","rgba(255,226,140,.28)","star"],"tm8":["#8a3aff","#f0e0ff","rgba(138,58,255,.28)","spark"],"tm9":["#c9a23a","#fff1a8","rgba(255,200,120,.22)","rubble"],"tm10":["#5ac85a","#d0ffd8","rgba(150,255,160,.25)","grass"],"tm11":["#ffd8a0","#ffffff","rgba(255,216,160,.22)","crater"]}
+ "t11":["#ff3ad0","#ffd0f6","rgba(255,58,208,.18)","rock"],"t12":["#c8a0ff","#f6eeff","rgba(200,160,255,.16)","grass"],"t13":["#e0904a","#ffe0b0","rgba(255,160,80,.15)","rock"],"tk8":["#3affe8","#e0fffb","rgba(58,255,232,.2)","spark"],"tk9":["#9ad8ff","#ffffff","rgba(154,216,255,.2)","star"],"tk10":["#ff4a6a","#ffd0d8","rgba(255,74,106,.2)","petal"],"tk11":["#c08cff","#f0e0ff","rgba(192,140,255,.22)","star"],"tm1":["#ffd25a","#fffbe0","rgba(255,226,140,.28)","star"],"tm2":["#ff6a1f","#ffd25a","rgba(255,106,31,.3)","ember"],"tm3":["#c8e0ff","#ffffff","rgba(200,230,255,.28)","aurora"],"tm4":["#ff6a9a","#ffd0e0","rgba(127,240,255,.25)","bubble"],"tm5":["#4ac8ff","#dff6ff","rgba(74,200,255,.25)","moss"],"tm6":["#8ad8ff","#ffffff","rgba(200,240,255,.28)","snow"],"tm7":["#ffd76a","#fffbe8","rgba(255,226,140,.28)","star"],"tm8":["#8a3aff","#f0e0ff","rgba(138,58,255,.28)","spark"],"tm9":["#c9a23a","#fff1a8","rgba(255,200,120,.22)","rubble"],"tm10":["#5ac85a","#d0ffd8","rgba(150,255,160,.25)","grass"],"tm11":["#ffd8a0","#ffffff","rgba(255,216,160,.22)","crater"],"tx1":["#ff5a6a","#ffffff","rgba(255,255,255,.25)","snow"],"tx2":["#8affb0","#e8fff0","rgba(138,255,176,.22)","moss"],"t14":["#ffd23a","#ffffff","rgba(255,255,255,.18)","grass"],"t15":["#ff7aa0","#ffe0ec","rgba(255,122,160,.2)","petal"],"t16":["#3affa0","#e0fff0","rgba(58,255,160,.2)","spark"],"t17":["#ff5a5a","#fff0e0","rgba(255,160,120,.2)","leaf"]}
 const SETS := [{"n":"벚꽃 세트","r":"k5","b":"b1","t":"tk2"},{"n":"서리 세트","r":"k3","b":"b2","t":"tk3"},{"n":"용암 세트","r":"k2","b":"b3","t":"tk5"},{"n":"황금 세트","r":"k7","b":"b4","t":"tk7"},{"n":"심해 세트","r":"k6","b":"b5","t":"tk1"},{"n":"오로라 세트","r":"k1","b":"b7","t":"tk6"},{"n":"번개 세트","r":"k4","b":"b8","t":"tk4"},{"n":"정글 세트","r":"j6","b":"b6","t":"t3"},{"n":"네온 세트","r":"k8","b":"b9","t":"tk8"},{"n":"장미 세트","r":"k10","b":"b11","t":"tk10"},{"n":"혜성 세트","r":"k9","b":"b10","t":"tk9"}]
+# 한정 세트: 날짜(한국 시간)에 맞춰 열려요 · pv=미리보기 시작 · on=판매 시작 · off=판매 끝 (월, 일)
+const LSET := [{"n":"크리스마스 세트","r":"mx1","b":"bx1","t":"tx1","pv":[12,21],"on":[12,25],"off":[1,7],"p":3000,"d":"산타 썰매 · 선물 상자 · 눈 내리는 성탄 밤"},{"n":"무덤 세트","r":"mx2","b":"bx2","t":"tx2","pv":[9,24],"on":[10,1],"off":[10,31],"p":3000,"d":"유령 · 호박 등불 · 안개 낀 묘지"}]
 const MSET := [{"n":"천상 세트","r":"m1","b":"mb1","t":"tm1"},{"n":"용왕 세트","r":"m2","b":"mb2","t":"tm2"},{"n":"프리즘 세트","r":"m3","b":"mb3","t":"tm3"},{"n":"심해 세트","r":"m4","b":"mb4","t":"tm4"},{"n":"오니 · 도깨비 세트","r":"m5","b":"mb5","t":"tm5"},{"n":"서리 왕국 세트","r":"m6","b":"mb6","t":"tm6"},{"n":"빛의 개척자 세트","r":"m7","b":"mb7","t":"tm7"},{"n":"어둠의 개척자 세트","r":"m8","b":"mb8","t":"tm8"},{"n":"증기 기관 세트","r":"m9","b":"mb9","t":"tm9"},{"n":"세계수 세트","r":"m10","b":"mb10","t":"tm10"},{"n":"행성 세트","r":"m11","b":"mb11","t":"tm11"}]
 
 # ═════════ 꾸미기: 스킨 · 기지 · 테마 그림 (웹 bot · base · masterBot · masterBase · amb · mdeco · drawPr) ═════════
@@ -3761,7 +3775,7 @@ func ground_tn() -> Array:
 
 # 로봇: 기본 모양 위에 스킨 무늬 (dot · band · glow) · 걸작(m1~m3)은 따로
 func art_bot_s(ci: CanvasItem, k: String, col: Color, acc: Color, t: float, pat: String) -> void:
-	if pat.length() >= 2 and pat[0] == "m" and pat.substr(1).is_valid_int():
+	if pat.length() >= 2 and (pat[0] == "m" or pat[0] == "x") and pat.substr(1).is_valid_int():
 		art_master_bot(ci, k, pat, t)
 		return
 	if pat.length() >= 2 and pat[0] == "k" and pat.substr(1).is_valid_int():
@@ -4369,6 +4383,244 @@ func art_master_bot2(ci: CanvasItem, k: String, p: String, tm: float, S: float) 
 						_me(ci, S, Vector2(0, sd * (3 + fl)), 3.6, 2.8 + fl, Color("#7ae07a"), sd * 0.3)
 						_me(ci, S, Vector2(-3, sd * (3 + fl)), 2.6, 2.0, Color("#ffd76a"), sd * 0.3)
 					_ml(ci, S, Vector2(-4, 0), Vector2(4, 0), wd, 1.2)
+		"x1": # ── 크리스마스 (한정) ──
+			var rd := Color("#d83a3a")
+			var gn := Color("#1f7a45")
+			match k:
+				"c": # 호두까기 병정
+					_ml(ci, S, Vector2(0, 7), Vector2(15 + th, 7), Color("#d8dce8"), 1.8)
+					_ml(ci, S, Vector2(2, 5), Vector2(2, 9), Color("#ffd76a"), 1.4)
+					_mp(ci, S, [Vector2(-7, -7), Vector2(5, -7), Vector2(7, 0), Vector2(5, 7), Vector2(-7, 7)], rd)
+					_ml(ci, S, Vector2(-3, -7), Vector2(-3, 7), Color("#ffd76a"), 1.2)
+					_mo(ci, S, Vector2(3, 0), 4.2, Color("#f8d8b8"))
+					_me(ci, S, Vector2(1, 0), 3.6, 4.6, Color("#1a1a2a"))
+					_mo(ci, S, Vector2(5, -1.4), 0.7, Color.BLACK)
+					_mo(ci, S, Vector2(5, 1.4), 0.7, Color.BLACK)
+					_ml(ci, S, Vector2(6.5, -1.6), Vector2(6.5, 1.6), Color.WHITE, 1.0)
+				"r": # 선물 상자 포탑
+					_ml(ci, S, Vector2(2, 0), Vector2(15, 0), Color("#c8ccd8"), 2.6)
+					_mo(ci, S, Vector2(15, 0), 1.6, Color("#ffd76a"))
+					ci.draw_rect(Rect2(Vector2(-7, -7) * S, Vector2(14, 14) * S), gn)
+					ci.draw_rect(Rect2(Vector2(-1.5, -7) * S, Vector2(3, 14) * S), rd)
+					ci.draw_rect(Rect2(Vector2(-7, -1.5) * S, Vector2(14, 3) * S), rd)
+					_me(ci, S, Vector2(-2, -2), 2.6, 1.6, rd, 0.7)
+					_me(ci, S, Vector2(2, -2), 2.6, 1.6, rd, -0.7)
+				"h": # 트리 요정
+					for j in 3:
+						var r := 10.0 - j * 3.0
+						var tp := PackedVector2Array()
+						for q in 16:
+							tp.append(Vector2.from_angle(q * TAU / 16.0 + j * 0.2) * (r if q % 2 == 0 else r * 0.7) * S)
+						ci.draw_colored_polygon(tp, gn.lightened(j * 0.12))
+					for j in 5:
+						_mo(ci, S, Vector2.from_angle(j * TAU / 5.0 + tm) * 5.0, 1.0, [rd, Color("#ffd76a"), Color("#6ad2ff")][j % 3])
+					_kstar(ci, S, Vector2.ZERO, 2.8, Color("#ffd76a"), tm)
+				"m": # 엘프 광부
+					var sg := sin(tm * 8.0) * 0.3
+					_ml(ci, S, Vector2(2, 5), Vector2(12, 5).rotated(sg), Color("#8a5a3a"), 1.4)
+					_mp(ci, S, [Vector2(10, 1), Vector2(14, 5), Vector2(10, 9)], Color("#c8d0d8"), sg)
+					_mo(ci, S, Vector2(-1, 0), 6.5, Color("#3ab460"))
+					_mo(ci, S, Vector2(2, 0), 3.6, Color("#f8d8b8"))
+					_mp(ci, S, [Vector2(-2, -3), Vector2(-10, -1 + sw), Vector2(-2, 3)], rd)
+					_mo(ci, S, Vector2(-10, -1 + sw), 1.4, Color.WHITE)
+				_: # 루돌프 썰매
+					_mp(ci, S, [Vector2(4, -3), Vector2(-7, -3.5), Vector2(-8, 0), Vector2(-7, 3.5), Vector2(4, 3)], rd)
+					_ml(ci, S, Vector2(-7, -4), Vector2(5, -4), Color("#ffd76a"), 0.8)
+					_ml(ci, S, Vector2(4, 0), Vector2(8, 0), Color("#8a5a3a"), 0.8)
+					_mo(ci, S, Vector2(9, 0), 2.0, Color("#8a5a3a"))
+					_mo(ci, S, Vector2(11, 0), 0.9 + 0.3 * sin(tm * 8.0), Color("#ff3a3a"))
+		"x2": # ── 무덤 (한정) ──
+			var fg := Color("#8affb0")
+			match k:
+				"c": # 해골 기사
+					_mp(ci, S, [Vector2(-3, -7), Vector2(-13, -9 + sw), Vector2(-14, 0), Vector2(-13, 9 - sw), Vector2(-3, 7)], Color("#2a2a34"))
+					_ml(ci, S, Vector2(0, 7), Vector2(15 + th, 7), Color("#9aa0aa"), 1.8)
+					_mp(ci, S, [Vector2(14 + th, 5), Vector2(19 + th, 7), Vector2(14 + th, 9)], Color("#d8dce8"))
+					_me(ci, S, Vector2(-1, 0), 6.5, 6.5, Color("#3a3a44"))
+					for j in 3:
+						_ml(ci, S, Vector2(-5, -3 + j * 3), Vector2(1, -3 + j * 3), Color("#e8e4d8"), 1.0)
+					_mo(ci, S, Vector2(3, 0), 4.4, Color("#f0ecdf"))
+					_mo(ci, S, Vector2(4, -1.6), 1.2, Color("#1a1a1a"))
+					_mo(ci, S, Vector2(4, 1.6), 1.2, Color("#1a1a1a"))
+					_mo(ci, S, Vector2(4, -1.6), 0.5, fg)
+					_mo(ci, S, Vector2(4, 1.6), 0.5, fg)
+				"r": # 유령 포대
+					var wv := PackedVector2Array()
+					for j in 9:
+						wv.append(Vector2(-6 - (j % 2) * 4 + sin(tm * 6.0 + j) * 1.0, -7 + j * 1.75) * S)
+					for j in 9:
+						var a := PI / 2.0 - j * PI / 8.0
+						wv.append((Vector2(0, 0) + Vector2(cos(a) * 8.0, sin(a) * 7.0)) * S)
+					ci.draw_colored_polygon(wv, Color(0.95, 0.97, 1.0, 0.85))
+					_me(ci, S, Vector2(3, -2.4), 1.0, 1.6, Color("#1a1a2a"))
+					_me(ci, S, Vector2(3, 2.4), 1.0, 1.6, Color("#1a1a2a"))
+					_mo(ci, S, Vector2(13 + th, 0), 2.6, Color(fg, 0.5))
+					_mo(ci, S, Vector2(13 + th, 0), 1.3, Color.WHITE)
+				"h": # 호박 등불
+					_mo(ci, S, Vector2.ZERO, 10, Color(1, 0.6, 0.2, 0.18 + 0.1 * sin(tm * 5.0)))
+					for j in 3:
+						_me(ci, S, Vector2(0, -4 + j * 4), 7.5, 3.2, Color("#ff8a2a").darkened(j % 2 * 0.15))
+					_mp(ci, S, [Vector2(-8, 0), Vector2(-11, -1.5), Vector2(-11, 1.5)], Color("#3a6a2a"))
+					_mp(ci, S, [Vector2(2, -4), Vector2(4, -1.5), Vector2(1, -1.5)], Color("#ffe26a"))
+					_mp(ci, S, [Vector2(2, 4), Vector2(4, 1.5), Vector2(1, 1.5)], Color("#ffe26a"))
+					_mp(ci, S, [Vector2(5, -3), Vector2(6, 0), Vector2(5, 3), Vector2(4, 1), Vector2(4, -1)], Color("#ffe26a"))
+				"m": # 묘지기 삽
+					var sg := sin(tm * 8.0) * 0.3
+					_ml(ci, S, Vector2(2, 5), Vector2(12, 5).rotated(sg), Color("#6a4a2a"), 1.4)
+					_mp(ci, S, [Vector2(11, 2.5), Vector2(15, 3), Vector2(15, 7), Vector2(11, 7.5)], Color("#9aa0aa"), sg)
+					_mo(ci, S, Vector2(-1, 0), 6.5, Color("#3a3a44"))
+					_mo(ci, S, Vector2(2, 0), 3.6, Color("#c8d0b8"))
+					_ml(ci, S, Vector2(-2, -4.5), Vector2(-2, 4.5), Color("#1a1a22"), 2.0)
+				_: # 까마귀
+					var fl := sin(tm * 12.0)
+					for sd in [-1.0, 1.0]:
+						_mp(ci, S, [Vector2(1, sd), Vector2(-2, sd * (8 + fl * 1.5)), Vector2(-5, sd * (6 + fl)), Vector2(-4, sd)], Color("#1a1a22"))
+					_me(ci, S, Vector2(0, 0), 5, 2.4, Color("#22222c"))
+					_mp(ci, S, [Vector2(4, -0.8), Vector2(7, 0), Vector2(4, 0.8)], Color("#c8a040"))
+					_mo(ci, S, Vector2(3, -0.8), 0.5, Color("#ff4a4a"))
+		"x3": # ── 스포츠 (주) ──
+			match k:
+				"c": # 축구공
+					_mo(ci, S, Vector2.ZERO, 8.5, Color("#1a1a1a"))
+					_mo(ci, S, Vector2.ZERO, 7.5, Color.WHITE)
+					ci.draw_colored_polygon(_xp(Array(_hexp(2.8, tm * 2.0, Vector2.ZERO)), S), Color("#1a1a1a"))
+					for j in 5:
+						var a := tm * 2.0 + j * TAU / 5.0
+						_mo(ci, S, Vector2.from_angle(a) * 6.0, 1.4, Color("#1a1a1a"))
+				"r": # 야구공
+					_ml(ci, S, Vector2(2, 0), Vector2(14, 0), Color("#c89a5a"), 2.4)
+					_mo(ci, S, Vector2.ZERO, 7.5, Color("#f4f0e6"))
+					ci.draw_arc(Vector2(-9, 0) * S, 7 * S, -0.8, 0.8, 8, Color("#d83a3a"), 1.0 * S)
+					ci.draw_arc(Vector2(9, 0) * S, 7 * S, PI - 0.8, PI + 0.8, 8, Color("#d83a3a"), 1.0 * S)
+				"h": # 농구공
+					_mo(ci, S, Vector2.ZERO, 8, Color("#e8782a"))
+					_ml(ci, S, Vector2(-8, 0), Vector2(8, 0), Color("#3a1a0a"), 0.9)
+					_ml(ci, S, Vector2(0, -8), Vector2(0, 8), Color("#3a1a0a"), 0.9)
+					ci.draw_arc(Vector2(-8, 0) * S, 6 * S, -1.0, 1.0, 8, Color("#3a1a0a"), 0.9 * S)
+					ci.draw_arc(Vector2(8, 0) * S, 6 * S, PI - 1.0, PI + 1.0, 8, Color("#3a1a0a"), 0.9 * S)
+				"m": # 테니스공 + 라켓
+					var sg := sin(tm * 8.0) * 0.4
+					_ml(ci, S, Vector2(2, 5), Vector2(9, 5).rotated(sg), Color("#3a3a44"), 1.4)
+					_me(ci, S, Vector2(12, 5).rotated(sg), 3.5, 2.6, Color("#d8dce8"), sg)
+					_mo(ci, S, Vector2.ZERO, 6.5, Color("#d8f04a"))
+					ci.draw_arc(Vector2(-6, 0) * S, 5 * S, -0.9, 0.9, 8, Color.WHITE, 1.0 * S)
+					ci.draw_arc(Vector2(6, 0) * S, 5 * S, PI - 0.9, PI + 0.9, 8, Color.WHITE, 1.0 * S)
+				_: # 셔틀콕
+					_mp(ci, S, [Vector2(-1, -2), Vector2(-9, -5), Vector2(-9, 5), Vector2(-1, 2)], Color(1, 1, 1, 0.9))
+					_mo(ci, S, Vector2(2, 0), 2.4, Color("#3a6ad4"))
+		"x4": # ── 봉제 인형 (주) ──
+			var st := Color(1, 1, 1, 0.8)
+			match k:
+				"c": # 곰 인형
+					_mo(ci, S, Vector2(-2, 0), 7.5, Color("#b8865a"))
+					_mo(ci, S, Vector2(3, -6), 2.6, Color("#b8865a"))
+					_mo(ci, S, Vector2(3, 6), 2.6, Color("#b8865a"))
+					_mo(ci, S, Vector2(3, 0), 4.6, Color("#c8966a"))
+					_mo(ci, S, Vector2(6, 0), 1.8, Color("#e8c8a0"))
+					_mo(ci, S, Vector2(6.5, 0), 0.8, Color("#3a2a1a"))
+					for j in 4:
+						_ml(ci, S, Vector2(-6 + j * 2, -3 + (j % 2)), Vector2(-5 + j * 2, -2 + (j % 2)), st, 0.6)
+				"r": # 토끼 인형
+					_me(ci, S, Vector2(-3, -5), 6, 1.8, Color("#f4e8f0"), 0.3)
+					_me(ci, S, Vector2(-3, 5), 6, 1.8, Color("#f4e8f0"), -0.3)
+					_mo(ci, S, Vector2(0, 0), 6.5, Color("#f4e8f0"))
+					_mo(ci, S, Vector2(4, 0), 1.0, Color("#ff9ab8"))
+					_ml(ci, S, Vector2(4, 0), Vector2(14, 0), Color("#ff9ab8"), 2.0)
+					_ml(ci, S, Vector2(-4, -3), Vector2(-4, 3), Color("#c8a8b8"), 0.6)
+				"h": # 하트 쿠션
+					var hp := PackedVector2Array()
+					for j in 24:
+						var a := j * TAU / 24.0
+						var hx := 16.0 * pow(sin(a), 3)
+						var hy := -(13.0 * cos(a) - 5.0 * cos(2 * a) - 2.0 * cos(3 * a) - cos(4 * a))
+						hp.append(Vector2(-hy, hx) * 0.5 * S * (1.0 + 0.05 * sin(tm * 4.0)))
+					ci.draw_colored_polygon(hp, Color("#ff7aa0"))
+					for j in 6:
+						_ml(ci, S, Vector2(-3 + j, -4 + j * 1.4), Vector2(-2 + j, -3.5 + j * 1.4), st, 0.6)
+				"m": # 양말 인형
+					var sg := sin(tm * 8.0) * 0.3
+					_ml(ci, S, Vector2(2, 5), Vector2(12, 5).rotated(sg), Color("#8a6a4a"), 1.4)
+					_mp(ci, S, [Vector2(10, 1), Vector2(14, 5), Vector2(10, 9)], Color("#c8d0d8"), sg)
+					_me(ci, S, Vector2(-1, 0), 8, 5.5, Color("#6a8ad8"))
+					for j in 3:
+						_ml(ci, S, Vector2(-6 + j * 3, -5), Vector2(-6 + j * 3, 5), Color("#ffffff"), 1.0)
+					_mo(ci, S, Vector2(4, -2), 1.2, Color.BLACK)
+					_mo(ci, S, Vector2(4, 2), 1.2, Color.BLACK)
+				_: # 실타래
+					_mo(ci, S, Vector2.ZERO, 4.5, Color("#ff7a6a"))
+					for j in 3:
+						ci.draw_arc(Vector2.ZERO, (1.5 + j * 1.2) * S, tm + j, tm + j + 3.0, 8, Color("#ffb0a0"), 0.7 * S)
+					ci.draw_polyline(_xp([Vector2(-4, 1), Vector2(-7, 3 + sw), Vector2(-10, 1)], S), Color("#ff7a6a"), 0.8 * S)
+		"x5": # ── 반도체 (주) ──
+			var cg := Color("#3affa0")
+			match k:
+				"c": # CPU 칩
+					for j in 4:
+						for sd in [-1.0, 1.0]:
+							_ml(ci, S, Vector2(-5 + j * 3.2, sd * 7), Vector2(-5 + j * 3.2, sd * 9.5), Color("#c8ccd4"), 1.0)
+					ci.draw_rect(Rect2(Vector2(-7, -7) * S, Vector2(14, 14) * S), Color("#2a2e3a"))
+					ci.draw_rect(Rect2(Vector2(-4, -4) * S, Vector2(8, 8) * S), Color("#9aa0aa"))
+					_ml(ci, S, Vector2(7, 0), Vector2(16 + th, 0), cg, 1.6)
+					_mo(ci, S, Vector2(0, 0), 1.6, Color(cg, 0.6 + 0.4 * sin(tm * 6.0)))
+				"r": # 레이저 다이오드
+					_mo(ci, S, Vector2.ZERO, 7, Color("#c8ccd4"))
+					_mo(ci, S, Vector2.ZERO, 5, Color("#ff3a5a"))
+					_ml(ci, S, Vector2(-9, -3), Vector2(-5, -3), Color("#c8ccd4"), 1.0)
+					_ml(ci, S, Vector2(-9, 3), Vector2(-5, 3), Color("#c8ccd4"), 1.0)
+					_ml(ci, S, Vector2(4, 0), Vector2(16, 0), Color(1, 0.3, 0.4, 0.7), 1.6)
+				"h": # 축전기
+					ci.draw_rect(Rect2(Vector2(-6, -7) * S, Vector2(12, 14) * S), Color("#3a6ad4"))
+					ci.draw_rect(Rect2(Vector2(-6, -7) * S, Vector2(3, 14) * S), Color("#c8ccd4"))
+					_ml(ci, S, Vector2(-2, -3), Vector2(2, -3), Color.WHITE, 0.8)
+					_ml(ci, S, Vector2(-2, 3), Vector2(2, 3), Color.WHITE, 0.8)
+					_ml(ci, S, Vector2(0, -5), Vector2(0, -1), Color.WHITE, 0.8)
+					for j in 3:
+						_mo(ci, S, Vector2.from_angle(tm * 3.0 + j * TAU / 3.0) * 10.0, 1.2, cg)
+				"m": # 작은 칩
+					var sg := sin(tm * 8.0) * 0.3
+					_ml(ci, S, Vector2(2, 5), Vector2(12, 5).rotated(sg), Color("#c8ccd4"), 1.4)
+					_mp(ci, S, [Vector2(10, 1), Vector2(14, 5), Vector2(10, 9)], cg, sg)
+					ci.draw_rect(Rect2(Vector2(-6, -5) * S, Vector2(12, 10) * S), Color("#1a1e2a"))
+					for j in 3:
+						_ml(ci, S, Vector2(-5, -3 + j * 3), Vector2(5, -3 + j * 3), Color(cg, 0.5), 0.6)
+				_: # 전자
+					_mo(ci, S, Vector2.ZERO, 4, Color(cg, 0.3))
+					_mo(ci, S, Vector2.ZERO, 2.2, cg)
+					ci.draw_arc(Vector2.ZERO, 6 * S, tm * 6.0, tm * 6.0 + 2.0, 8, Color(cg, 0.7), 0.8 * S)
+		"x6": # ── 과일 (주) ──
+			match k:
+				"c": # 수박
+					_mo(ci, S, Vector2.ZERO, 8.5, Color("#2a8a3a"))
+					for j in 5:
+						ci.draw_arc(Vector2.ZERO, 8.5 * S, -1.2 + j * 0.6 - 0.1, -1.2 + j * 0.6 + 0.1, 3, Color("#1a5a2a"), 2.0 * S)
+					_me(ci, S, Vector2(0, 0), 8, 2.6, Color("#1a5a2a"))
+					_me(ci, S, Vector2(3, 0), 4.5, 6.0, Color("#ff5a5a"))
+					for j in 3:
+						_mo(ci, S, Vector2(3, -3 + j * 3), 0.6, Color.BLACK)
+				"r": # 딸기
+					_ml(ci, S, Vector2(2, 0), Vector2(14, 0), Color("#5ac85a"), 2.0)
+					_mp(ci, S, [Vector2(7, 0), Vector2(-4, -6), Vector2(-7, 0), Vector2(-4, 6)], Color("#e83a4a"))
+					for j in 5:
+						_mo(ci, S, Vector2(-4 + (j % 3) * 3, -2 + int(j / 3) * 4), 0.6, Color("#ffe26a"))
+					_mp(ci, S, [Vector2(-6, 0), Vector2(-10, -4), Vector2(-9, 0), Vector2(-10, 4)], Color("#3a9a3a"))
+				"h": # 바나나
+					ci.draw_arc(Vector2(-4, 0) * S, 8 * S, -1.1, 1.1, 12, Color("#ffd23a"), 4.0 * S)
+					ci.draw_arc(Vector2(-4, 0) * S, 9.5 * S, -1.0, 1.0, 12, Color("#e8b82a"), 1.0 * S)
+					_mo(ci, S, Vector2(-4, 0) + Vector2.from_angle(-1.1) * 8.0, 1.2, Color("#5a3a1a"))
+				"m": # 파인애플
+					var sg := sin(tm * 8.0) * 0.3
+					_ml(ci, S, Vector2(2, 5), Vector2(12, 5).rotated(sg), Color("#8a6a4a"), 1.4)
+					_mp(ci, S, [Vector2(10, 1), Vector2(14, 5), Vector2(10, 9)], Color("#c8d0d8"), sg)
+					_me(ci, S, Vector2(0, 0), 6.5, 5.5, Color("#e8b02a"))
+					for j in 3:
+						_ml(ci, S, Vector2(-5 + j * 3, -5), Vector2(-2 + j * 3, 5), Color("#a8782a"), 0.6)
+					for j in 3:
+						_mp(ci, S, [Vector2(-6, -1 + j), Vector2(-11, -4 + j * 3), Vector2(-6, j)], Color("#3a9a3a"))
+				_: # 체리
+					_ml(ci, S, Vector2(-2, -2), Vector2(-7, 0), Color("#3a7a2a"), 0.8)
+					_ml(ci, S, Vector2(-2, 2), Vector2(-7, 0), Color("#3a7a2a"), 0.8)
+					_mo(ci, S, Vector2(0, -2.4), 2.4, Color("#c81a2a"))
+					_mo(ci, S, Vector2(0, 2.4), 2.4, Color("#c81a2a"))
 		_: # m11 ── 행성: 고리 · 위성 ──
 			var sp := Color("#3a2a7a")
 			var rg := Color("#ffd8a0")
@@ -4792,7 +5044,7 @@ func mdeco(X: Vector2, mn, tm: float, top: bool) -> void:
 		if d == "ice":
 			draw_line(X + Vector2(-22, 11), X + Vector2(22, 11), Color(1, 1, 1, 0.55), 1.0)
 
-const AMB := {"snow": [8, 35], "ember": [0, -30], "petal": [25, 30], "star": [0, 0], "rain": [-60, 450], "bubble": [0, -25], "feather": [14, 26], "prism": [0, -14], "plankton": [4, -12], "wisp": [6, -10], "void": [0, -20], "steam": [10, -24], "spore": [5, -8]}
+const AMB := {"snow": [8, 35], "ember": [0, -30], "petal": [25, 30], "star": [0, 0], "rain": [-60, 450], "bubble": [0, -25], "feather": [14, 26], "prism": [0, -14], "plankton": [4, -12], "wisp": [6, -10], "void": [0, -20], "steam": [10, -24], "spore": [5, -8], "fog": [14, 0]}
 # 테마 분위기 효과 (화면 좌표 · w×h 영역)
 func amb(k: Dictionary, tm: float, o: Vector2, w: float, h: float, ox: float, oy: float, sc: float = 1.0) -> void:
 	if k.is_empty() or not k.has("amb"):
@@ -4832,6 +5084,9 @@ func amb(k: Dictionary, tm: float, o: Vector2, w: float, h: float, ox: float, oy
 				if i % 3 == 0:
 					draw_circle(P, (4.0 + r * 6.0) * sc, Color(0.9, 0.9, 0.9, 0.08))
 			"spore": draw_circle(P, (1.2 + r) * sc, Color(0.7, 1.0, 0.75, 0.3 + 0.6 * absf(sin(tm * 1.8 + i))))
+			"fog":
+				if i % 5 == 0:
+					draw_colored_polygon(_rot_ell(P, 40.0 * sc, 9.0 * sc, 0.0), Color(0.8, 0.88, 0.82, 0.07))
 			_: draw_arc(P, (1.5 + r * 2.5) * sc, 0, TAU, 10, Color(0.75, 0.99, 1.0, 0.5), 1.0)
 
 func _rot_ell(c: Vector2, rx: float, ry: float, rot: float) -> PackedVector2Array:
@@ -4908,6 +5163,21 @@ func draw_pr(X: Vector2, v: Vector2, s: Dictionary, col: Color, big: bool, mine:
 			draw_circle(X - v * 18.0, 1.3, Color(a, 0.6))
 			draw_colored_polygon(_rot_ell(X, 6, 3, tm * 12), b)
 			draw_colored_polygon(_rot_ell(X + Vector2(1, 0).rotated(tm * 12), 3, 1.5, tm * 12), a)
+		"snowball":
+			for i in 3:
+				draw_circle(X - v * (6.0 + i * 5.0), 1.6 - i * 0.4, Color(1, 1, 1, 0.5 - i * 0.15))
+			draw_circle(X, 5, a)
+			draw_arc(X, 5, 0, TAU, 12, b, 1.2)
+		"ghost":
+			var gp := PackedVector2Array()
+			for i in 7:
+				gp.append(X + Vector2(-9 - (i % 2) * 3 + sin(tm * 12 + i) * 1.0, -4 + i * 1.33).rotated(an))
+			for i in 7:
+				var qa := PI / 2.0 - i * PI / 6.0
+				gp.append(X + Vector2(cos(qa) * 5.0, sin(qa) * 4.0).rotated(an))
+			draw_colored_polygon(gp, Color(a, 0.85))
+			draw_circle(X + Vector2(1.5, -1.4).rotated(an), 0.9, Color("#1a1a2a"))
+			draw_circle(X + Vector2(1.5, 1.4).rotated(an), 0.9, Color("#1a1a2a"))
 		"jelly":
 			draw_circle(X, 9, Color(b, 0.25))
 			for i in 3:
@@ -5315,6 +5585,45 @@ func set_miss(S: Dictionary) -> int:
 	if not owns(P[2].id):
 		m += int(P[2].get("p", 300)) if int(P[2].get("p", 0)) > 0 else 300
 	return m
+
+func _md_in(a: Array, b: Array, md: int) -> bool:
+	var A: int = int(a[0]) * 100 + int(a[1])
+	var B: int = int(b[0]) * 100 + int(b[1])
+	return (md >= A and md <= B) if A <= B else (md >= A or md <= B)
+
+func lset_state(S: Dictionary) -> String:
+	if test_mode:
+		return "on"
+	var d := Time.get_datetime_dict_from_unix_time(int(Time.get_unix_time_from_system()) + 9 * 3600)
+	var md: int = int(d.month) * 100 + int(d.day)
+	if _md_in(S.on, S.off, md):
+		return "on"
+	if _md_in(S.pv, S.off, md):
+		return "pv"
+	return ""
+
+func buy_lset(i: int) -> void:
+	var S: Dictionary = LSET[i]
+	var miss := [S.r, S.b, S.t].filter(func(id): return not owns(id)).size()
+	if miss > 0:
+		if lset_state(S) != "on":
+			lmsg = "아직 판매 전이에요 (" + str(S.on[0]) + "월 " + str(S.on[1]) + "일부터)"
+			sfx("err")
+			return
+		if SV.cs < int(S.p):
+			lmsg = "청석이 부족해요 (" + str(S.p) + " 필요)"
+			sfx("err")
+			return
+		SV.cs -= int(S.p)
+		for id in [S.r, S.b, S.t]:
+			if not owns(id):
+				arr_of(cat_of(id)).append(id)
+		lmsg = S.n + "를 샀어요!"
+		sfx("up")
+	SV.eq = S.r
+	SV.beq = S.b
+	SV.teq = S.t
+	sv_save()
 
 func buy_set(i: int) -> void:
 	var S: Dictionary = SETS[i]
@@ -6393,6 +6702,21 @@ func _rows_shop() -> Array:
 				b.append({"l": "모두 열기", "s": str(na) + "개 · 청석 " + _cm(na * 600), "a": {"a": "box", "n": na}, "cost": ["cs", na * 600], "sty": "soro", "dash": true})
 			R.append({"soro": "box", "btns": b, "info": ["상자 1개에서 스킨 1종의 파편이 1~3개 나와요", "1개 65% · 2개 25% · 3개 10%", "로봇 40% · 기지 25% · 테마 35% · 주 등급 82% · 크로 등급 18%", "이미 가진 스킨의 파편은 청석으로 돌려받아요 · 0.01% 확률로 크로 세트가 통째로!"]})
 		"set":
+			var lc: Array = []
+			for i in LSET.size():
+				var S: Dictionary = LSET[i]
+				var st := lset_state(S)
+				var own := [S.r, S.b, S.t].filter(func(id): return owns(id)).size() == 3
+				if st == "" and not own:
+					continue
+				var e: bool = SV.eq == S.r and SV.beq == S.b and SV.teq == S.t
+				var bt := {"l": "장착 중" if e else ("세트 장착" if own else ("청석 " + _cm(int(S.p)) if st == "on" else str(S.on[0]) + "월 " + str(S.on[1]) + "일 오픈")), "a": {"a": "lbuy", "i": i}, "en": not e and (own or st == "on")}
+				if not own and st == "on":
+					bt.cost = ["cs", int(S.p)]
+				lc.append({"pv": ["set", S], "tag": "한정", "tc": "star", "n": S.n, "d": S.d + (" · " + str(S.off[0]) + "월 " + str(S.off[1]) + "일까지" if st == "on" else (" · 미리보기" if st == "pv" else "")), "cls": "star", "btns": [bt]})
+			if not lc.is_empty():
+				R.append({"h": "기간 한정 세트 · 로봇 + 기지 + 테마"})
+				R.append({"cards": lc, "min": 230.0})
 			R.append({"h": "로봇 + 기지 + 테마 · 없는 것만 15% 할인"})
 			var cards: Array = []
 			for i in SETS.size():
@@ -6483,6 +6807,8 @@ func _pc(n: float) -> String:
 func _store_gr(it: Dictionary) -> String:
 	if it.get("g", "") == "star":
 		return "star"
+	if it.get("g", "") == "lim":
+		return "lim"
 	if it.has("ex"):
 		return "pass"
 	if cat_of(it.id) == "b":
@@ -6516,7 +6842,7 @@ func _rows_store() -> Array:
 		for q in opts:
 			o.append([q[1], {"a": "sf", "k": k, "v": q[0]}, (stF[k] as Array).is_empty() if q[0] == "all" else (stF[k] as Array).has(q[0])])
 		return o
-	R.append({"sfbar": [["보유", ch.call("own", [["all", "전체"], ["yes", "보유"], ["no", "미보유"]])], ["종류", ch.call("cat", [["all", "전체"], ["s", "로봇"], ["b", "기지"], ["t", "테마"]])], ["등급", ch.call("gr", [["all", "전체"], ["ju", "주"], ["kro", "크로"], ["star", "★ 걸작"], ["pass", "패스 전용"], ["base", "일반 기지"]])]]})
+	R.append({"sfbar": [["보유", ch.call("own", [["all", "전체"], ["yes", "보유"], ["no", "미보유"]])], ["종류", ch.call("cat", [["all", "전체"], ["s", "로봇"], ["b", "기지"], ["t", "테마"]])], ["등급", ch.call("gr", [["all", "전체"], ["ju", "주"], ["kro", "크로"], ["star", "★ 걸작"], ["lim", "한정"], ["pass", "패스 전용"], ["base", "일반 기지"]])]]})
 	var cards: Array = []
 	for it in all:
 		var c := cat_of(it.id)
@@ -8122,6 +8448,7 @@ func cos_press(a: Dictionary) -> void:
 			lmsg = S.n + " 장착!"
 			sv_save()
 		"set": buy_set(int(a.i))
+		"lbuy": buy_lset(int(a.i))
 		"sf":
 			var L: Array = stF[a.k]
 			if a.v == "all":
@@ -8443,7 +8770,7 @@ func sfx_at(k: String, p: Vector2) -> void:
 	if view_rect().grow(60.0).has_point(p):
 		sfx(k)
 
-const MUS_IDS := ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "tk1", "tk2", "tk3", "tk4", "tk5", "tk6", "tk7", "tk8", "tk9", "tk10", "tk11", "tm1", "tm2", "tm3", "tm4", "tm5", "tm6", "tm7", "tm8", "tm9", "tm10", "tm11"]
+const MUS_IDS := ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "tk1", "tk2", "tk3", "tk4", "tk5", "tk6", "tk7", "tk8", "tk9", "tk10", "tk11", "tm1", "tm2", "tm3", "tm4", "tm5", "tm6", "tm7", "tm8", "tm9", "tm10", "tm11", "tx1", "tx2", "t14", "t15", "t16", "t17"]
 func bgm_theme() -> String:
 	var b: String = str(SV.get("bgm", "auto"))
 	if b == "base":
@@ -8593,7 +8920,7 @@ func _raid_ui(f: Font) -> void:
 			draw_string(f, ap + Vector2(-40, 24), "레이드", HORIZONTAL_ALIGNMENT_CENTER, 80, 12, Color("#ffdcd6"))
 
 # 기지 파괴 (웹 baseBoom 기본 모양)
-const BXS := {"b1": "petal", "b2": "ice", "b3": "fire", "b4": "star", "b5": "bubble", "b7": "aurora", "b8": "bolt", "b9": "bolt", "b10": "aurora", "b11": "petal", "b12": "star", "mb1": "cloud", "mb2": "fire", "mb3": "shard", "mb4": "bubble", "mb5": "wisp", "mb6": "ice", "mb7": "star", "mb8": "void", "mb9": "gear", "mb10": "leaf", "mb11": "star"}
+const BXS := {"b1": "petal", "b2": "ice", "b3": "fire", "b4": "star", "b5": "bubble", "b7": "aurora", "b8": "bolt", "b9": "bolt", "b10": "aurora", "b11": "petal", "b12": "star", "mb1": "cloud", "mb2": "fire", "mb3": "shard", "mb4": "bubble", "mb5": "wisp", "mb6": "ice", "mb7": "star", "mb8": "void", "mb9": "gear", "mb10": "leaf", "mb11": "star", "bx1": "gift", "bx2": "wisp", "b13": "star", "b14": "cloud", "b15": "bolt", "b16": "petal"}
 func _base_boom(lt: float) -> void:
 	var X := B
 	var h := func(i: int) -> float: return fmod(i * 9301.0 + 49297.0, 233280.0) / 233280.0
@@ -8684,6 +9011,12 @@ func _base_boom(lt: float) -> void:
 				draw_colored_polygon(gp, Color(Color("#c9a23a") if i % 2 else Color("#b8733a"), fade))
 				if i % 5 == 0:
 					draw_circle(pp + Vector2(0, -tt * 20.0), z * 3.0, Color(0.9, 0.9, 0.9, fade * 0.3))
+			"gift":
+				if i % 3 == 0:
+					draw_rect(Rect2(pp - Vector2(z + 1, z + 1), Vector2(z + 1, z + 1) * 2.0), Color([Color("#d83a3a"), Color("#3a6ad4"), Color("#3ab460")][i % 3 if i % 3 else int(i / 3) % 3], fade))
+					draw_rect(Rect2(pp - Vector2(0.8, z + 1), Vector2(1.6, (z + 1) * 2.0)), Color("#ffd76a", fade))
+				else:
+					draw_circle(pp, z * 0.7, Color(1, 1, 1, fade))
 			"leaf":
 				draw_colored_polygon(_rot_ell(pp + Vector2(sin(tt * 4.0 + i) * 6.0, tt * 12.0), z + 1.5, z * 0.6, a + tt * 3.0), Color(Color("#5ac85a") if i % 3 else Color("#ffd76a"), fade))
 			_:
@@ -8727,7 +9060,8 @@ func _defeat(f: Font) -> void:
 const WJU := {"t1": ["snow", ["#ffffff", "#cfe6ff", "#9cc8ff"]], "t2": ["sand", ["#ffd98a", "#e0b060", "#fff0c0"]], "t3": ["leaf", ["#7fd04a", "#b8e06a", "#ffffff"]], "t4": ["dust", ["#ff8a4a", "#e0c060", "#ffd0a0"]], "t5": ["star", ["#ffffff", "#a0c8ff", "#5aa0d8"]], "t6": ["bubble", ["#a0e070", "#d0ff9a", "#ffffff"]], "t7": ["bubble", ["#7fd8ff", "#ffffff", "#f09a5a"]], "t8": ["leaf", ["#e0602a", "#f0a030", "#ffd060"]], "t9": ["star", ["#4affd8", "#ffb04a", "#ffffff"]], "t10": ["ash", ["#b8b8b8", "#e06a4a", "#808080"]], "t11": ["neon", ["#3affe8", "#ff3ad0", "#ffffff"]], "t12": ["petal", ["#c89aff", "#e8c8ff", "#ffffff"]], "t13": ["dust", ["#ff6a4a", "#5a8ac8", "#ffd0a0"]],
 	"tk1": ["bubble", ["#3ff0ff", "#2ad0a0", "#ffffff"], "deep"], "tk2": ["petal", ["#ff8fb8", "#ffd0e0", "#ffffff"], "bloom"], "tk3": ["snow", ["#ffffff", "#bfe6ff", "#7ab8ff"], "blizzard"], "tk4": ["rain", ["#ffe14a", "#8a8aff", "#ffffff"], "storm"], "tk5": ["ember", ["#ffd25a", "#ff6a1f", "#ff3a1a"], "lava"], "tk6": ["star", ["#7affd4", "#c08cff", "#ffffff"], "aurora"], "tk7": ["star", ["#ffe27a", "#8ab0ff", "#ffffff"], "meteor"], "tk8": ["neon", ["#3affe8", "#ff3ad0", "#ffffff"], "grid"], "tk10": ["petal", ["#ff4a6a", "#ffb0c0", "#ffffff"], "bloom"], "tk9": ["sand", ["#9ad8ff", "#ffd98a", "#ffffff"], "meteor"], "tk11": ["star", ["#c08cff", "#7a5aff", "#ffffff"], "galaxy"],
 	"tm1": ["feather", ["#ffffff", "#ffd25a", "#fff3c0"], "heaven"], "tm2": ["ember", ["#ffd25a", "#ff6a1f", "#ff3a1a"], "dragon"], "tm3": ["shard", ["#7affd4", "#c08cff", "#ffffff"], "prism"],
-	"tm4": ["bubble", ["#7ff0ff", "#ff9ad8", "#ffffff"], "jelly"], "tm5": ["star", ["#4ac8ff", "#dff6ff", "#ff8a5a"], "wisp"], "tm6": ["snow", ["#ffffff", "#bff4ff", "#6ac8ff"], "blizzard"], "tm7": ["feather", ["#ffffff", "#ffd76a", "#fff3c0"], "light"], "tm8": ["shard", ["#8a3aff", "#d8a8ff", "#1a0e2a"], "void"], "tm9": ["dust", ["#c9a23a", "#b8733a", "#e0e0e0"], "steam"], "tm10": ["leaf", ["#5ac85a", "#b0ffb8", "#ffd76a"], "tree"], "tm11": ["star", ["#ffd8a0", "#7ad8ff", "#ffffff"], "galaxy"]}
+	"tm4": ["bubble", ["#7ff0ff", "#ff9ad8", "#ffffff"], "jelly"], "tm5": ["star", ["#4ac8ff", "#dff6ff", "#ff8a5a"], "wisp"], "tm6": ["snow", ["#ffffff", "#bff4ff", "#6ac8ff"], "blizzard"], "tm7": ["feather", ["#ffffff", "#ffd76a", "#fff3c0"], "light"], "tm8": ["shard", ["#8a3aff", "#d8a8ff", "#1a0e2a"], "void"], "tm9": ["dust", ["#c9a23a", "#b8733a", "#e0e0e0"], "steam"], "tm10": ["leaf", ["#5ac85a", "#b0ffb8", "#ffd76a"], "tree"], "tm11": ["star", ["#ffd8a0", "#7ad8ff", "#ffffff"], "galaxy"],
+	"tx1": ["snow", ["#ffffff", "#ff5a6a", "#3ab460"], "xmas"], "tx2": ["dust", ["#8affb0", "#c8ffd8", "#f4f8ff"], "grave"]}
 var ws := {}
 var wbolt := {}
 
@@ -8977,6 +9311,57 @@ func _victory(f: Font) -> void:
 		for i in 40:
 			var r := float((i * 9301 + 49297) % 233280) / 233280.0
 			draw_circle(Vector2(r * VW, VH * (0.2 + 0.5 * float((i * 4447) % 1000) / 1000.0)), 2.5, Color(0.7, 1.0, 0.75, 0.3 + 0.6 * absf(sin(wt * 2.0 + i))))
+	if fx == "xmas":
+		# 크리스마스: 선물이 쏟아지고 썰매가 하늘을 가로질러요
+		var sp := fmod(wt * 0.18, 1.2)
+		var sx := -200.0 + sp * (VW + 400.0)
+		var sy := VH * 0.16 + sin(sp * 4.0) * 20.0
+		for k in 3:
+			var rx := sx + 80.0 + k * 46.0
+			draw_colored_polygon(ell(Vector2(rx, sy + 4), 16, 7), Color("#8a5a3a"))
+			draw_line(Vector2(rx + 10, sy - 2), Vector2(rx + 18, sy - 14), Color("#5a3a1a"), 2.0)
+			draw_line(Vector2(rx + 18, sy - 14), Vector2(rx + 24, sy - 18), Color("#5a3a1a"), 2.0)
+			draw_circle(Vector2(rx + 18, sy - 4), 5, Color("#8a5a3a"))
+			if k == 2:
+				draw_circle(Vector2(rx + 23, sy - 4), 2.5, Color(1, 0.2, 0.2, 0.7 + 0.3 * sin(wt * 8.0)))
+		draw_line(Vector2(sx + 30, sy), Vector2(sx + 170, sy), Color("#c8a040"), 1.5)
+		draw_colored_polygon(PackedVector2Array([Vector2(sx - 10, sy - 10), Vector2(sx + 40, sy - 10), Vector2(sx + 34, sy + 10), Vector2(sx - 4, sy + 10)]), Color("#d83a3a"))
+		draw_line(Vector2(sx - 14, sy + 14), Vector2(sx + 44, sy + 14), Color("#ffd76a"), 2.5)
+		draw_circle(Vector2(sx + 10, sy - 16), 7, Color("#d83a3a"))
+		draw_circle(Vector2(sx + 10, sy - 14), 4.5, Color("#f8d8b8"))
+		draw_colored_polygon(ell(Vector2(sx + 10, sy - 8), 6, 4), Color.WHITE)
+		for i in 26:
+			var r := float((i * 9301 + 49297) % 233280) / 233280.0
+			var q := fmod(wt * (0.2 + r * 0.15) + r, 1.0)
+			var gp := Vector2(r * VW + sin(wt + i) * 14.0, -20.0 + q * (VH + 40.0))
+			var gc: Color = [Color("#d83a3a"), Color("#3a6ad4"), Color("#3ab460"), Color("#c87aff")][i % 4]
+			draw_set_transform(gp, wt * (1.0 + r) + i, Vector2.ONE)
+			draw_rect(Rect2(-8, -8, 16, 16), gc)
+			draw_rect(Rect2(-1.5, -8, 3, 16), Color("#ffd76a"))
+			draw_rect(Rect2(-8, -1.5, 16, 3), Color("#ffd76a"))
+			draw_set_transform(Vector2.ZERO)
+	if fx == "grave":
+		# 무덤: 보름달 아래 유령들이 떠올라요
+		draw_rect(Rect2(Vector2.ZERO, u), Color(0.05, 0.1, 0.06, minf(0.3, wt * 0.3)))
+		draw_circle(Vector2(VW * 0.8, VH * 0.18), minf(80.0, VW * 0.07), Color("#f6ecd0"))
+		draw_circle(Vector2(VW * 0.8, VH * 0.18), minf(100.0, VW * 0.09), Color(0.54, 1.0, 0.69, 0.1))
+		for i in 14:
+			var r := float((i * 9301 + 49297) % 233280) / 233280.0
+			var q := fmod(wt * (0.1 + r * 0.08) + r, 1.0)
+			var gp := Vector2(r * VW + sin(wt * 1.5 + i) * 30.0, VH * (1.05 - q * 1.15))
+			var gs := 14.0 + (i % 3) * 6.0
+			var al := 0.7 * sin(q * PI)
+			draw_colored_polygon(_dome(gp, gs, gs * 1.2), Color(0.95, 0.97, 1.0, al))
+			var tail := PackedVector2Array([gp + Vector2(-gs, 0)])
+			for j in 7:
+				tail.append(gp + Vector2(-gs + j * gs / 3.0, gs * 0.6 + (j % 2) * gs * 0.3 + sin(wt * 6.0 + j) * 2.0))
+			tail.append(gp + Vector2(gs, 0))
+			draw_colored_polygon(tail, Color(0.95, 0.97, 1.0, al))
+			draw_circle(gp + Vector2(-gs * 0.3, -gs * 0.3), gs * 0.12, Color(0.1, 0.1, 0.15, al))
+			draw_circle(gp + Vector2(gs * 0.3, -gs * 0.3), gs * 0.12, Color(0.1, 0.1, 0.15, al))
+		for k in 6:
+			var fx2 := fposmod(wt * 40.0 + k * VW / 5.0, VW + 400.0) - 200.0
+			draw_colored_polygon(ell(Vector2(fx2, VH * 0.92 + (k % 2) * 20.0), 220, 30), Color(0.8, 0.88, 0.82, 0.1))
 	if fx == "grid":
 		var hy := VH * 0.62
 		for i in range(-12, 13):
@@ -11546,6 +11931,157 @@ func art_master_base2(ci: CanvasItem, X: Transform2D, m: String, tm: float) -> v
 			for j in 6:
 				var q := fmod(tm * 0.3 + j / 6.0, 1.0)
 				ci.draw_colored_polygon(_rot_ell(Vector2(-50 + j * 20 + sin(tm + j) * 6.0, -50 + q * 70), 3, 1.4, tm * 2.0 + j), Color(0.5, 0.85, 0.4, 1.0 - q))
+		"bx1": # 크리스마스: 트리 + 오두막 + 선물
+			ci.draw_colored_polygon(ell(Vector2(0, 18), 64, 24), Color("#b8c8d8"))
+			ci.draw_colored_polygon(ell(Vector2(0, 16), 60, 21), Color("#f4f8ff"))
+			_kbox(ci, -54, -6, 34, 24, 12, Color("#8a5a3a"), Color("#6a4a2a"), Color("#a86a4a"))
+			poly(ci, [Vector2(-58, -6), Vector2(-37, -26), Vector2(-14, -6)], Color("#f4f8ff"))
+			ci.draw_rect(Rect2(-48, 0, 8, 8), Color(1, 0.85, 0.4, 0.8 + 0.2 * sin(tm * 3.0)))
+			ci.draw_rect(Rect2(-34, 4, 7, 14), Color("#4a2a1a"))
+			ci.draw_rect(Rect2(-28, -30, 5, 12), Color("#5a3a2a"))
+			for j in 3:
+				var q := fmod(tm * 0.6 + j / 3.0, 1.0)
+				ci.draw_circle(Vector2(-25 + sin(q * 5.0) * 3.0, -34 - q * 24), 2.5 + q * 3.0, Color(0.9, 0.9, 0.9, 0.5 * (1.0 - q)))
+			ci.draw_rect(Rect2(8, 4, 8, 14), Color("#5a3a2a"))
+			for f in 4:
+				var w := 46.0 - f * 10.0
+				var y0 := 8.0 - f * 20.0
+				poly(ci, [Vector2(12 - w / 2, y0), Vector2(12, y0 - 30), Vector2(12 + w / 2, y0)], Color("#1f7a45").lightened(f * 0.05))
+			for j in 12:
+				var a := j * 1.9
+				var lp := Vector2(12 + sin(a) * (4 + j * 1.5), 2 - j * 6.0)
+				ci.draw_circle(lp, 2.0, [Color("#ff5a6a"), Color("#ffd76a"), Color("#6ad2ff"), Color("#9aff8a")][(j + int(tm * 3.0)) % 4])
+			_kstar(ci, 1.0, Vector2(12, -76), 7, Color("#ffd76a"), tm * 0.5)
+			for gp in [[Vector2(-10, 20), Color("#d83a3a")], [Vector2(30, 18), Color("#3a6ad4")], [Vector2(44, 24), Color("#3ab460")], [Vector2(-4, 28), Color("#c87aff")]]:
+				ci.draw_rect(Rect2(gp[0] - Vector2(6, 6), Vector2(12, 10)), gp[1])
+				ci.draw_rect(Rect2(gp[0] - Vector2(1, 6), Vector2(2, 10)), Color("#ffd76a"))
+			for j in 10:
+				var q := fmod(tm * 0.2 + j / 10.0, 1.0)
+				ci.draw_circle(Vector2(-58 + j * 13 + sin(tm + j) * 4.0, -90 + q * 110), 1.5, Color(1, 1, 1, 1.0 - q))
+		"bx2": # 무덤: 비석 · 십자가 · 납골당 · 안개
+			ci.draw_colored_polygon(ell(Vector2(0, 18), 64, 24), Color("#1a2418"))
+			ci.draw_colored_polygon(ell(Vector2(0, 16), 60, 21), Color("#2a3426"))
+			ci.draw_circle(Vector2(40, -70), 14, Color("#f6ecd0"))
+			ci.draw_line(Vector2(-58, 4), Vector2(58, 4), Color("#3a3a44"), 2.0)
+			for j in 12:
+				ci.draw_line(Vector2(-58 + j * 10.5, 4), Vector2(-58 + j * 10.5, -8), Color("#3a3a44"), 1.5)
+			_kbox(ci, -18, -30, 36, 34, 12, Color("#5a5a64"), Color("#44444e"), Color("#6a6a74"))
+			poly(ci, [Vector2(-22, -30), Vector2(0, -48), Vector2(22, -30)], Color("#44444e"))
+			ci.draw_rect(Rect2(-2, -60, 4, 14), Color("#8a8a94"))
+			ci.draw_rect(Rect2(-6, -56, 12, 4), Color("#8a8a94"))
+			var dr := PackedVector2Array([Vector2(-7, 4), Vector2(-7, -10)])
+			for j in 9:
+				dr.append(Vector2(-cos(j / 8.0 * PI) * 7.0, -10 - sin(j / 8.0 * PI) * 7.0))
+			dr.append(Vector2(7, 4))
+			ci.draw_colored_polygon(dr, Color(0.54, 1.0, 0.69, 0.35 + 0.2 * sin(tm * 2.0)))
+			for tb in [[-44.0, 14.0, 0], [-30.0, 22.0, 1], [32.0, 14.0, 0], [46.0, 22.0, 1], [-50.0, 28.0, 1], [20.0, 28.0, 0]]:
+				var x: float = tb[0]
+				var y: float = tb[1]
+				if tb[2] == 0:
+					var ts := PackedVector2Array([Vector2(x - 6, y), Vector2(x - 6, y - 12)])
+					for j in 7:
+						ts.append(Vector2(x - cos(j / 6.0 * PI) * 6.0, y - 12 - sin(j / 6.0 * PI) * 6.0))
+					ts.append(Vector2(x + 6, y))
+					ci.draw_colored_polygon(ts, Color("#7a7a84"))
+					ci.draw_line(Vector2(x - 3, y - 12), Vector2(x + 3, y - 12), Color("#4a4a54"), 1.0)
+				else:
+					ci.draw_rect(Rect2(x - 1.5, y - 18, 3, 18), Color("#8a8a94"))
+					ci.draw_rect(Rect2(x - 6, y - 14, 12, 3), Color("#8a8a94"))
+			for j in 3:
+				var gx := -40.0 + j * 40.0 + sin(tm * 0.7 + j * 2.0) * 10.0
+				var gy := -40.0 + sin(tm * 1.5 + j) * 6.0 - j * 8.0
+				ci.draw_colored_polygon(_dome(Vector2(gx, gy + 6), 6, 10), Color(0.95, 0.97, 1.0, 0.55))
+				ci.draw_rect(Rect2(gx - 6, gy + 6, 12, 4), Color(0.95, 0.97, 1.0, 0.55))
+				ci.draw_circle(Vector2(gx - 2, gy), 1.0, Color("#1a1a2a"))
+				ci.draw_circle(Vector2(gx + 2, gy), 1.0, Color("#1a1a2a"))
+			for j in 5:
+				var fx := fposmod(tm * 10.0 + j * 30.0, 150.0) - 75.0
+				ci.draw_colored_polygon(ell(Vector2(fx, 22 + (j % 2) * 6), 24, 5), Color(0.8, 0.85, 0.8, 0.14))
+		"bx3": # 스포츠: 경기장
+			ci.draw_colored_polygon(ell(Vector2(0, 18), 64, 24), Color("#8a8a94"))
+			ci.draw_colored_polygon(ell(Vector2(0, 16), 56, 19), Color("#3a9a3a"))
+			for j in 4:
+				ci.draw_colored_polygon(ell(Vector2(0, 16), 50 - j * 12, 17 - j * 4), Color("#3a9a3a") if j % 2 else Color("#44a844"))
+			ci.draw_polyline(ell(Vector2(0, 16), 22, 7), Color.WHITE, 1.5)
+			ci.draw_line(Vector2(0, -3), Vector2(0, 35), Color.WHITE, 1.5)
+			for sd in [-1.0, 1.0]:
+				ci.draw_rect(Rect2(sd * 46 - 3, 10, 6, 12), Color(1, 1, 1, 0.8))
+			for j in 3:
+				ci.draw_rect(Rect2(-54, -10 - j * 9, 108, 8), [Color("#d83a3a"), Color("#3a6ad4"), Color("#ffd23a")][j])
+				for q in 18:
+					ci.draw_circle(Vector2(-51 + q * 6, -7 - j * 9 + (sin(tm * 6.0 + q + j) * 1.5 if (q + j) % 3 == 0 else 0.0)), 1.6, Color("#f8d8b8"))
+			ci.draw_rect(Rect2(-16, -54, 32, 16), Color("#1a1a2a"))
+			ci.draw_string(ThemeDB.fallback_font, Vector2(-12, -42), "3 : 1", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#ffd23a"))
+			for sx in [-60.0, 60.0]:
+				ci.draw_line(Vector2(sx, 10), Vector2(sx, -60), Color("#9aa0aa"), 2.0)
+				ci.draw_rect(Rect2(sx - 6, -68, 12, 8), Color("#fffbe0"))
+			var bq := fmod(tm * 0.5, 1.0)
+			ci.draw_circle(Vector2(-30 + bq * 60, 16 - sin(bq * PI) * 20), 3, Color.WHITE)
+		"bx4": # 봉제 인형: 반짇고리
+			ci.draw_colored_polygon(ell(Vector2(0, 18), 64, 24), Color("#c89ab8"))
+			ci.draw_colored_polygon(ell(Vector2(0, 16), 60, 21), Color("#f4d8e8"))
+			ci.draw_polyline(ell(Vector2(0, 16), 54, 18), Color(1, 1, 1, 0.8), 1.0)
+			_kbox(ci, -40, -18, 60, 34, 16, Color("#c8865a"), Color("#a86a40"), Color("#e8a878"))
+			for j in 10:
+				ci.draw_line(Vector2(-38 + j * 6, -16), Vector2(-35 + j * 6, -16), Color.WHITE, 1.0)
+			ci.draw_rect(Rect2(-40, -4, 60, 4), Color("#ff7aa0"))
+			for j in 3:
+				var c := Vector2(-28 + j * 18, -30)
+				ci.draw_circle(c, 8, [Color("#ff7a6a"), Color("#6a9aff"), Color("#ffd23a")][j])
+				for q in 3:
+					ci.draw_arc(c, 2.5 + q * 2.0, tm + q, tm + q + 3.0, 8, Color(1, 1, 1, 0.5), 1.0)
+			ci.draw_rect(Rect2(28, -40, 10, 50), Color("#e8c8a0"))
+			ci.draw_rect(Rect2(26, -42, 14, 5), Color("#c8865a"))
+			ci.draw_rect(Rect2(26, 6, 14, 5), Color("#c8865a"))
+			for j in 4:
+				ci.draw_line(Vector2(27, -34 + j * 10), Vector2(39, -34 + j * 10), Color("#d83a5a"), 3.0)
+			ci.draw_line(Vector2(-50, 20), Vector2(-30, -8), Color("#c8ccd8"), 1.2)
+			ci.draw_circle(Vector2(-30, -8), 2.5, Color("#ff5a6a"))
+			ci.draw_line(Vector2(44, 26), Vector2(54, 10), Color("#c8ccd8"), 1.2)
+			ci.draw_circle(Vector2(54, 10), 2.5, Color("#6ad2ff"))
+			var th := PackedVector2Array()
+			for j in 20:
+				th.append(Vector2(-28 + j * 4.0, -30 + sin(j * 0.8 + tm * 2.0) * 4.0 + j * 2.0))
+			ci.draw_polyline(th, Color("#ff7a6a"), 1.2)
+		"bx5": # 반도체: 기판 위 칩
+			ci.draw_colored_polygon(ell(Vector2(0, 18), 64, 24), Color("#0e3a24"))
+			ci.draw_colored_polygon(ell(Vector2(0, 16), 60, 21), Color("#1a5a3a"))
+			for j in 8:
+				var a := j * TAU / 8.0
+				var e := Vector2(cos(a) * 54, 16 + sin(a) * 18)
+				ci.draw_polyline(PackedVector2Array([Vector2(cos(a) * 20, 6 + sin(a) * 8), Vector2(cos(a) * 34, 6 + sin(a) * 8), e]), Color("#c8a040"), 1.5)
+				var q := fmod(tm * 0.8 + j / 8.0, 1.0)
+				ci.draw_circle(Vector2(cos(a) * 20, 6 + sin(a) * 8).lerp(e, q), 1.8, Color(0.23, 1, 0.63, 1.0 - q * 0.5))
+				ci.draw_circle(e, 2.5, Color("#c8a040"))
+			for j in 7:
+				for sd in [-1.0, 1.0]:
+					ci.draw_rect(Rect2(-22 + j * 6.5, -6 + sd * 21 - (2 if sd < 0 else 0), 2.5, 5), Color("#c8ccd4"))
+			_kbox(ci, -26, -22, 52, 36, 14, Color("#22262e"), Color("#1a1d24"), Color("#30343e"))
+			ci.draw_rect(Rect2(-14, -14, 28, 20), Color("#9aa0aa"))
+			ci.draw_rect(Rect2(-10, -10, 20, 12), Color("#6a707a"))
+			for j in 4:
+				ci.draw_line(Vector2(-10, -8 + j * 3), Vector2(10, -8 + j * 3), Color(0.23, 1, 0.63, 0.3 + 0.5 * absf(sin(tm * 3.0 + j))), 1.0)
+			ci.draw_string(ThemeDB.fallback_font, Vector2(-14, 12), "SOR-1", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#c8ccd4"))
+			for j in 3:
+				ci.draw_rect(Rect2(30 + j * 9, -10, 6, 14), [Color("#3a6ad4"), Color("#c8a040"), Color("#3a3a44")][j])
+		"bx6": # 과일: 과일 바구니
+			ci.draw_colored_polygon(ell(Vector2(0, 18), 64, 24), Color("#c83a3a"))
+			ci.draw_colored_polygon(ell(Vector2(0, 16), 60, 21), Color("#f4f0e6"))
+			for j in 6:
+				ci.draw_line(Vector2(-60 + j * 24, 0), Vector2(-48 + j * 24, 36), Color(0.78, 0.23, 0.23, 0.5), 3.0)
+			ci.draw_arc(Vector2(0, -6), 42, PI * 1.1, PI * 1.9, 20, Color("#a86a3a"), 5.0)
+			ci.draw_colored_polygon(PackedVector2Array([Vector2(-46, -6), Vector2(46, -6), Vector2(36, 26), Vector2(-36, 26)]), Color("#c8865a"))
+			for j in 4:
+				ci.draw_line(Vector2(-44 + j * 2.5, 2 + j * 7), Vector2(44 - j * 2.5, 2 + j * 7), Color("#a86a3a"), 2.0)
+			for fr in [[Vector2(-28, -10), 11.0, Color("#e83a4a")], [Vector2(-8, -14), 12.0, Color("#ff9a2a")], [Vector2(14, -12), 11.0, Color("#8ad83a")], [Vector2(32, -8), 9.0, Color("#c83aff")], [Vector2(4, -26), 9.0, Color("#ffd23a")]]:
+				ci.draw_circle(fr[0], fr[1], fr[2])
+				ci.draw_circle(fr[0] + Vector2(-fr[1] * 0.35, -fr[1] * 0.35), fr[1] * 0.3, Color(1, 1, 1, 0.35))
+			ci.draw_arc(Vector2(-40, -20), 14, -1.4, 0.2, 10, Color("#ffd23a"), 6.0)
+			ci.draw_line(Vector2(-8, -26), Vector2(-6, -32), Color("#5a3a1a"), 1.5)
+			ci.draw_colored_polygon(_rot_ell(Vector2(-3, -32), 4, 1.8, -0.4), Color("#3a9a3a"))
+			var bob := sin(tm * 2.0) * 3.0
+			ci.draw_circle(Vector2(46, 20 + bob), 7, Color("#2a8a3a"))
+			ci.draw_arc(Vector2(46, 20 + bob), 7, 0, TAU, 12, Color("#1a5a2a"), 1.5)
 		_: # mb11 행성: 고리 행성 기지
 			ci.draw_colored_polygon(ell(Vector2(0, 18), 64, 24), Color("#1a1440"))
 			ci.draw_colored_polygon(ell(Vector2(0, 16), 60, 21), Color("#2a2060"))
