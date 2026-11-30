@@ -6855,14 +6855,16 @@ func _rows_store() -> Array:
 		if not (stF.gr as Array).is_empty() and not (stF.gr as Array).has(g):
 			continue
 		var e := equipped(it.id)
-		var cd := {"pv": [c, it.id], "tag": {"s": "로봇", "b": "기지", "t": "테마"}[c] + " · " + {"ju": "주", "kro": "크로", "star": "★ 걸작", "pass": "패스 전용", "base": "일반"}[g], "tc": "star" if g == "star" else ("kro" if g == "kro" else "ju"),
-			"n": it.n, "cls": "star" if g == "star" else ("kro" if g == "kro" else ""), "notown": not o}
+		var cd := {"pv": [c, it.id], "tag": {"s": "로봇", "b": "기지", "t": "테마"}[c] + " · " + {"ju": "주", "kro": "크로", "star": "★ 걸작", "lim": "한정", "pass": "패스 전용", "base": "일반"}.get(g, ""), "tc": "star" if g == "star" or g == "lim" else ("kro" if g == "kro" else "ju"),
+			"n": it.n, "cls": "star" if g == "star" or g == "lim" else ("kro" if g == "kro" else ""), "notown": not o}
 		if o:
 			cd.btns = [{"l": "장착 중" if e else "장착", "a": {"a": "eq", "id": it.id}, "en": not e}]
 		elif g == "star":
 			cd.sbar = {"v": minf(1.0, SV.sfrag / 30.0), "s": "★ 별 파편 " + str(SV.sfrag) + " / 30", "star": true}
 		elif g == "pass":
 			cd.sbar = {"v": 0.0, "s": "배틀패스 보상"}
+		elif g == "lim":
+			cd.sbar = {"v": 0.0, "s": "기간 한정 세트"}
 		else:
 			var n: int = int(SV.frag.get(it.id, 0))
 			var need: int = FN[c if c != "s" else "r"]
