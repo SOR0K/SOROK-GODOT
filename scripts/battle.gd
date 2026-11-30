@@ -200,7 +200,7 @@ func _mode_card(p: Control, title: String, sub: String, open_: bool) -> VBoxCont
 func _mode_tab() -> void:
 	var r := _row(body)
 	r.add_theme_constant_override("separation", _fs(12))
-	var n := _mode_card(r, "일반전", "혼자 · 외계 기지 30개 정복", true)
+	var n := _mode_card(r, "솔로 (기록전)", "혼자 · 외계 기지 30개 정복 · 점수 랭킹", true)
 	var br := _row(n)
 	br.add_theme_constant_override("separation", _fs(8))
 	if g.has_save():
@@ -212,8 +212,17 @@ func _mode_tab() -> void:
 		close()
 		g.start_game(false), "g")
 	nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var c := _mode_card(r, "경쟁전", "점수 · 랭킹", false)
-	_b(c, "준비 중", func(): note("경쟁전은 점수 기준을 정한 뒤에 열려요"), "off")
+	var c := _mode_card(r, "대전 (AI)", "1:1 · 미니언 · 상대 본진을 먼저 부수면 승리", true)
+	var dr := _row(c)
+	dr.add_theme_constant_override("separation", _fs(6))
+	for i in 3:
+		var di := i
+		var db := _b(dr, ["쉬움", "보통", "어려움"][i], func():
+			close()
+			g.duel_diff = di
+			g.lmode = 1
+			g.start_game(false, false, true), "g" if i == 1 else "w")
+		db.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var p := _mode_card(r, "사용자 설정 게임", "친구와 원하는 규칙으로", false)
 	_b(p, "준비 중", func(): note("사용자 설정 게임은 멀티플레이 업데이트 때 열려요"), "off")
 	# 좁은 화면이면 세로로

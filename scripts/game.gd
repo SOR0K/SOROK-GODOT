@@ -228,7 +228,9 @@ func _sb(bg: Color, border: Color) -> StyleBoxFlat:
 	return s
 
 # ═════════ 새 게임 (웹 reset과 같은 규칙) ═════════
-func new_game(mw: int = MAP_NEW) -> void:
+func new_game(mw: int = MAP_NEW, dm: bool = false) -> void:
+	duel = dm
+	hq = null
 	MAPW = mw
 	GN = mw / CELL
 	B = Vector2(200, MAPW - 200)
@@ -268,70 +270,74 @@ func new_game(mw: int = MAP_NEW) -> void:
 	SS = {"earn": 0.0, "stEarn": 0, "kills": 0, "lost": 0, "made": 0, "spRobot": 0, "spUp": 0, "spItem": 0, "stUsed": 0}
 	base = {"id": 0, "team": 0, "base": true, "p": B, "hp": 1500.0, "mh": 1500.0, "rng": 280.0, "cd": 0.0, "cbt": -99.0, "fa": 0.0}
 	reveal(B, BASE_VIEW)
-	var w := float(MAPW)
-	for p in [Vector2(430, w - 300), Vector2(300, w - 520), Vector2(580, w - 170), Vector2(760, w - 420), Vector2(520, w - 760), Vector2(900, w - 260)]:
-		mines.append({"p": p, "amt": 700, "ev": false, "safe": false})
-	var g := 0
-	while mines.size() < 6 + roundi(96.0 * pow(w / 5000.0, 2.0)) and g < 30000:
-		g += 1
-		var p := Vector2(rng.randf_range(100, w - 100), rng.randf_range(100, w - 100))
-		if p.distance_to(B) > 500 and _far(mines, p, 170):
+	if duel:
+		_duel_map()
+	else:
+		var w := float(MAPW)
+		for p in [Vector2(430, w - 300), Vector2(300, w - 520), Vector2(580, w - 170), Vector2(760, w - 420), Vector2(520, w - 760), Vector2(900, w - 260)]:
 			mines.append({"p": p, "amt": 700, "ev": false, "safe": false})
-	var n := 0
-	g = 0
-	while n < 2 and g < 5000:
-		g += 1
-		var p := Vector2(rng.randf_range(100, w - 100), rng.randf_range(100, w - 100))
-		var d := p.distance_to(B)
-		if d > 1100 and d < 1500 and _far(mines, p, 200):
-			mines.append({"p": p, "amt": 150, "ev": true, "safe": true})
-			n += 1
-	n = 0
-	g = 0
-	while n < (8 if w >= 5000.0 else 5) and g < 5000:
-		g += 1
-		var p := Vector2(rng.randf_range(100, w - 100), rng.randf_range(100, w - 100))
-		if p.distance_to(B) > 1100 and _far(mines, p, 200):
-			mines.append({"p": p, "amt": 150, "ev": true, "safe": false})
-			n += 1
-	# 적 기지 30곳
-	g = 0
-	while outs.size() < NOUT and g < 30000:
-		g += 1
-		var p := Vector2(rng.randf_range(150, w - 150), rng.randf_range(150, w - 150))
-		var d := p.distance_to(B)
-		if d > 800 and _far(outs, p, 380) and _far_mines_out(p):
-			uid += 1
-			outs.append({"id": uid, "op": true, "team": 1, "p": p, "d": d})
-	var ds: Array = outs.map(func(o): return o.d)
-	ds.sort()
-	ds.reverse()
-	var md: float = ds[mini(2, ds.size() - 1)] if ds.size() > 0 else 2000.0
-	for o in outs:
-		var dn_: float = clampf((o.d - 800.0) / maxf(md - 800.0, 1.0), 0.0, 1.0)
-		var tr: int = mini(6, int(dn_ * 7.0))
-		var lv: int = 11 if tr >= 6 else clampi(roundi(1.0 + 10.0 * pow(dn_, DF.p)), 1, 11)
-		var ev: int = 0
-		if tr >= DF.e:
-			ev = 3 if tr >= 6 else (2 if tr >= 5 else 1)
-		var hpv: float = (130.0 + 1100.0 * dn_ * dn_) * DF.h
-		o.merge({"s": 0.5 + 8.0 * dn_, "dn": dn_, "tr": tr, "lv": lv, "ev": ev, "mx": hpv, "hp": hpv, "atk": (4.0 + 10.0 * dn_) * DF.a,
-			"cap": false, "al": 0.0, "cd": 0.0, "tt": null, "stk": 0, "ft": null, "fts": -9.0, "warn": false, "dt": 0, "n": 0, "cbt": -99.0, "fa": 0.0})
-	for o in outs:
-		var cnt: int = maxi(2, roundi([4, 5, 6, 8, 10, 13, 16][o.tr] * DF.n))
-		var ne: int = maxi(1, roundi(cnt * 0.25)) if o.ev > 0 else 0
-		for i in cnt:
-			ens.append(mk_en(o, "c" if rng.randf() < 0.5 else "r", i < ne))
-		ens.append(mk_en(o, "k", o.ev > 0 and rng.randf() < 0.25))
-		o.dt = cnt + 1
-	next_raid = 600.0 + rng.randf_range(0, 180)
+		var g := 0
+		while mines.size() < 6 + roundi(96.0 * pow(w / 5000.0, 2.0)) and g < 30000:
+			g += 1
+			var p := Vector2(rng.randf_range(100, w - 100), rng.randf_range(100, w - 100))
+			if p.distance_to(B) > 500 and _far(mines, p, 170):
+				mines.append({"p": p, "amt": 700, "ev": false, "safe": false})
+		var n := 0
+		g = 0
+		while n < 2 and g < 5000:
+			g += 1
+			var p := Vector2(rng.randf_range(100, w - 100), rng.randf_range(100, w - 100))
+			var d := p.distance_to(B)
+			if d > 1100 and d < 1500 and _far(mines, p, 200):
+				mines.append({"p": p, "amt": 150, "ev": true, "safe": true})
+				n += 1
+		n = 0
+		g = 0
+		while n < (8 if w >= 5000.0 else 5) and g < 5000:
+			g += 1
+			var p := Vector2(rng.randf_range(100, w - 100), rng.randf_range(100, w - 100))
+			if p.distance_to(B) > 1100 and _far(mines, p, 200):
+				mines.append({"p": p, "amt": 150, "ev": true, "safe": false})
+				n += 1
+		# 적 기지 30곳
+		g = 0
+		while outs.size() < NOUT and g < 30000:
+			g += 1
+			var p := Vector2(rng.randf_range(150, w - 150), rng.randf_range(150, w - 150))
+			var d := p.distance_to(B)
+			if d > 800 and _far(outs, p, 380) and _far_mines_out(p):
+				uid += 1
+				outs.append({"id": uid, "op": true, "team": 1, "p": p, "d": d})
+		var ds: Array = outs.map(func(o): return o.d)
+		ds.sort()
+		ds.reverse()
+		var md: float = ds[mini(2, ds.size() - 1)] if ds.size() > 0 else 2000.0
+		for o in outs:
+			var dn_: float = clampf((o.d - 800.0) / maxf(md - 800.0, 1.0), 0.0, 1.0)
+			var tr: int = mini(6, int(dn_ * 7.0))
+			var lv: int = 11 if tr >= 6 else clampi(roundi(1.0 + 10.0 * pow(dn_, DF.p)), 1, 11)
+			var ev: int = 0
+			if tr >= DF.e:
+				ev = 3 if tr >= 6 else (2 if tr >= 5 else 1)
+			var hpv: float = (130.0 + 1100.0 * dn_ * dn_) * DF.h
+			o.merge({"s": 0.5 + 8.0 * dn_, "dn": dn_, "tr": tr, "lv": lv, "ev": ev, "mx": hpv, "hp": hpv, "atk": (4.0 + 10.0 * dn_) * DF.a,
+				"cap": false, "al": 0.0, "cd": 0.0, "tt": null, "stk": 0, "ft": null, "fts": -9.0, "warn": false, "dt": 0, "n": 0, "cbt": -99.0, "fa": 0.0})
+		for o in outs:
+			var cnt: int = maxi(2, roundi([4, 5, 6, 8, 10, 13, 16][o.tr] * DF.n))
+			var ne: int = maxi(1, roundi(cnt * 0.25)) if o.ev > 0 else 0
+			for i in cnt:
+				ens.append(mk_en(o, "c" if rng.randf() < 0.5 else "r", i < ne))
+			ens.append(mk_en(o, "k", o.ev > 0 and rng.randf() < 0.25))
+			o.dt = cnt + 1
+		next_raid = 600.0 + rng.randf_range(0, 180)
 	raid_warned = false
 	raid_alive = false
 	cam.position = B + Vector2(380, -180)
 	zm = 1.0
 	cam.zoom = Vector2.ONE
 	_clamp_cam()
-	msg("정찰 로봇으로 어둠을 밝혀 보세요")
+	if not duel:
+		msg("정찰 로봇으로 어둠을 밝혀 보세요")
 
 func _far(arr: Array, p: Vector2, r: float) -> bool:
 	for m in arr:
@@ -439,6 +445,8 @@ func is_cmb(k: String) -> bool:
 func cap_n(k: String) -> int:
 	var n := 0
 	for u in bots:
+		if u.get("mn", false):
+			continue
 		if (is_cmb(k) and is_cmb(u.t)) or (not is_cmb(k) and u.t == k):
 			n += 1
 	if is_cmb(k):
@@ -844,6 +852,9 @@ func sq_tick(u: Dictionary) -> void:
 
 func ctrl(u: Dictionary, dt: float) -> void:
 	u.cd -= dt
+	if u.get("mn", false):
+		_minion(u, dt)
+		return
 	u.wh = 0.0
 	if u.hp < u.mh and (u.p as Vector2).distance_to(B) <= WELL:
 		var wr := 0.03 if t - u.cbt < 3.0 else 0.1
@@ -1075,7 +1086,10 @@ func _e_fight(u: Dictionary, tg: Dictionary, dt: float) -> void:
 
 func ectrl(u: Dictionary, dt: float) -> void:
 	u.cd -= dt
-	if u.raid:
+	if u.get("army", false):
+		_army_ctrl(u, dt)
+		return
+	if u.raid or u.get("mn", false):
 		u.eai -= dt
 		if u.eai <= 0.0 or u.et == null or u.et.hp <= 0 or (u.p as Vector2).distance_to(u.et.p) > 260.0:
 			u.eai = 0.4
@@ -2234,7 +2248,7 @@ func _hud(f: Font) -> void:
 	var tip := ""
 	# 오른쪽 위 정보 띠
 	var rl := maxf(0.0, next_raid - t)
-	var items: Array = [["flag", str(captured()) + "/" + str(outs.size()), Color("#e6edf3")], ["stone", str(stone), Color("#c08cff")], ["base", str(int(maxf(0.0, base.hp))), Color("#e6edf3")], ["raid", "레이드!" if raid_alive else "%d:%02d" % [int(rl / 60.0), int(rl) % 60], Color("#ff8a6b") if (raid_alive or rl < 30.0) else Color("#e6edf3")], ["time", "%d:%02d" % [int(t / 60.0), int(t) % 60], Color("#e6edf3")]]
+	var items: Array = [["flag", (("본진 " + str(int(100.0 * maxf(0.0, hq.hp) / hq.mx)) + "%") if (duel and hq != null) else (str(captured()) + "/" + str(outs.size()))), Color("#e6edf3")], ["stone", str(stone), Color("#c08cff")], ["base", str(int(maxf(0.0, base.hp))), Color("#e6edf3")], ["raid", ("남은 %d:%02d" % [int(maxf(0.0, DUEL_LIM - t) / 60.0), int(maxf(0.0, DUEL_LIM - t)) % 60]) if duel else ("레이드!" if raid_alive else "%d:%02d" % [int(rl / 60.0), int(rl) % 60]), Color("#ff8a6b") if (raid_alive or rl < 30.0 or (duel and DUEL_LIM - t < 60.0)) else Color("#e6edf3")], ["time", "%d:%02d" % [int(t / 60.0), int(t) % 60], Color("#e6edf3")]]
 	var tw := 0.0
 	for it in items:
 		tw += f.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 34.0
@@ -2534,7 +2548,7 @@ func _strip(d: Dictionary, keys: Array) -> Dictionary:
 	return o
 
 func save_game() -> void:
-	if scene != "game" or won or lost or tut_mode:
+	if scene != "game" or won or lost or tut_mode or duel:
 		return
 	var S := {"v": 1, "mw": MAPW, "t": t, "ore": ore, "stone": stone, "next_raid": next_raid, "raid_warned": raid_warned, "kills": kills, "lost_n": lost_n, "pen": pen,
 		"oil": oil, "vb_cd": vb_cd, "dr_cd": dr_cd, "SS": SS, "base_hp": base.hp, "flags": flags, "cam": cam.position, "zm": zm,
@@ -2689,7 +2703,7 @@ func end_tut(done: bool) -> void:
 	lsec = "main"
 	lmsg = "튜토리얼을 마쳤어요" if done else "튜토리얼을 나왔어요"
 
-func start_game(cont: bool, with_tut: bool = false) -> void:
+func start_game(cont: bool, with_tut: bool = false, dm: bool = false) -> void:
 	tut_mode = false
 	adm_reset()
 	scene = "game"
@@ -2697,7 +2711,11 @@ func start_game(cont: bool, with_tut: bool = false) -> void:
 	shop_open = false
 	info_open = false
 	keys_open = false
-	if not (cont and load_game()):
+	if dm:
+		new_game(DUEL_W, true)
+		raid_wins = 0
+		tut = -1
+	elif not (cont and load_game()):
 		new_game()
 		del_save()
 		raid_wins = 0
@@ -2711,6 +2729,18 @@ func start_game(cont: bool, with_tut: bool = false) -> void:
 # ── 내 기록 (대전 화면) ──
 func _rec_stats(t0: float) -> void:
 	if not (won or lost):
+		return
+	if duel:
+		if not (SV.get("st_d") is Dictionary):
+			SV.st_d = {}
+		var D: Dictionary = SV.st_d
+		D.pl = int(D.get("pl", 0)) + 1
+		D.last = score()
+		D.sc = maxi(int(D.get("sc", 0)), score())
+		if won:
+			D.w = int(D.get("w", 0)) + 1
+		else:
+			D.l = int(D.get("l", 0)) + 1
 		return
 	if not (SV.get("st") is Dictionary):
 		SV.st = {}
@@ -2734,6 +2764,8 @@ func _rec_stats(t0: float) -> void:
 # ── 판 점수 (랭킹) ──
 # 승리 1000 · 정복한 기지 10~70 · 승리 때 60분보다 1분 빠를 때마다 +30 · 레이드 방어 50 · 잃은 로봇 감점
 func score() -> int:
+	if duel:
+		return duel_score()
 	var s := 0
 	for o in outs:
 		if o.cap:
@@ -2755,6 +2787,7 @@ func end_game(retry: bool = false) -> void:
 		end_tut(false)
 		return
 	var t0 := t
+	var was_duel := duel
 	var sc0 := score() if (won or lost) else -1
 	adm_reset()
 	_rec_stats(t0)
@@ -2764,12 +2797,14 @@ func end_game(retry: bool = false) -> void:
 	var bx := int(t0 / 60.0) * 10 + int(SS.kills) * 2 + captured() * 50 + raid_wins * 50
 	SV.bp.xp = mini(15000, int(SV.bp.xp) + bx)
 	sv_save()
-	del_save()
+	if not was_duel:
+		del_save()
 	won = false
 	lost = false
 	paused = false
+	duel = false
 	if retry:
-		start_game(false)
+		start_game(false, false, was_duel)
 		return
 	scene = "lobby"
 	lsec = "main"
@@ -2778,6 +2813,9 @@ func end_game(retry: bool = false) -> void:
 func to_lobby_saved() -> void:
 	if tut_mode:
 		end_tut(false)
+		return
+	if duel:
+		end_game()
 		return
 	save_game()
 	scene = "lobby"
@@ -3264,20 +3302,20 @@ func _lobby_main(f: Font, hov) -> void:
 			"lmode":
 				var mi: int = int(it.arg)
 				var on := mi == lmode
-				var open_ := mi == 0
+				var open_ := mi <= 1
 				var sb0 := StyleBoxFlat.new()
 				sb0.set_corner_radius_all(8)
 				sb0.set_border_width_all(2 if on else 1)
 				sb0.bg_color = Color("#2a2410") if on else (Color("#1a2430") if hov == it else Color(0.06, 0.08, 0.1, 0.85))
 				sb0.border_color = Color("#ffd76a") if on else Color(1, 1, 1, 0.16)
 				sb0.draw(get_canvas_item(), r)
-				var mn: String = ["일반전", "경쟁전", "사용자 설정"][mi]
+				var mn: String = ["솔로", "대전 (AI)", "사용자 설정"][mi]
 				draw_string(fb(), Vector2(r.position.x, r.position.y + (21.0 if not open_ else 28.0)), mn, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 15, Color("#ffd76a") if on else (Color.WHITE if open_ else Color("#8a98a5")))
 				if not open_:
 					draw_string(f, Vector2(r.position.x, r.position.y + 37.0), "준비 중", HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 10, Color("#6a7885"))
 			"lplay":
 				var gold := StyleBoxFlat.new()
-				var ok_ := lmode == 0
+				var ok_ := lmode <= 1
 				gold.bg_color = (Color("#e8c060") if hov == it else Color("#d9b04e")) if ok_ else Color("#3a3f45")
 				gold.set_corner_radius_all(8)
 				gold.draw(get_canvas_item(), r)
@@ -3372,8 +3410,10 @@ func lobby_press(it: Dictionary, sp: Vector2) -> void:
 			if lmode != 0:
 				lmsg = ["", "경쟁전은 점수 기준을 정한 뒤에 열려요", "사용자 설정 게임은 멀티플레이 업데이트 때 열려요"][lmode]
 		"lplay":
-			if lmode != 0:
-				lmsg = "이 모드는 아직 준비 중이에요 · 일반전을 골라 주세요"
+			if lmode == 1:
+				start_game(false, false, true)
+			elif lmode != 0:
+				lmsg = "이 모드는 아직 준비 중이에요 · 솔로나 대전을 골라 주세요"
 			elif has_save():
 				_ask_cont()
 			else:
@@ -4664,6 +4704,277 @@ func art_master_bot2(ci: CanvasItem, k: String, p: String, tm: float, S: float) 
 					_mp(ci, S, [Vector2(-5, -2.6), Vector2(-7, -5), Vector2(-3, -2.6)], Color("#c83a3a"))
 					_mp(ci, S, [Vector2(-5, 2.6), Vector2(-7, 5), Vector2(-3, 2.6)], Color("#c83a3a"))
 					_mo(ci, S, Vector2(2, 0), 1.2, Color("#7ad8ff"))
+
+# ═════════ 대전 모드 (AI 지휘관) ═════════
+# 대칭 맵 · 양쪽 기지에서 미니언이 자동으로 출발 · 상대 본진을 먼저 부수면 승리 · 15분이 지나면 남은 체력 비율로 판정
+const DUEL_W := 2800
+const DUEL_LIM := 900.0
+const AI_MUL := [0.75, 1.0, 1.3]
+const AI_THINK := [2.2, 1.4, 0.8]
+var duel := false
+var duel_diff := 1
+var hq = null
+var wave_t := 0.0
+var ai := {}
+
+func _mir(p: Vector2) -> Vector2:
+	return Vector2(MAPW, MAPW) - p
+
+func _duel_map() -> void:
+	var w := float(MAPW)
+	var H := _mir(B)
+	for p in [Vector2(430, w - 300), Vector2(300, w - 520), Vector2(580, w - 170), Vector2(760, w - 420)]:
+		mines.append({"p": p, "amt": 700, "ev": false, "safe": false})
+		mines.append({"p": _mir(p), "amt": 700, "ev": false, "safe": false})
+	var g := 0
+	while mines.size() < 26 and g < 20000:
+		g += 1
+		var p := Vector2(rng.randf_range(120, w - 120), rng.randf_range(120, w - 120))
+		if p.distance_to(B) > 520 and p.distance_to(H) > 520 and p.distance_to(_mir(p)) > 200 and _far(mines, p, 190) and _far(mines, _mir(p), 190):
+			mines.append({"p": p, "amt": 700, "ev": false, "safe": false})
+			mines.append({"p": _mir(p), "amt": 700, "ev": false, "safe": false})
+	g = 0
+	var n := 0
+	while n < 2 and g < 5000:
+		g += 1
+		var p := Vector2(rng.randf_range(150, w - 150), rng.randf_range(150, w - 150))
+		var d := p.distance_to(B)
+		if d > 800 and d < 1300 and p.distance_to(H) > 1000 and _far(mines, p, 200) and _far(mines, _mir(p), 200):
+			mines.append({"p": p, "amt": 150, "ev": true, "safe": true})
+			mines.append({"p": _mir(p), "amt": 150, "ev": true, "safe": true})
+			n += 1
+	uid += 1
+	var hp := 6000.0
+	hq = {"id": uid, "op": true, "hq": true, "team": 1, "p": H, "d": H.distance_to(B), "s": 8.0, "dn": 0.6, "tr": 3, "lv": 3, "ev": 0, "mx": hp, "hp": hp, "atk": 14.0,
+		"cap": false, "al": 0.0, "cd": 0.0, "tt": null, "stk": 0, "ft": null, "fts": -9.0, "warn": false, "dt": 6, "n": 0, "cbt": -99.0, "fa": 0.0}
+	outs.append(hq)
+	for i in 6:
+		ens.append(mk_en(hq, "c" if i % 2 == 0 else "r", false))
+	reveal(H, 220.0)
+	next_raid = 1e12
+	wave_t = 25.0
+	ai = {"ore": 80.0, "lv": 1, "think": 2.0, "st": "gather", "since": 0.0, "hx": null, "push": 0, "hit": -99.0}
+	msg("대전 시작! 오른쪽 위 적 본진을 먼저 부수면 승리예요")
+
+func _ai_unit(k: String, p: Vector2) -> Dictionary:
+	var u := mk_raid(k, int(ai.lv), 0, p)
+	u.raid = false
+	u.army = true
+	u.dest = p
+	_ai_stats(u)
+	u.hp = u.mh
+	return u
+
+# 우리 로봇과 같은 능력치 (공정하게)
+func _ai_stats(u: Dictionary) -> void:
+	var L := 1.0 + 0.12 * (int(u.lv) - 1)
+	var r: float = u.hp / u.mh if u.mh > 0.0 else 1.0
+	u.mh = UT[u.t].hp * L
+	u.hp = r * u.mh
+	u.atk = UT[u.t].atk * L
+	u.sp = UT[u.t].sp * (1.0 + 0.03 * (int(u.lv) - 1))
+	u.rng = float(UT[u.t].rng)
+	u.aspd = 1.0 + 0.03 * (int(u.lv) - 1)
+
+func _pw(L: Array) -> float:
+	var s := 0.0
+	for u in L:
+		var a: float = float(u.get("atk", 0.0)) if u.team == 1 else (patk(u) if u.t != "h" else 6.0)
+		s += maxf(0.0, u.hp) * maxf(a, 1.0)
+	return s
+
+func _duel_wave() -> void:
+	var lv := clampi(1 + int(t / 150.0), 1, 11)
+	var n := 3 + int(t / 300.0)
+	var H: Vector2 = hq.p
+	for i in n:
+		var k := "r" if i % 3 == 2 else "c"
+		var e := mk_raid(k, lv, 0, H + Vector2(rng.randf_range(-60, 20), rng.randf_range(-20, 60)))
+		e.mn = true
+		e.raid = false
+		ens.append(e)
+		var u := mk_bot(k, B + Vector2(rng.randf_range(-20, 60), rng.randf_range(-60, 20)))
+		u.lv = lv
+		calc(u)
+		u.hp = u.mh
+		u.mn = true
+		bots.append(u)
+	if t < 40.0:
+		msg("미니언이 양쪽 기지에서 출발했어요 · 30초마다 나와요")
+
+func _duel_tick(dt: float) -> void:
+	if hq == null:
+		return
+	wave_t -= dt
+	if wave_t <= 0.0:
+		wave_t = 30.0
+		_duel_wave()
+	# AI 경제: 자기 쪽 광산에서 캐는 만큼 (광산이 줄어들어요)
+	var own: Array = mines.filter(func(m): return not m.ev and m.amt > 0 and (m.p as Vector2).distance_to(hq.p) < (m.p as Vector2).distance_to(B))
+	var inc: float = AI_MUL[duel_diff] * minf(9.0, 1.6 + t / 110.0) * minf(1.0, own.size() / 4.0 + 0.25)
+	ai.ore += inc * dt
+	if not own.is_empty() and rng.randf() < dt:
+		var m: Dictionary = own[rng.randi() % own.size()]
+		m.amt = maxi(0, int(m.amt) - roundi(inc))
+	# 본진 수비대 보충
+	var dfn: int = ens.filter(func(e): return e.get("oid", -1) == hq.id).size()
+	if dfn < 4 and rng.randf() < dt * 0.05:
+		ens.append(mk_en(hq, "c" if rng.randf() < 0.5 else "r", false))
+	ai.think -= dt
+	if ai.think <= 0.0:
+		ai.think = AI_THINK[duel_diff]
+		_ai_brain()
+	if t >= DUEL_LIM and not won and not lost:
+		var rh: float = hq.hp / hq.mx
+		var rb: float = base.hp / base.mh
+		if absf(rh - rb) < 0.01:
+			rh = 0.0 if int(SS.get("mk", 0)) > int(ai.get("mk", 0)) else 1.0
+			rb = 0.5
+		if rh < rb:
+			hq.hp = 0.0
+			msg("시간 종료! 상대 본진이 더 많이 부서져서 승리")
+		else:
+			base.hp = 0.0
+			msg("시간 종료! 우리 기지가 더 많이 부서졌어요")
+
+func _ai_brain() -> void:
+	var A: Array = ens.filter(func(e): return e.get("army", false) and e.hp > 0)
+	var mine: Array = bots.filter(func(u): return (u.t == "c" or u.t == "r" or u.t == "h") and not u.get("mn", false))
+	var H: Vector2 = hq.p
+	# 1) 생산: 상성 보고 고르기
+	var nr := mine.filter(func(u): return u.t == "r").size()
+	var nc := mine.filter(func(u): return u.t == "c").size()
+	var want := "c" if nr > nc * 1.2 else ("r" if nc > nr * 1.4 else ("c" if rng.randf() < 0.55 else "r"))
+	var cap := 10 + int(t / 45.0)
+	var guard := 0
+	# 업그레이드할 때가 되면 돈을 모아요
+	var tl := clampi(1 + int(t / [130.0, 100.0, 80.0][duel_diff]), 1, 11)
+	var lc := int((15 + 10 * int(ai.lv)) * maxf(4.0, A.size()) * 0.5)
+	var saving: bool = int(ai.lv) < tl and A.size() >= 6
+	if saving and ai.ore >= lc:
+		ai.ore -= lc
+		ai.lv = int(ai.lv) + 1
+		for u in A:
+			u.lv = ai.lv
+			_ai_stats(u)
+		saving = false
+	while not saving and A.size() < cap and ai.ore >= UT[want].c and guard < 6:
+		guard += 1
+		ai.ore -= UT[want].c
+		var u := _ai_unit(want, H + Vector2(rng.randf_range(-90, 30), rng.randf_range(-30, 90)))
+		ens.append(u)
+		A.append(u)
+		want = "r" if want == "c" else "c"
+	# 3) 판단
+	var thr: Array = bots.filter(func(u): return u.t != "s" and (u.p as Vector2).distance_to(H) < 650.0)
+	var myp := _pw(A)
+	var thp := _pw(mine) + 4000.0 * (1.0 + 0.1 * int(ai.lv))
+	var rally := H + (B - H).normalized() * 380.0
+	var st: String = ai.st
+	if not thr.is_empty():
+		st = "defend"
+	elif st == "attack" and myp < thp * 0.55:
+		st = "gather"
+		msg("적 공격대가 물러나요")
+	elif st != "attack" and A.size() >= 8 + int(t / 150.0) and myp > thp * (1.25 if duel_diff == 0 else 1.1):
+		st = "attack"
+		sfx("alarm")
+		msg("⚠ 적 공격대가 우리 기지로 와요! (" + str(A.size()) + "대)")
+	elif st == "defend":
+		st = "gather"
+	ai.st = st
+	# 견제: 우리 군대랑 떨어진 채굴 로봇 노리기
+	var hx = null
+	if st == "gather" and A.size() >= 5 and duel_diff > 0:
+		for u in bots:
+			if u.t != "m":
+				continue
+			var far := true
+			for c in mine:
+				if (c.p as Vector2).distance_to(u.p) < 450.0:
+					far = false
+					break
+			if far and (u.p as Vector2).distance_to(B) > WELL + 120.0:
+				hx = u
+				break
+	var hs: Array = []
+	if hx != null:
+		var L: Array = A.duplicate()
+		L.sort_custom(func(a, b): return (a.p as Vector2).distance_to(hx.p) < (b.p as Vector2).distance_to(hx.p))
+		hs = L.slice(0, 3)
+	for i in A.size():
+		var u: Dictionary = A[i]
+		if hs.has(u):
+			u.dest = hx.p
+			u.hx = true
+			continue
+		u.hx = false
+		match st:
+			"defend":
+				var e = _near_in(H, thr, 900.0)
+				u.dest = e.p if e != null else rally
+			"attack":
+				u.dest = B
+			_:
+				var row := i / 6
+				u.dest = rally + Vector2((i % 6 - 2.5) * 22.0, row * 22.0).rotated((B - H).angle() + PI / 2.0)
+
+func _army_ctrl(u: Dictionary, dt: float) -> void:
+	u.eai -= dt
+	if u.eai <= 0.0 or u.et == null or u.et.hp <= 0 or (u.p as Vector2).distance_to(u.et.p) > 280.0:
+		u.eai = 0.35
+		u.et = e_pick(u, bots.filter(func(r): return (u.p as Vector2).distance_to(r.p) < 240.0), null)
+	if u.et != null:
+		if e_kite(u, dt):
+			return
+		_e_fight(u, u.et, dt)
+		return
+	var d: Vector2 = u.dest
+	if d == B and (u.p as Vector2).distance_to(B) < 60.0:
+		if u.cd <= 0.0:
+			hit_base(u)
+		return
+	if (u.p as Vector2).distance_to(d) > 12.0:
+		step_to(u, d, dt)
+
+# 우리 미니언: 가까운 적과 싸우고, 없으면 적 본진으로
+func _minion(u: Dictionary, dt: float) -> void:
+	u.sel = false
+	reveal(u.p, 170.0)
+	if u.tgt != null and (u.tgt.hp <= 0 or u.tgt.get("cap", false) or (u.p as Vector2).distance_to(u.tgt.p) > 300.0):
+		u.tgt = null
+	u.acq -= dt
+	if u.acq <= 0.0:
+		u.acq = 0.3
+		var b = null
+		var bd := 230.0
+		for e in ens:
+			if e.hp <= 0:
+				continue
+			var dd := (u.p as Vector2).distance_to(e.p)
+			if dd < bd:
+				bd = dd
+				b = e
+		if b != null:
+			u.tgt = b
+	var tg = u.tgt if u.tgt != null else hq
+	if tg == null:
+		return
+	var reach: float = u.rng + (34.0 if tg.has("op") else 0.0)
+	if (u.p as Vector2).distance_to(tg.p) > reach:
+		step_to(u, tg.p, dt)
+	elif u.cd <= 0.0:
+		_atk(u, tg)
+
+func duel_score() -> int:
+	var s := int(SS.get("mk", 0)) * 10
+	s += int(500.0 * maxf(0.0, base.hp) / base.mh)
+	if hq != null:
+		s += int(500.0 * (1.0 - maxf(0.0, hq.hp) / hq.mx))
+	if won:
+		s += 1000 + maxi(0, int((DUEL_LIM - t) * 2.0))
+	s += [0, 200, 500][duel_diff] if won else 0
+	return maxi(0, s - pen)
 
 func _hexp(r: float, rot: float = 0.0, c: Vector2 = Vector2.ZERO, sy: float = 1.0) -> PackedVector2Array:
 	var p := PackedVector2Array()
@@ -9523,7 +9834,7 @@ func _victory(f: Font) -> void:
 		sb.set_border_width_all(2)
 		sb.set_corner_radius_all(14)
 		sb.draw(get_canvas_item(), r)
-		var items := [["플레이 시간", "%d분 %02d초" % [int(t / 60.0), int(t) % 60]], ["정복", str(outs.size()) + " / " + str(outs.size())], ["잡은 적", str(int(SS.kills))], ["만든 로봇", str(int(SS.made))], ["번 광석", str(int(SS.earn))], ["받을 청석", "+" + str(cs_gain())]]
+		var items := [["플레이 시간", "%d분 %02d초" % [int(t / 60.0), int(t) % 60]], (["미니언 처치", str(int(SS.get("mk", 0)))] if duel else ["정복", str(outs.size()) + " / " + str(outs.size())]), ["잡은 적", str(int(SS.kills))], ["만든 로봇", str(int(SS.made))], ["번 광석", str(int(SS.earn))], ["받을 청석", "+" + str(cs_gain())]]
 		for i in 6:
 			var ix := r.position.x + w / 6.0 + (i % 3) * w / 3.0 - 80.0
 			var iy := py + 42.0 + (i / 3) * 62.0
@@ -10489,6 +10800,8 @@ func update_game(dt: float) -> void:
 	if bt != null and base.cd <= 0.0:
 		hit(base, bt, 45.0 * (1.0 + 0.05 * captured()))
 		base.cd = 1.0
+	if duel:
+		_duel_tick(dt)
 	# 레이드
 	if t >= next_raid - 30.0 and not raid_warned:
 		raid_warned = true
@@ -10538,7 +10851,10 @@ func update_game(dt: float) -> void:
 			ens = ens.filter(func(e): return e.oid != oid or e.ag != null)
 			fx.append({"k": "ring", "p": o.p, "t": 0.8, "r": 90.0})
 			sfx("capture")
-			msg("기지 정복! 광석 +" + str(int(g)) + " · 진화석 +" + str(sg) + " · 채굴·기지 수입 ×" + String.num(eco(), 2))
+			if o.get("hq", false):
+				msg("적 본진 파괴!")
+			else:
+				msg("기지 정복! 광석 +" + str(int(g)) + " · 진화석 +" + str(sg) + " · 채굴·기지 수입 ×" + String.num(eco(), 2))
 			var left_n := outs.size() - captured()
 			if left_n > 0 and left_n <= 5:
 				msg("남은 적 기지 " + str(left_n) + "곳! 미니맵에 위치가 표시돼요")
@@ -10549,12 +10865,16 @@ func update_game(dt: float) -> void:
 				wfx = []
 				ws = win_style()
 	# 죽은 로봇 정리
-	var ra: bool = ens.any(func(e): return e.raid)
+	var ra: bool = ens.any(func(e): return e.raid and not e.get("mn", false))
 	if adm_god:
 		for u in bots:
 			u.hp = u.mh
 		base.hp = base.mh
 	for u in bots:
+		if u.get("mn", false):
+			if u.hp <= 0 and duel:
+				ai.mk = int(ai.get("mk", 0)) + 1
+			continue
 		if u.hp <= 0:
 			pen += 10 + int(u.lv) + 10 * int(u.ev)
 		if u.hp <= 0 and is_cmb(u.t):
@@ -10566,6 +10886,8 @@ func update_game(dt: float) -> void:
 	if bots.size() < r0:
 		sfx("lost")
 	var e0 := ens.size()
+	if duel:
+		SS.mk = int(SS.get("mk", 0)) + ens.filter(func(e): return e.hp <= 0 and e.get("mn", false)).size()
 	ens = ens.filter(func(e): return e.hp > 0)
 	if ens.size() < e0:
 		sfx("die")
@@ -10802,6 +11124,17 @@ func _ground(_i0: int, _j0: int, _i1: int, _j1: int) -> void:
 func _outpost(o: Dictionary, f: Font) -> void:
 	var p: Vector2 = o.p
 	var c: bool = o.cap
+	if o.get("hq", false):
+		art_base(self, p, t, Transform2D.IDENTITY, {"pl": "#2a1418", "rim": "#ff5a4a", "bd": "#4a1a20", "tp": "#7a2a30", "gl": "#ff5a4a", "lt": "#ffb0a0"})
+		if c:
+			return
+		if o.warn:
+			draw_arc(p, 200.0, 0.0, TAU, 72, Color(1.0, 0.27, 0.2, 0.35 + 0.25 * sin(t * 6.0)), 2.0)
+			if o.tt != null:
+				draw_line(p + Vector2(0, -12), o.tt.p, Color(1.0, 0.23, 0.16, 0.25 + 0.6 * maxf(0.0, 1.0 - o.cd / 1.3)), 1.5 + mini(3, o.stk))
+		_bar(p.x, p.y - 74.0, 110.0, o.hp / o.mx, Color("#e5604d"), 6.0)
+		draw_string(fb(), p + Vector2(-80, -84), "적 본진 · " + str(int(maxf(0.0, o.hp))), HORIZONTAL_ALIGNMENT_CENTER, 160, 13, Color("#ffc9b8"))
+		return
 	ell_fill(self, p + Vector2(4, 26), 40, 13, Color(0, 0, 0, 0.3))
 	var ob: Array = thm.ob if not thm.is_empty() else ["#3a2a46", "#6b4a86", "#8f66ab"]
 	poly(self, [p + Vector2(-34, 20), p + Vector2(-26, -20), p + Vector2(26, -20), p + Vector2(34, 20)], Color("#2e4a3a") if c else C(ob[0]))
