@@ -2396,7 +2396,7 @@ func _hud(f: Font) -> void:
 			b2t = "레벨 " + str(su.lv) + " / 11"
 	else:
 		b2 = 1.0 if raid_alive else clampf(1.0 - rl / 600.0, 0.0, 1.0)
-		b2t = "레이드 진행 중!" if raid_alive else ("다음 레이드 %d:%02d" % [int(rl / 60.0), int(rl) % 60])
+		b2t = ("미니언 다음 출발 %d초" % ceili(wave_t)) if duel else "레이드 진행 중!" if raid_alive else ("다음 레이드 %d:%02d" % [int(rl / 60.0), int(rl) % 60])
 		if raid_alive:
 			b2c = Color("#d04a3a")
 	var b2r := Rect2(ox + 244.0, oy + 86.0, 274.0, 18.0)
