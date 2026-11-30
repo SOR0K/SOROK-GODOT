@@ -17,7 +17,7 @@ const ZMAX := 1.8
 const BASE_VIEW := 280.0
 const WELL := 300.0
 # 테스트 모드: 재화 무한 · 기록은 테스트 전용 파일에만 · 클라우드에 올리지 않아요 (출시할 땐 false)
-const TEST := true
+const TEST := false
 # 지금 테스트 모드 (재화 무한 · 클라우드 저장 꺼짐) · 운영자 계정만 켜고 끌 수 있어요
 var test_mode := TEST
 # 운영자 게임 도구
@@ -195,6 +195,8 @@ func _ready() -> void:
 	add_child(bat)
 	get_tree().set_auto_accept_quit(false)
 	if OS.get_cmdline_user_args().has("--selftest"):
+		test_mode = true
+		acct.no_push = true
 		print("OVERSAMPLE_PROP ", "oversampling_override" in get_viewport())
 		print("NICKTEST ", [acct.bad_nick("시1발왕", "SR1"), acct.bad_nick("YASR", "1712"), acct.bad_nick("s.e.x", "SR1"), acct.bad_nick("Pigment", "SR1"), acct.bad_nick("운영자", "SR1"), acct.bad_nick("Fu ck", "SR1"), acct.bad_nick("무시알라", "NUFC")])
 		_selftest()
@@ -1639,6 +1641,7 @@ func adm_cards() -> Array:
 		A.call("bot", "봇 자동 플레이 " + ("켜짐 🤖" if adm_bot else "꺼짐"), "봇이 생산·채굴·정찰·공격을 알아서 해요 · 속도와 같이 쓰면 빨리 볼 수 있어요")
 		A.call("score", "점수판 " + ("켜짐" if adm_score else "꺼짐"), "화면 오른쪽에 점수 계산과 잃은 로봇 수를 실시간으로 보여줘요")
 		A.call("time", "플레이 시간 +10분", "지금 %d:%02d · 레이드 시간도 같이 밀려요" % [int(t / 60.0), int(t) % 60])
+		A.call("skins", "모든 스킨 얻기", "로봇 · 기지 · 테마 · 걸작 전부 (내 계정)")
 		A.call("win", "즉시 승리", "남은 기지를 모두 정복 처리해요")
 		A.call("lose", "즉시 패배", "기지를 파괴 처리해요")
 	else:
@@ -1662,6 +1665,14 @@ func adm_do(k: String) -> void:
 			ore += 1000.0
 		"stone":
 			stone += 50
+		"skins":
+			for pair in [["own", SK], ["bown", BS], ["town", TS]]:
+				var arr: Array = SV[pair[0]]
+				for q in pair[1]:
+					if not arr.has(q.id):
+						arr.append(q.id)
+			sv_save()
+			msg("관리자: 모든 스킨을 얻었어요")
 		"map":
 			reveal(Vector2(MAPW, MAPW) / 2.0, float(MAPW))
 			msg("관리자: 지도를 모두 밝혔어요")
@@ -2624,13 +2635,21 @@ func set_test(on: bool) -> void:
 		# 서버의 진짜 데이터로 다시 불러와요
 		acct.enter()
 
+# 테스트 모드 (재화 무한 · 클라우드 저장 꺼짐) 는 운영자 (켜고 끄기) 와 테스트 서버에 들어간 테스터만
 func adm_test_pref() -> void:
-	if not acct.is_admin() or not FileAccess.file_exists("user://adm_test.cfg"):
-		return
-	var f := FileAccess.open("user://adm_test.cfg", FileAccess.READ)
-	if f != null and f.get_as_text().strip_edges() == "0" and test_mode:
-		test_mode = false
-		acct.no_push = false
+	var on := false
+	if acct.is_admin():
+		on = true
+		if FileAccess.file_exists("user://adm_test.cfg"):
+			var f := FileAccess.open("user://adm_test.cfg", FileAccess.READ)
+			if f != null and f.get_as_text().strip_edges() == "0":
+				on = false
+	elif str(acct.srv).ends_with("T"):
+		on = true
+	if OS.get_cmdline_user_args().has("--selftest"):
+		on = true
+	test_mode = on
+	acct.no_push = on
 
 func adm_reset() -> void:
 	adm_god = false

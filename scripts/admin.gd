@@ -644,7 +644,7 @@ func _test_tab() -> void:
 	var on: bool = g.test_mode
 	var c := _card(body, "🧪 테스트 모드")
 	_lab(c, ("● 켜짐 · 청석·별석 무한 · 클라우드 저장 꺼짐" if on else "○ 꺼짐 · 진짜 계정 재화 · 클라우드에 저장돼요"), 15, GOLD if on else GREEN, true)
-	_lab(c, "이 기기의 운영자 계정에만 적용돼요 · 다른 플레이어는 그대로예요", 12.5, SUB)
+	_lab(c, "운영자 계정만 켜고 끌 수 있어요 · 일반 플레이어는 꺼져 있고, 테스터는 테스트 서버에 들어가면 켜져요", 12.5, SUB)
 	var r := _row(c)
 	_b(r, "테스트 모드 끄기" if on else "테스트 모드 켜기", func():
 		g.set_test(not on)
