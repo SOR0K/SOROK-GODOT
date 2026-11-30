@@ -855,6 +855,9 @@ func ctrl(u: Dictionary, dt: float) -> void:
 	if u.get("mn", false):
 		_minion(u, dt)
 		return
+	if u.get("pa", false):
+		_pa_ctrl(u, dt)
+		return
 	u.wh = 0.0
 	if u.hp < u.mh and (u.p as Vector2).distance_to(B) <= WELL:
 		var wr := 0.03 if t - u.cbt < 3.0 else 0.1
@@ -2711,6 +2714,7 @@ func start_game(cont: bool, with_tut: bool = false, dm: bool = false) -> void:
 	shop_open = false
 	info_open = false
 	keys_open = false
+	pai = false
 	if dm:
 		new_game(DUEL_W, true)
 		raid_wins = 0
@@ -4975,6 +4979,160 @@ func duel_score() -> int:
 		s += 1000 + maxi(0, int((DUEL_LIM - t) * 2.0))
 	s += [0, 200, 500][duel_diff] if won else 0
 	return maxi(0, s - pen)
+
+# ═════════ 관리자: 우리 편도 같은 수준 AI가 조종 (AI 대 AI) ═════════
+var pai := false
+var pa := {}
+var simq := {}
+var sim_res: Array = []
+var sim_mute0 := false
+
+func _pa_reset() -> void:
+	pa = {"st": "gather", "lv": 1, "think": 2.0}
+	ore = 80.0
+
+func _pa_tick(dt: float) -> void:
+	# 우리 쪽도 AI와 똑같은 경제 공식 (자기 쪽 광산)
+	var own: Array = mines.filter(func(m): return not m.ev and m.amt > 0 and (m.p as Vector2).distance_to(B) < (m.p as Vector2).distance_to(hq.p))
+	var inc: float = AI_MUL[duel_diff] * minf(9.0, 1.6 + t / 110.0) * minf(1.0, own.size() / 4.0 + 0.25)
+	ore += inc * dt
+	if not own.is_empty() and rng.randf() < dt:
+		var m: Dictionary = own[rng.randi() % own.size()]
+		m.amt = maxi(0, int(m.amt) - roundi(inc))
+	pa.think -= dt
+	if pa.think <= 0.0:
+		pa.think = AI_THINK[duel_diff]
+		_pa_brain()
+
+func _pa_brain() -> void:
+	var A: Array = bots.filter(func(u): return u.get("pa", false) and u.hp > 0)
+	var foe: Array = ens.filter(func(e): return e.get("army", false) and e.hp > 0)
+	var H: Vector2 = hq.p
+	var nr := foe.filter(func(u): return u.t == "r").size()
+	var nc := foe.filter(func(u): return u.t == "c").size()
+	var want := "c" if nr > nc * 1.2 else ("r" if nc > nr * 1.4 else ("c" if rng.randf() < 0.55 else "r"))
+	var cap := 10 + int(t / 45.0)
+	var guard := 0
+	var tl := clampi(1 + int(t / [130.0, 100.0, 80.0][duel_diff]), 1, 11)
+	var lc := int((15 + 10 * int(pa.lv)) * maxf(4.0, A.size()) * 0.5)
+	var saving: bool = int(pa.lv) < tl and A.size() >= 6
+	if saving and ore >= lc:
+		ore -= lc
+		pa.lv = int(pa.lv) + 1
+		for u in A:
+			u.lv = pa.lv
+			calc(u)
+		saving = false
+	while not saving and A.size() < cap and ore >= UT[want].c and guard < 6:
+		guard += 1
+		ore -= UT[want].c
+		var u := mk_bot(want, B + Vector2(rng.randf_range(-30, 90), rng.randf_range(-90, 30)))
+		u.lv = pa.lv
+		calc(u)
+		u.hp = u.mh
+		u.pa = true
+		u.dest = u.p
+		bots.append(u)
+		A.append(u)
+		SS.made += 1
+		want = "r" if want == "c" else "c"
+	var thr: Array = ens.filter(func(e): return e.hp > 0 and (e.p as Vector2).distance_to(B) < 650.0)
+	var myp := _pw(A)
+	var thp := _pw(foe) + 4000.0 * (1.0 + 0.1 * int(pa.lv))
+	var rally := B + (H - B).normalized() * 380.0
+	var st: String = pa.st
+	if not thr.is_empty():
+		st = "defend"
+	elif st == "attack" and myp < thp * 0.55:
+		st = "gather"
+	elif st != "attack" and A.size() >= 8 + int(t / 150.0) and myp > thp * (1.25 if duel_diff == 0 else 1.1):
+		st = "attack"
+	elif st == "defend":
+		st = "gather"
+	pa.st = st
+	for i in A.size():
+		var u: Dictionary = A[i]
+		match st:
+			"defend":
+				var e = _near_in(B, thr, 900.0)
+				u.dest = e.p if e != null else rally
+			"attack":
+				u.dest = H
+			_:
+				var row := i / 6
+				u.dest = rally + Vector2((i % 6 - 2.5) * 22.0, row * 22.0).rotated((H - B).angle() + PI / 2.0)
+
+func _pa_ctrl(u: Dictionary, dt: float) -> void:
+	u.sel = false
+	if u.hp < u.mh and (u.p as Vector2).distance_to(B) <= WELL:
+		u.hp = minf(u.mh, u.hp + u.mh * 0.03 * dt)
+	if u.tgt != null and (u.tgt.hp <= 0 or u.tgt.get("cap", false) or (u.p as Vector2).distance_to(u.tgt.p) > 280.0):
+		u.tgt = null
+	u.acq -= dt
+	if u.acq <= 0.0:
+		u.acq = 0.35
+		u.tgt = _near_in(u.p, ens.filter(func(e): return e.hp > 0), 240.0)
+	var d: Vector2 = u.dest
+	if u.tgt == null and d == hq.p and (u.p as Vector2).distance_to(d) < u.rng + 34.0:
+		u.tgt = hq
+	if u.tgt != null:
+		var reach: float = u.rng + (34.0 if u.tgt.has("op") else 0.0)
+		if (u.p as Vector2).distance_to(u.tgt.p) > reach:
+			step_to(u, u.tgt.p, dt)
+		elif u.cd <= 0.0:
+			_atk(u, u.tgt)
+		return
+	if (u.p as Vector2).distance_to(d) > 12.0:
+		step_to(u, d, dt)
+
+# ── 여러 판 빠르게 돌리기 (화면 없이) ──
+func sim_start(n: int, diff: int) -> void:
+	simq = {"n": n, "d": diff, "i": 0, "res": []}
+	sim_mute0 = muted
+	muted = true
+	_sim_next()
+
+func _sim_next() -> void:
+	duel_diff = int(simq.d)
+	start_game(false, false, true)
+	pai = true
+	_pa_reset()
+	scene = "lobby"
+	lsec = "main"
+	lmsg = "AI 대 AI 시뮬 " + str(int(simq.i) + 1) + " / " + str(simq.n) + " 진행 중… (" + ["쉬움", "보통", "어려움"][int(simq.d)] + ")"
+
+func _sim_tick() -> void:
+	var t0 := Time.get_ticks_usec()
+	while Time.get_ticks_usec() - t0 < 14000:
+		update_game(0.05)
+		if won or lost or t > DUEL_LIM + 2.0:
+			simq.res.append({"w": won, "t": t, "b": maxf(0.0, base.hp) / base.mh, "h": maxf(0.0, hq.hp) / hq.mx, "mk": int(SS.get("mk", 0)), "emk": int(ai.get("mk", 0)), "plv": int(pa.lv), "elv": int(ai.lv)})
+			simq.i = int(simq.i) + 1
+			won = false
+			lost = false
+			if int(simq.i) >= int(simq.n):
+				_sim_done()
+				return
+			_sim_next()
+			return
+	lmsg = "AI 대 AI 시뮬 " + str(int(simq.i) + 1) + " / " + str(simq.n) + " 진행 중… " + "%d:%02d" % [int(t / 60.0), int(t) % 60]
+
+func _sim_done() -> void:
+	var R: Array = simq.res
+	var w := R.filter(func(r): return r.w).size()
+	var tsum := 0.0
+	for r in R:
+		tsum += r.t
+	var line: String = "[" + ["쉬움", "보통", "어려움"][int(simq.d)] + "] " + str(R.size()) + "판 · 우리 AI 승 " + str(w) + " / 적 AI 승 " + str(R.size() - w) + " · 평균 " + "%d분 %02d초" % [int(tsum / R.size() / 60.0), int(tsum / R.size()) % 60]
+	sim_res.push_front({"line": line, "res": R})
+	sim_res = sim_res.slice(0, 5)
+	simq = {}
+	pai = false
+	duel = false
+	muted = sim_mute0
+	scene = "lobby"
+	lsec = "main"
+	lmsg = "시뮬 끝! " + line
 
 func _hexp(r: float, rot: float = 0.0, c: Vector2 = Vector2.ZERO, sy: float = 1.0) -> PackedVector2Array:
 	var p := PackedVector2Array()
@@ -10715,6 +10873,8 @@ func _process(dt: float) -> void:
 	_gnd_tick()
 	_os_tick()
 	_win_tick()
+	if not simq.is_empty() and scene == "lobby":
+		_sim_tick()
 	if scene == "lobby" or scene == "intro" or scene == "client":
 		_box_tick()
 		queue_redraw()
@@ -10802,6 +10962,8 @@ func update_game(dt: float) -> void:
 		base.cd = 1.0
 	if duel:
 		_duel_tick(dt)
+		if pai and hq != null:
+			_pa_tick(dt)
 	# 레이드
 	if t >= next_raid - 30.0 and not raid_warned:
 		raid_warned = true

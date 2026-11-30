@@ -672,6 +672,30 @@ func _test_tab() -> void:
 	_lab(h, "로봇 Lv11 · 진화 · 15대 소환 · 전부 부활 · 기지 회복 · 적 제거 · 레이드 앞당기기 · 레이드 5단계 소환", 12.5, SUB)
 	var r3 := _row(h)
 	_b(r3, "게임 테스트하기", func(): play(), "g")
+	var s := _card(body, "🤖 AI 대 AI 대전 시뮬")
+	_lab(s, "우리 편도 적과 똑같은 수준의 AI가 조종해요 · 경제·생산·업그레이드·공격 판단이 같은 공식", 12.5, SUB)
+	_lab(s, "10판 돌리기: 화면 없이 빠르게 돌리고 로비 위에 결과가 떠요 · 관전: 직접 보면서 상점 관리 탭으로 속도 ×8", 12.5, SUB)
+	for di in 3:
+		var dd := di
+		var rr := _row(s)
+		_lab(rr, ["쉬움", "보통", "어려움"][di], 14, INK, true)
+		_b(rr, "10판 돌리기", func():
+			close()
+			g.sim_start(10, dd), "g" if di == 1 else "w")
+		_b(rr, "관전하기", func():
+			close()
+			g.duel_diff = dd
+			g.start_game(false, false, true)
+			g.pai = true
+			g._pa_reset(), "w")
+	if not g.sim_res.is_empty():
+		_lab(s, "최근 결과", 13.5, INK, true)
+		for q in g.sim_res:
+			_lab(s, q.line, 12.5, GOLD)
+			var det := ""
+			for rs in q.res:
+				det += ("승" if rs.w else "패") + "(" + str(int(rs.t / 60.0)) + "분 · 우리 " + str(int(rs.b * 100.0)) + "% · 적 " + str(int(rs.h * 100.0)) + "%) "
+			_lab(s, det, 11.5, SUB)
 
 func _grant(k: String, n: int) -> void:
 	var SV: Dictionary = g.SV
