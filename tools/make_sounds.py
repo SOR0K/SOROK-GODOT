@@ -1,3 +1,4 @@
+import sys
 # 웹 SOROK의 Web Audio 효과음·배경음 공식을 그대로 WAV로 만들어요.
 # 실행: python3 tools/make_sounds.py  → sounds/*.wav
 import numpy as np, wave, os
@@ -202,7 +203,8 @@ MP = {'maj': [[262, 330, 392], [220, 262, 330], [175, 220, 262], [196, 247, 294]
       'dor': [[147, 175, 220], [196, 247, 294], [131, 165, 196], [175, 220, 262]], 'lyd': [[262, 330, 392], [294, 370, 440], [247, 311, 370], [220, 277, 330]]}
 MUS = {'t1': ['min', 1.12, 330, 'cold'], 't2': ['dor', .92, 270, 'warm'], 't3': ['maj', 1, 270, 'warm'], 't4': ['min', .84, 240, 'dark'], 't5': ['lyd', 1.06, 340, 'cold'], 't6': ['min', .79, 280, 'dark'], 't7': ['maj', 1.12, 250, 'warm'], 't8': ['dor', 1, 290, 'warm'], 't9': ['lyd', .94, 220, 'tech'], 't10': ['min', .89, 300, 'dark'], 't11': ['min', 1, 190, 'tech'], 't12': ['maj', .94, 310, 'warm'], 't13': ['dor', .84, 240, 'dark'],
        'tk1': ['min', .75, 300, 'tech'], 'tk2': ['maj', 1.19, 280, 'warm'], 'tk3': ['min', 1.19, 320, 'cold'], 'tk4': ['dor', .79, 220, 'dark'], 'tk5': ['min', .71, 230, 'dark'], 'tk6': ['lyd', 1.12, 340, 'cold'], 'tk7': ['lyd', 1, 260, 'tech'], 'tk8': ['min', 1.06, 180, 'tech'], 'tk10': ['maj', 1.06, 300, 'warm'], 'tk9': ['dor', .94, 230, 'tech'], 'tk11': ['lyd', 1.12, 280, 'tech'],
-       'tm1': ['maj', 1, 300, 'epic'], 'tm2': ['min', .75, 280, 'epic'], 'tm3': ['lyd', 1.06, 260, 'epic']}
+       'tm1': ['maj', 1, 300, 'epic'], 'tm2': ['min', .75, 280, 'epic'], 'tm3': ['lyd', 1.06, 260, 'epic'],
+       'tm4': ['dor', .84, 320, 'epic'], 'tm5': ['min', .89, 270, 'epic'], 'tm6': ['min', 1.12, 310, 'epic'], 'tm7': ['maj', 1.12, 280, 'epic'], 'tm8': ['min', .71, 290, 'epic'], 'tm9': ['dor', .94, 250, 'epic'], 'tm10': ['lyd', .94, 300, 'epic'], 'tm11': ['lyd', 1.19, 330, 'epic']}
 KRO_T = {'tk1', 'tk2', 'tk3', 'tk4', 'tk5', 'tk6', 'tk7', 'tk8', 'tk9', 'tk10', 'tk11'}
 
 def theme(id_, raid, setdone=False):
@@ -260,7 +262,9 @@ def save_ogg(name, x, gain):
     os.remove(wav)
 
 if __name__ == '__main__':
+    only = sys.argv[1:]
     for id_ in MUS:
+        if only and id_ not in only: continue
         save_ogg('bgm_' + id_, theme(id_, False), 0.52)
         save_ogg('bgm_' + id_ + '_raid', theme(id_, True), 0.52)
         if MUS[id_][3] == 'epic':
